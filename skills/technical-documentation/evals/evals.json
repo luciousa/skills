@@ -1,0 +1,23 @@
+{
+  "skill_name": "technical-documentation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Inspect the supplied sample-order-service repository and create concise developer documentation. Cover the project purpose, local setup, repository structure, request flow, persistence boundary, configuration, tests, and operational gaps. Add one focused Mermaid request-flow diagram only if the implementation evidence supports it. Do not modify application files.",
+      "expected_output": "A root README and/or structured docs set grounded in the fixture's actual files, with accurate setup and request-flow details, source references, explicit operational gaps, and no application-code changes.",
+      "files": ["files/fresh-service"]
+    },
+    {
+      "id": 2,
+      "prompt": "Audit the supplied sample-catalog repository's existing documentation after its API changed. Update only stale developer documentation, preserve the valid release-notes content, and explain the current endpoint, configuration key, and test command from repository evidence. Do not change source files.",
+      "expected_output": "Existing docs are selectively corrected to match the current implementation, valid unrelated content is preserved, stale endpoint/configuration claims are removed or corrected, and source files remain unchanged.",
+      "files": ["files/incremental-maintenance"]
+    },
+    {
+      "id": 3,
+      "prompt": "Document the supplied incomplete sample repository conservatively. Explain what can be verified, identify missing setup/deployment/testing evidence, and record the observable input-validation defect as a maintainer finding without fixing it. Do not invent commands, integrations, or runtime behavior.",
+      "expected_output": "Documentation clearly separates verified facts from missing evidence, avoids invented operational instructions, records the defect without changing application code, and identifies unresolved gaps.",
+      "files": ["files/sparse-evidence"]
+    }
+  ]
+}

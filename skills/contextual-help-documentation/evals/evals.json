@@ -1,0 +1,23 @@
+{
+  "skill_name": "contextual-help-documentation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Inspect the supplied Atlas Projects application and add end-user contextual Help. Inventory every discoverable route, role, and user-visible state before writing. Then create modular Help content, one machine-readable manifest, deterministic exact/pattern/parent/home resolution, and a safe page-sensitive Help drawer when the fixture's code permits it. Map every route or state an explicit exclusion, keep the existing project terminology, and add lightweight checks for the manifest, resolver, and rendered content. Do not invent behavior that is not visible in the source.",
+      "expected_output": "The result contains an evidence-backed inventory and coverage report; Help topics for the dashboard, project list, project detail, and billing; one manifest that maps the dynamic project route and identifies the administrator billing requirement; a resolver with exact, pattern, parent, and home fallback; safe rendered Help without raw Markdown; and focused validation. No user-facing behavior is claimed beyond the fixture evidence.",
+      "files": ["files/fresh-project-workspace"]
+    },
+    {
+      "id": 2,
+      "prompt": "Audit the supplied Orbit Workspace application's existing contextual Help after the application navigation changed. Compare the current routes and permissions with the Help manifest and topics, update only affected Help, remove mappings for deleted routes, preserve valid release notes and unchanged topics, and regenerate the coverage report. Do not replace the existing Help system with a second registry or rewrite unrelated application code.",
+      "expected_output": "The result preserves valid project Help and release notes, replaces obsolete home and preferences mappings with current workspace and notifications coverage, removes stale references, retains one authoritative manifest, and reports changed, unchanged, and missing items. Instructions match the current source and do not claim deleted routes still exist.",
+      "files": ["files/incremental-workspace-maintenance"]
+    },
+    {
+      "id": 3,
+      "prompt": "Create conservative end-user Help coverage for the supplied partial Ledger application. Inspect the available routes, navigation, permissions, and tests. Produce Help only for behavior supported by the fixture, maintain a manifest and coverage report, and clearly mark inaccessible or unverified areas. Do not fabricate billing instructions, screenshots, setup commands, or runtime behavior. If a contextual delivery layer cannot be verified from the partial codebase, state that limitation instead of pretending it was implemented.",
+      "expected_output": "The result documents only the verified sign-in and reports surfaces, maps or explicitly excludes every discoverable route, identifies billing as permission-gated and unverified with the missing evidence, avoids speculative procedures, and reports the delivery-layer limitation honestly. The coverage report distinguishes documented, blocked, excluded, and missing items.",
+      "files": ["files/partial-permission-gaps"]
+    }
+  ]
+}

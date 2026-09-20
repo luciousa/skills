@@ -1,0 +1,6 @@
+[project]
+name = "atlas-projects"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

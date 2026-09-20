@@ -1,0 +1,15 @@
+# Generated skill evaluation workspaces and review artifacts
+/skills/technical-documentation-workspace/
+/skills/technical-documentation-review/
+/skills/contextual-help-documentation-workspace/
+/skills/contextual-help-documentation-review/
+/.installer-backups/
+
+.github/instructions
+
+# Local Python and editor noise
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env

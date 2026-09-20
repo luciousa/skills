@@ -1,0 +1,7 @@
+{
+  "topics": [
+    {"id": "home", "routes": ["/home"], "title": "Home", "verificationStatus": "verified"},
+    {"id": "projects", "routes": ["/projects", "/projects/<project_id>"], "title": "Projects", "verificationStatus": "verified"},
+    {"id": "preferences", "routes": ["/settings/preferences"], "title": "Preferences", "verificationStatus": "verified"}
+  ]
+}
