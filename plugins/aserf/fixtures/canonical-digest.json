@@ -1,0 +1,16 @@
+{
+  "subject": {
+    "domain": "aserf.test/v1",
+    "data": {
+      "z": 5,
+      "a": "ação",
+      "b": [
+        true,
+        null,
+        0
+      ]
+    }
+  },
+  "canonical_utf8_text": "{\"data\":{\"a\":\"ação\",\"b\":[true,null,0],\"z\":5},\"domain\":\"aserf.test/v1\"}",
+  "digest": "sha256:682f4d15e6d6a53ef7622cfae5cca4d6b4d651732e6cd375b163315eabff3fc4"
+}

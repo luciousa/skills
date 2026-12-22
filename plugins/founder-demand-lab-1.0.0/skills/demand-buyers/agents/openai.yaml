@@ -1,0 +1,4 @@
+interface:
+  display_name: Buyer Discovery
+  short_description: Discover actual buyers and interview prospects
+  default_prompt: /demand-buyers Help me identify and interview ten qualified prospects, without contacting anyone yet.

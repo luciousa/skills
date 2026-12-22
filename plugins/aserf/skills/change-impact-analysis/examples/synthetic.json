@@ -1,0 +1,14 @@
+{
+  "skill_id": "change-impact-analysis",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Before/after material edits",
+  "input_context": [
+    "scope",
+    "changeset"
+  ],
+  "expected_output": "aserf.changeset/v1",
+  "expected_acceptance": "Impact assessment with uncertainty",
+  "negative_case": "Unknown dependency is a gap, not no impact.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: Evidence-Gated MVP
+  short_description: Scope an evidence-gated minimal product
+  default_prompt: /demand-mvp Draft the smallest implementation plan from my approved evidence and scope, with tests and explicit non-goals.

@@ -1,0 +1,14 @@
+{
+  "skill_id": "completion-gate",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Task requests completion",
+  "input_context": [
+    "requirement",
+    "evidence"
+  ],
+  "expected_output": "aserf.completion/v1",
+  "expected_acceptance": "Completion/blocked receipt",
+  "negative_case": "Missing mandatory evidence blocks completion.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

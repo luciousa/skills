@@ -1,0 +1,2906 @@
+{
+  "schema": "aserf.tool-catalog/v1",
+  "schema_version": "1.0.0",
+  "entries": [
+    {
+      "catalog_id": "T01",
+      "id": "project.init",
+      "cli": "project init",
+      "authorization_class": "S",
+      "release_target": "1.0",
+      "project_required": false,
+      "task_required": false,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "root": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "profile_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "policy_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+          }
+        },
+        "required": [
+          "root",
+          "name",
+          "profile_ids",
+          "policy_ref"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/uuid"
+          },
+          "config_digest": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+          }
+        },
+        "required": [
+          "project_id",
+          "config_digest"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "root ref, name, profile IDs, policy ref, dry_run",
+      "master_output_summary": "Project ID/config digest; conflict if root already bound or writes differ"
+    },
+    {
+      "catalog_id": "T02",
+      "id": "project.inspect",
+      "cli": "project inspect",
+      "authorization_class": "R",
+      "release_target": "1.0",
+      "project_required": false,
+      "task_required": false,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "root": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/uuid"
+          },
+          "config_digest": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "project_id",
+          "config_digest",
+          "capabilities",
+          "limitations"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "root or project ID",
+      "master_output_summary": "Canonical identity, config summaries, missing capabilities; no secrets"
+    },
+    {
+      "catalog_id": "T03",
+      "id": "doctor",
+      "cli": "doctor",
+      "authorization_class": "R",
+      "release_target": "1.0",
+      "project_required": false,
+      "task_required": false,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "profile_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "adapter_id": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "capability_report_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "capability_report_ref",
+          "missing",
+          "warnings"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "project ID optional, profiles/adapter",
+      "master_output_summary": "Capability report, version probes approved; no install"
+    },
+    {
+      "catalog_id": "T04",
+      "id": "config.validate",
+      "cli": "config validate",
+      "authorization_class": "R",
+      "release_target": "1.0",
+      "project_required": false,
+      "task_required": false,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "config_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+          },
+          "policy_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+          }
+        },
+        "required": [
+          "config_ref"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "config_digest": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "config_digest",
+          "findings"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "config/policy refs",
+      "master_output_summary": "Schema findings and digest; fail on unsafe ambiguity"
+    },
+    {
+      "catalog_id": "T05",
+      "id": "repo.snapshot",
+      "cli": "repo snapshot",
+      "authorization_class": "R/S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "paths": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+            },
+            "minItems": 0
+          },
+          "max_files": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max_bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "paths"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "snapshot_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "digest": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+          },
+          "completeness": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "bounded",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "snapshot_ref",
+          "digest",
+          "completeness"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "bounded paths, hash budget",
+      "master_output_summary": "Snapshot ID/status, base HEAD, dirty path summary, completeness"
+    },
+    {
+      "catalog_id": "T06",
+      "id": "repo.inventory",
+      "cli": "repo inventory",
+      "authorization_class": "R/S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "paths": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+            },
+            "minItems": 0
+          },
+          "exclude_patterns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "minItems": 0
+          },
+          "max_files": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max_bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "paths",
+          "max_files",
+          "max_bytes"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "inventory_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "completeness": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "bounded",
+              "unknown"
+            ]
+          },
+          "omitted_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "inventory_ref",
+          "completeness",
+          "omitted_count"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "root, allow/exclude, max files/bytes",
+      "master_output_summary": "File metadata and selected hashes; truncation explicit"
+    },
+    {
+      "catalog_id": "T07",
+      "id": "repo.diff",
+      "cli": "repo diff",
+      "authorization_class": "R/S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "baseline_snapshot_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "baseline_snapshot_ref"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "changeset_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "diff_digest": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+          },
+          "completeness": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "bounded",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "changeset_ref",
+          "diff_digest",
+          "completeness"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "baseline snapshot ID, paths",
+      "master_output_summary": "Changed path classes/diff digest, untracked flag; unknown if baseline insufficient"
+    },
+    {
+      "catalog_id": "T08",
+      "id": "task.create",
+      "cli": "task create",
+      "authorization_class": "S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": false,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "intent": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "mode": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/mode"
+          },
+          "risk": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/risk"
+          },
+          "scope_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          }
+        },
+        "required": [
+          "title",
+          "intent",
+          "mode",
+          "risk"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "state": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/state"
+          }
+        },
+        "required": [
+          "task_id",
+          "revision",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "title, intent, mode, risk, scope draft",
+      "master_output_summary": "Task ID/revision/CREATED; validates project"
+    },
+    {
+      "catalog_id": "T09",
+      "id": "task.get",
+      "cli": "task get",
+      "authorization_class": "R",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "task_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "state": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/state"
+          }
+        },
+        "required": [
+          "task_ref",
+          "revision",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "task ID",
+      "master_output_summary": "Record scoped to current project, summaries, revision"
+    },
+    {
+      "catalog_id": "T10",
+      "id": "task.transition",
+      "cli": "task transition",
+      "authorization_class": "S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": true,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "target_state": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/state"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "target_state",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "task_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "event_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "gate_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "task_ref",
+          "revision",
+          "event_ref",
+          "gate_refs"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "task ID, expected revision, target state, reason",
+      "master_output_summary": "Gate results, revision/event; blocked on guard failure"
+    },
+    {
+      "catalog_id": "T11",
+      "id": "requirement.upsert",
+      "cli": "requirement upsert",
+      "authorization_class": "S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": true,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "requirement": {
+            "$ref": "https://aserf.local/schema/v1/requirement.json"
+          }
+        },
+        "required": [
+          "requirement"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "requirement_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "requirement_ref",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "requirement ID or new, statement, criteria, source, revision",
+      "master_output_summary": "New revision; stale update conflict"
+    },
+    {
+      "catalog_id": "T12",
+      "id": "plan.draft",
+      "cli": "plan draft",
+      "authorization_class": "S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": true,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "$ref": "https://aserf.local/schema/v1/plan.json"
+          }
+        },
+        "required": [
+          "plan"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "plan_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "digest": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+          }
+        },
+        "required": [
+          "plan_ref",
+          "revision",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "plan steps, scope, snapshot, criteria, verification IDs",
+      "master_output_summary": "Plan ID/revision/digest; validation findings"
+    },
+    {
+      "catalog_id": "T13",
+      "id": "risk.assess",
+      "cli": "risk assess",
+      "authorization_class": "R/S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+            },
+            "minItems": 0
+          },
+          "changeset_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          }
+        },
+        "required": [
+          "operation",
+          "paths"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "risk": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/risk"
+          },
+          "reason_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "minItems": 0
+          },
+          "required_approval_types": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "risk",
+          "reason_codes",
+          "required_approval_types"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "task/change/operation refs",
+      "master_output_summary": "Tier, reasons, unknowns, required approval types"
+    },
+    {
+      "catalog_id": "T14",
+      "id": "policy.evaluate",
+      "cli": "policy evaluate",
+      "authorization_class": "R",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+            },
+            "minItems": 0
+          },
+          "command_id": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "risk": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/risk"
+          },
+          "network_required": {
+            "type": "boolean"
+          },
+          "classification": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/classification"
+          }
+        },
+        "required": [
+          "operation",
+          "paths",
+          "risk",
+          "network_required",
+          "classification"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "decision_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "allow",
+              "deny",
+              "approval_required"
+            ]
+          },
+          "reason_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "minItems": 0
+          },
+          "policy_digest": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+          }
+        },
+        "required": [
+          "decision_ref",
+          "decision",
+          "reason_codes",
+          "policy_digest"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "action/paths/command/risk/intent",
+      "master_output_summary": "Allow/deny/approval-required, rule IDs, digest; no action"
+    },
+    {
+      "catalog_id": "T15",
+      "id": "approval.record",
+      "cli": "approval record",
+      "authorization_class": "S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": true,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "approval": {
+            "$ref": "https://aserf.local/schema/v1/approval.json"
+          }
+        },
+        "required": [
+          "approval"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "approval_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "subject_digest": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "approval_ref",
+          "subject_digest",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "subject digest, authority proof/ref, constraints, expiry, decision",
+      "master_output_summary": "Approval receipt; actor not authorized or subject stale rejected"
+    },
+    {
+      "catalog_id": "T16",
+      "id": "approval.revoke",
+      "cli": "approval revoke",
+      "authorization_class": "S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": true,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "approval_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "approval_ref",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "revocation_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "event_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          }
+        },
+        "required": [
+          "revocation_ref",
+          "event_ref"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "approval ID, authorized revoker, reason",
+      "master_output_summary": "Revocation event; pending actions re-evaluated"
+    },
+    {
+      "catalog_id": "T17",
+      "id": "skill.list",
+      "cli": "skill list",
+      "authorization_class": "R",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": false,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "mode": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/mode"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "skill_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "skill_ids"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "filters: group/mode/version",
+      "master_output_summary": "Compatible skill manifest metadata"
+    },
+    {
+      "catalog_id": "T18",
+      "id": "skill.resolve",
+      "cli": "skill resolve",
+      "authorization_class": "R/S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "skill_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "versions": {
+            "type": "object"
+          },
+          "context_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "skill_ids"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "resolution_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "skill_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "resolution_ref",
+          "skill_ids",
+          "missing"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "skill IDs, task context refs, versions",
+      "master_output_summary": "Resolved dependencies and required context; conflicts blocked"
+    },
+    {
+      "catalog_id": "T19",
+      "id": "context.build",
+      "cli": "context build",
+      "authorization_class": "R/S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "skill_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "max_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "classification": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/classification"
+          }
+        },
+        "required": [
+          "skill_refs",
+          "max_bytes",
+          "source_refs",
+          "classification"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "packet_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "selected_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "omitted_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "packet_ref",
+          "selected_bytes",
+          "omitted_count"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "task, skill refs, budget, sources, classification",
+      "master_output_summary": "Packet ID, manifest, omitted/redacted source refs, completeness"
+    },
+    {
+      "catalog_id": "T20",
+      "id": "memory.put",
+      "cli": "memory put",
+      "authorization_class": "S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "memory_item": {
+            "$ref": "https://aserf.local/schema/v1/memory-item.json"
+          }
+        },
+        "required": [
+          "memory_item"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "memory_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "memory_ref",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "typed item, provenance refs, validity, retention",
+      "master_output_summary": "Item/revision; reject secret or cross-project source"
+    },
+    {
+      "catalog_id": "T21",
+      "id": "memory.query",
+      "cli": "memory query",
+      "authorization_class": "R",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": false,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "item_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "item_refs",
+          "truncated"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "filters, task/project, bounds",
+      "master_output_summary": "Sorted scoped items with freshness and source"
+    },
+    {
+      "catalog_id": "T22",
+      "id": "memory.forget",
+      "cli": "memory forget",
+      "authorization_class": "S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": false,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "memory_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "memory_refs",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "tombstone_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "invalidated_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "tombstone_refs",
+          "invalidated_refs"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "item IDs, reason, authorization",
+      "master_output_summary": "Tombstones/purge report and impact on refs"
+    },
+    {
+      "catalog_id": "T23",
+      "id": "decision.record",
+      "cli": "decision record",
+      "authorization_class": "S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": true,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "$ref": "https://aserf.local/schema/v1/decision.json"
+          }
+        },
+        "required": [
+          "decision"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "decision_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "decision_ref",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "question/options/rationale/status, source, predecessor",
+      "master_output_summary": "Decision ID/revision; approved status requires authority"
+    },
+    {
+      "catalog_id": "T24",
+      "id": "evidence.capture",
+      "cli": "evidence capture",
+      "authorization_class": "R/S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "source_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "kind": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "observation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "claim_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "classification": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/classification"
+          }
+        },
+        "required": [
+          "source_ref",
+          "kind",
+          "observation",
+          "claim_refs",
+          "classification"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "evidence_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "digest": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+          },
+          "validity": {
+            "type": "string",
+            "enum": [
+              "valid",
+              "stale",
+              "unknown",
+              "invalid"
+            ]
+          }
+        },
+        "required": [
+          "evidence_ref",
+          "digest",
+          "validity"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "source ref, kind, observation, claim refs, classification",
+      "master_output_summary": "Evidence ID/hash, freshness and limitations"
+    },
+    {
+      "catalog_id": "T25",
+      "id": "evidence.validate",
+      "cli": "evidence validate",
+      "authorization_class": "R/S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "snapshot_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          }
+        },
+        "required": [
+          "evidence_refs",
+          "snapshot_ref"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "report_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "valid_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "stale_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "unknown_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "report_ref",
+          "valid_refs",
+          "stale_refs",
+          "unknown_refs"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "evidence IDs, snapshot",
+      "master_output_summary": "Valid/stale/unknown with reason and missing refs"
+    },
+    {
+      "catalog_id": "T26",
+      "id": "change.assess",
+      "cli": "change assess",
+      "authorization_class": "R/S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "baseline_snapshot_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "changeset_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "scope_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "plan_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          }
+        },
+        "required": [
+          "baseline_snapshot_ref",
+          "changeset_ref",
+          "scope_ref",
+          "plan_ref"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "report_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "scope_status": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "blocked",
+              "unknown"
+            ]
+          },
+          "blocked_paths": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "report_ref",
+          "scope_status",
+          "blocked_paths"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "baseline, actual change set, scope/plan refs",
+      "master_output_summary": "Drift report, blocked paths, allowed changes"
+    },
+    {
+      "catalog_id": "T27",
+      "id": "command.list",
+      "cli": "command list",
+      "authorization_class": "R",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": false,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "profile_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "mode": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/mode"
+          },
+          "risk": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/risk"
+          }
+        },
+        "required": [
+          "profile_ids"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "command_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "command_ids"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "profile IDs, mode, risk filters",
+      "master_output_summary": "Catalog entries, executable/arg specs, network flags"
+    },
+    {
+      "catalog_id": "T28",
+      "id": "command.preview",
+      "cli": "command preview",
+      "authorization_class": "R",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "command_id": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "args": {
+            "type": "object"
+          },
+          "cwd_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+          }
+        },
+        "required": [
+          "command_id",
+          "args",
+          "cwd_ref"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "preview_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "decision_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "argv_redacted": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "preview_ref",
+          "decision_ref",
+          "argv_redacted"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "command ID, typed args, cwd, task",
+      "master_output_summary": "Resolved argv (redacted), policy decision, prerequisites; no process"
+    },
+    {
+      "catalog_id": "T29",
+      "id": "command.run",
+      "cli": "command run",
+      "authorization_class": "V",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "command_id": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "args": {
+            "type": "object"
+          },
+          "cwd_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "command_id",
+          "args",
+          "cwd_ref"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "run_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "execution_status": {
+            "type": "string",
+            "enum": [
+              "success",
+              "blocked",
+              "invalid",
+              "failed",
+              "timeout",
+              "interrupted",
+              "conflict",
+              "unknown"
+            ]
+          },
+          "check_outcome": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/check_outcome"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "run_ref",
+          "execution_status",
+          "check_outcome",
+          "evidence_refs"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "command ID, typed args, cwd ref, timeout within bounds, approval refs",
+      "master_output_summary": "Process/verification receipt; missing tool/timeout/failure distinct"
+    },
+    {
+      "catalog_id": "T30",
+      "id": "verify.run",
+      "cli": "verify run",
+      "authorization_class": "V",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "plan_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "plan_digest": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+          },
+          "selected_check_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "plan_ref",
+          "plan_digest"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "run_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "aggregate_outcome": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/check_outcome"
+          },
+          "required_not_run": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "run_refs",
+          "aggregate_outcome",
+          "required_not_run"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "verification plan and selected checks, task/plan digests",
+      "master_output_summary": "Check receipts and aggregate outcome; failure/skip policy"
+    },
+    {
+      "catalog_id": "T31",
+      "id": "verify.status",
+      "cli": "verify status",
+      "authorization_class": "R",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "plan_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          }
+        },
+        "required": [
+          "plan_ref"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "run_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "stale_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "required_not_run": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "aggregate_outcome": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/check_outcome"
+          }
+        },
+        "required": [
+          "run_refs",
+          "stale_refs",
+          "required_not_run",
+          "aggregate_outcome"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "task + plan revision",
+      "master_output_summary": "Required check outcomes, stale/absent results"
+    },
+    {
+      "catalog_id": "T32",
+      "id": "finding.record",
+      "cli": "finding record",
+      "authorization_class": "S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": true,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "finding": {
+            "$ref": "https://aserf.local/schema/v1/finding.json"
+          }
+        },
+        "required": [
+          "finding"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "finding_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "finding_ref",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "severity, evidence, affected criteria, status",
+      "master_output_summary": "Finding version; unsupported conclusion labeled"
+    },
+    {
+      "catalog_id": "T33",
+      "id": "review.record",
+      "cli": "review record",
+      "authorization_class": "S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": true,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "review": {
+            "$ref": "https://aserf.local/schema/v1/review.json"
+          }
+        },
+        "required": [
+          "review"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "review_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "disposition": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "changes_required",
+              "blocked",
+              "advisory"
+            ]
+          }
+        },
+        "required": [
+          "review_ref",
+          "disposition"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "reviewer kind/ref, change digest, findings/disposition",
+      "master_output_summary": "Review receipt; independence rule validated"
+    },
+    {
+      "catalog_id": "T34",
+      "id": "trace.generate",
+      "cli": "trace generate",
+      "authorization_class": "R/S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "requirement_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "changeset_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "requirement_refs",
+          "evidence_refs"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "matrix_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "missing_criteria": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "orphan_changes": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "matrix_ref",
+          "missing_criteria",
+          "orphan_changes"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "task, requirement/change/evidence refs",
+      "master_output_summary": "Coverage matrix and orphan/missing evidence"
+    },
+    {
+      "catalog_id": "T35",
+      "id": "checkpoint.create",
+      "cli": "checkpoint create",
+      "authorization_class": "S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": true,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "pending_action_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "summary",
+          "pending_action_refs"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "checkpoint_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "manifest_digest": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+          }
+        },
+        "required": [
+          "checkpoint_ref",
+          "manifest_digest"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "task, expected revision, summary/pending refs",
+      "master_output_summary": "Immutable checkpoint ID and digest, manifest"
+    },
+    {
+      "catalog_id": "T36",
+      "id": "checkpoint.validate",
+      "cli": "checkpoint validate",
+      "authorization_class": "R",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "checkpoint_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          }
+        },
+        "required": [
+          "checkpoint_ref"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "report_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "resume_eligible": {
+            "type": "boolean"
+          },
+          "reason_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "report_ref",
+          "resume_eligible",
+          "reason_codes"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "checkpoint ID, current project",
+      "master_output_summary": "Compatibility, integrity and resume eligibility"
+    },
+    {
+      "catalog_id": "T37",
+      "id": "task.resume",
+      "cli": "task resume",
+      "authorization_class": "R/S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": true,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "checkpoint_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "target_state": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/state"
+          }
+        },
+        "required": [
+          "checkpoint_ref",
+          "target_state"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "task_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "transition_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          }
+        },
+        "required": [
+          "task_ref",
+          "revision",
+          "transition_ref"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "checkpoint ID, target state, expected revision",
+      "master_output_summary": "Drift/approval/evidence check, transition or blocked"
+    },
+    {
+      "catalog_id": "T38",
+      "id": "handoff.create",
+      "cli": "handoff create",
+      "authorization_class": "R/S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "checkpoint_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "classification": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/classification"
+          },
+          "max_bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "checkpoint_ref",
+          "classification",
+          "max_bytes"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "handoff_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "artifact_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          }
+        },
+        "required": [
+          "handoff_ref",
+          "artifact_ref"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "task/checkpoint, destination classification, budget",
+      "master_output_summary": "Redacted bundle, manifest, pending work, risks"
+    },
+    {
+      "catalog_id": "T39",
+      "id": "report.generate",
+      "cli": "report generate",
+      "authorization_class": "R/S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "report_type": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "format": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "output_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+          }
+        },
+        "required": [
+          "report_type",
+          "format"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "digest": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+          }
+        },
+        "required": [
+          "artifact_ref",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "task, report type, format, safe output path",
+      "master_output_summary": "Markdown/JSON artifact IDs, source revision"
+    },
+    {
+      "catalog_id": "T40",
+      "id": "task.complete",
+      "cli": "task complete",
+      "authorization_class": "S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": true,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "final_snapshot_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "gate_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "final_snapshot_ref",
+          "gate_refs"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "completion_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "blocked"
+            ]
+          }
+        },
+        "required": [
+          "completion_ref",
+          "revision",
+          "outcome"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "task, expected revision, final snapshot, gate refs",
+      "master_output_summary": "Completion receipt or typed gate failures"
+    },
+    {
+      "catalog_id": "T41",
+      "id": "state.check",
+      "cli": "state check",
+      "authorization_class": "R",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": false,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "max_records": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "report_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "consistent": {
+            "type": "boolean"
+          },
+          "missing_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "report_ref",
+          "consistent",
+          "missing_refs"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "project, bounded diagnostics",
+      "master_output_summary": "Missing/invalid refs, integrity/transaction report"
+    },
+    {
+      "catalog_id": "T42",
+      "id": "state.backup",
+      "cli": "state backup",
+      "authorization_class": "S/X",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": false,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "destination_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+          },
+          "include_policy": {
+            "type": "boolean"
+          },
+          "classification": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/classification"
+          }
+        },
+        "required": [
+          "destination_ref",
+          "include_policy",
+          "classification"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "backup_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "manifest_digest": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+          }
+        },
+        "required": [
+          "backup_ref",
+          "manifest_digest"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "local approved destination, include policy, classification",
+      "master_output_summary": "Manifest and hash; no unapproved external path"
+    },
+    {
+      "catalog_id": "T43",
+      "id": "state.restore",
+      "cli": "state restore",
+      "authorization_class": "S/X",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": false,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "backup_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "target_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+          }
+        },
+        "required": [
+          "backup_ref",
+          "target_ref"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "restore_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "manifest_digest": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+          }
+        },
+        "required": [
+          "restore_ref",
+          "manifest_digest"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "local backup ref, target, dry_run, approval",
+      "master_output_summary": "Verified restore plan or receipt; conflicts preserved"
+    },
+    {
+      "catalog_id": "T44",
+      "id": "state.migrate",
+      "cli": "state migrate",
+      "authorization_class": "S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": false,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "target_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "backup_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          }
+        },
+        "required": [
+          "target_version",
+          "backup_ref"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "migration_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "target_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "migration_ref",
+          "target_version"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "target schema, backup ref, dry_run, approval if changes",
+      "master_output_summary": "Migration report; transaction, compatibility errors"
+    },
+    {
+      "catalog_id": "T45",
+      "id": "index.rebuild",
+      "cli": "index rebuild",
+      "authorization_class": "S",
+      "release_target": "1.1",
+      "project_required": true,
+      "task_required": false,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "index_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "index_version"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "report_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "record_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "report_ref",
+          "record_count"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "project, index version",
+      "master_output_summary": "Rebuildable index statistics; source records untouched"
+    },
+    {
+      "catalog_id": "T46",
+      "id": "adapter.inspect",
+      "cli": "adapter inspect",
+      "authorization_class": "R",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": false,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "adapter_id": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "adapter_id"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "capability_report_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          }
+        },
+        "required": [
+          "capability_report_ref"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "adapter ID/version",
+      "master_output_summary": "Capability report and compatibility/warnings"
+    },
+    {
+      "catalog_id": "T47",
+      "id": "adapter.prepare",
+      "cli": "adapter prepare",
+      "authorization_class": "S",
+      "release_target": "1.0-preview-only",
+      "project_required": true,
+      "task_required": false,
+      "expected_revision_required": false,
+      "preview_only": true,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "adapter_id": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "profile_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "adapter_id",
+          "profile_ids"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "preview_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "output_paths": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "preview_ref",
+          "output_paths"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "adapter ID, project/profile, dry_run",
+      "master_output_summary": "Rendered instructions/config preview; no overwrite"
+    },
+    {
+      "catalog_id": "T48",
+      "id": "artifact.export",
+      "cli": "artifact export",
+      "authorization_class": "X",
+      "release_target": "deferred",
+      "project_required": true,
+      "task_required": false,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "destination_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+          },
+          "classification": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/classification"
+          }
+        },
+        "required": [
+          "artifact_refs",
+          "destination_ref",
+          "classification"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "export_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "artifact_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "export_ref",
+          "artifact_refs"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "artifact IDs, destination, classification, approval",
+      "master_output_summary": "Redacted export receipt or denial"
+    },
+    {
+      "catalog_id": "T49",
+      "id": "task.pause",
+      "cli": "task pause",
+      "authorization_class": "S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": true,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "checkpoint_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "incomplete": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "reason",
+          "incomplete"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "task_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "checkpoint_ref": {
+            "anyOf": [
+              {
+                "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "task_ref",
+          "revision",
+          "checkpoint_ref"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "task, reason, checkpoint ref or incomplete flag",
+      "master_output_summary": "PAUSED, pending action and revision"
+    },
+    {
+      "catalog_id": "T50",
+      "id": "task.cancel",
+      "cli": "task cancel",
+      "authorization_class": "S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": true,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "task_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "event_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          }
+        },
+        "required": [
+          "task_ref",
+          "revision",
+          "event_ref"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "task, reason, actor authorization",
+      "master_output_summary": "CANCELLED, retained changes/evidence, no rollback"
+    },
+    {
+      "catalog_id": "T51",
+      "id": "profile.resolve",
+      "cli": "profile resolve",
+      "authorization_class": "R/S",
+      "release_target": "1.0",
+      "project_required": true,
+      "task_required": false,
+      "expected_revision_required": false,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "profile_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "detection_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "profile_ids"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "resolution_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "profile_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "command_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "resolution_ref",
+          "profile_ids",
+          "command_ids"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "profile IDs, root, detection evidence",
+      "master_output_summary": "Resolved catalog and capability requirements"
+    },
+    {
+      "catalog_id": "T52",
+      "id": "change.apply",
+      "cli": "change apply",
+      "authorization_class": "M / deferred",
+      "release_target": "deferred",
+      "project_required": true,
+      "task_required": true,
+      "expected_revision_required": true,
+      "preview_only": false,
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "changeset_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "patch_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "current_snapshot_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "scope_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          }
+        },
+        "required": [
+          "changeset_ref",
+          "patch_ref",
+          "current_snapshot_ref",
+          "scope_ref"
+        ],
+        "additionalProperties": false
+      },
+      "success_data_schema": {
+        "type": "object",
+        "properties": {
+          "receipt_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "changeset_ref": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          }
+        },
+        "required": [
+          "receipt_ref",
+          "changeset_ref"
+        ],
+        "additionalProperties": false
+      },
+      "master_input_summary": "change set, explicit patch, current file hashes, scope approval",
+      "master_output_summary": "Atomic/controlled file application receipt; reject if drift or binary/unsupported patch"
+    }
+  ]
+}

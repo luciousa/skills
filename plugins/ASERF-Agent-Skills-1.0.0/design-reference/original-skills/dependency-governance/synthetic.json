@@ -1,0 +1,13 @@
+{
+  "skill_id": "dependency-governance",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Add/update/remove dependency proposed",
+  "input_context": [
+    "scope"
+  ],
+  "expected_output": "aserf.decision/v1",
+  "expected_acceptance": "Dependency decision and bounded change",
+  "negative_case": "No automatic package installation.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

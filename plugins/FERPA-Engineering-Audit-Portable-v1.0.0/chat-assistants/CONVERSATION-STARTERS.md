@@ -1,0 +1,5 @@
+- Run a scoped FERPA audit of these sanitized code excerpts.
+- Identify FERPA risks in this proposed data flow and architecture.
+- Assess whether this consent and vendor disclosure design supports applicable FERPA rules.
+- Design synthetic tests for cross-tenant access, AI data egress, and disclosure records.
+- Recommend a prioritized remediation plan with verification criteria.

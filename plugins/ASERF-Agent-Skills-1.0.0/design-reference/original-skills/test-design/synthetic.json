@@ -1,0 +1,13 @@
+{
+  "skill_id": "test-design",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Before implementation/verification",
+  "input_context": [
+    "requirement"
+  ],
+  "expected_output": "aserf.plan/v1",
+  "expected_acceptance": "Test matrix, fixture plan and missing coverage",
+  "negative_case": "A missing negative test stays a gap.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

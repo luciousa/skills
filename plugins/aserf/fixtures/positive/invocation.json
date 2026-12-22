@@ -1,0 +1,36 @@
+{
+  "case_id": "invocation",
+  "schema_name": "invocation",
+  "expected_valid": true,
+  "data": {
+    "schema": "aserf.invocation/v1",
+    "schema_version": "1.0.0",
+    "project_id": "11111111-1111-4111-8111-111111111111",
+    "record_id": "invocation-001",
+    "revision": 1,
+    "created_at": "2026-12-20T18:30:00Z",
+    "actor": {
+      "kind": "human-local",
+      "ref": "synthetic-user"
+    },
+    "task_id": "22222222-2222-4222-8222-222222222222",
+    "command_id": "dotnet.test",
+    "command_version": "1.0.0",
+    "argv_redacted": [
+      "dotnet",
+      "test",
+      "src/Example.csproj",
+      "--no-restore"
+    ],
+    "cwd_ref": ".",
+    "policy_decision_ref": "policy-decision-001",
+    "approval_refs": [
+      "approval-001"
+    ],
+    "status": "pending",
+    "input_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "started_at": null,
+    "receipt_ref": null
+  },
+  "note": "Synthetic structural fixture; does not represent actual project actions, authority or evidence."
+}

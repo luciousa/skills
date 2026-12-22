@@ -1,0 +1,33 @@
+{
+  "schema": "aserf.skill/v1",
+  "schema_version": "1.0.0",
+  "id": "checkpoint-create",
+  "catalog_id": "SK-29",
+  "version": "1.0.0",
+  "title": "Checkpoint Create",
+  "allowed_modes": [
+    "DISCOVER",
+    "PLAN_ONLY",
+    "IMPLEMENT",
+    "VERIFY_ONLY",
+    "REVIEW_ONLY",
+    "HANDOFF"
+  ],
+  "depends_on": [
+    "context-assembly"
+  ],
+  "required_context": [
+    "task",
+    "snapshot"
+  ],
+  "tool_ids": [
+    "checkpoint.create"
+  ],
+  "output_schema": "aserf.checkpoint/v1",
+  "classification": "INTERNAL",
+  "completion_checks": [
+    "validate-output-schema",
+    "verify-task-project",
+    "report-blockers-and-limitations"
+  ]
+}

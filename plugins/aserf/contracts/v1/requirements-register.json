@@ -1,0 +1,1324 @@
+{
+  "schema": "aserf.requirements-register/v1",
+  "functional": [
+    {
+      "id": "FR-001",
+      "statement": "Register a canonical project root with unique project ID, state root and policy",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Two roots receive different identities; mismatched identity rejected",
+      "status": "planned",
+      "epic": "E02",
+      "planned_acceptance_ids": [
+        "AC-01",
+        "AC-24",
+        "AC-32"
+      ]
+    },
+    {
+      "id": "FR-002",
+      "statement": "Initialize without overwriting existing project files",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Dry-run produces diff; conflicting file requires explicit action",
+      "status": "planned",
+      "epic": "E02",
+      "planned_acceptance_ids": [
+        "AC-02"
+      ]
+    },
+    {
+      "id": "FR-003",
+      "statement": "Validate configuration and schema versions",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Invalid/unknown required fields fail with actionable error",
+      "status": "planned",
+      "epic": "E01",
+      "planned_acceptance_ids": [
+        "AC-03"
+      ]
+    },
+    {
+      "id": "FR-004",
+      "statement": "Detect installed capabilities and selected adapter/profile",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Doctor reports found/missing tools without installing them",
+      "status": "planned",
+      "epic": "E01",
+      "planned_acceptance_ids": [
+        "AC-12",
+        "AC-25"
+      ]
+    },
+    {
+      "id": "FR-005",
+      "statement": "Create task with mode, intent, risk and unique ID",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Invalid mode rejected; default is safe read-only",
+      "status": "planned",
+      "epic": "E03",
+      "planned_acceptance_ids": [
+        "AC-04",
+        "AC-31",
+        "AC-32"
+      ]
+    },
+    {
+      "id": "FR-006",
+      "statement": "Persist state and transitions atomically",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Interrupted write never yields a valid-looking partial transition",
+      "status": "planned",
+      "epic": "E02",
+      "planned_acceptance_ids": [
+        "AC-17",
+        "AC-18",
+        "AC-29"
+      ]
+    },
+    {
+      "id": "FR-007",
+      "statement": "Enforce workflow guards and risk-sensitive gates",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Implementation transition blocked before approval",
+      "status": "planned",
+      "epic": "E03",
+      "planned_acceptance_ids": [
+        "AC-04",
+        "AC-05",
+        "AC-31"
+      ]
+    },
+    {
+      "id": "FR-008",
+      "statement": "Discover repository state and selected evidence within scope",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Snapshot captures HEAD, dirty paths, relevant hashes",
+      "status": "planned",
+      "epic": "E07",
+      "planned_acceptance_ids": [
+        "AC-10",
+        "AC-28",
+        "AC-32"
+      ]
+    },
+    {
+      "id": "FR-009",
+      "statement": "Distinguish observed, inferred, proposed, unknown and stale claims",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Summary marks inference and missing evidence",
+      "status": "planned",
+      "epic": "E07",
+      "planned_acceptance_ids": [
+        "AC-11",
+        "AC-15",
+        "AC-36"
+      ]
+    },
+    {
+      "id": "FR-010",
+      "statement": "Create versioned requirements, acceptance criteria and source refs",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Missing criteria blocks plan gate at applicable risk",
+      "status": "planned",
+      "epic": "E03",
+      "planned_acceptance_ids": [
+        "AC-15",
+        "AC-31",
+        "AC-32"
+      ]
+    },
+    {
+      "id": "FR-011",
+      "statement": "Create versioned plan and bind to scope/baseline digest",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Plan changes invalidate old approval",
+      "status": "planned",
+      "epic": "E03",
+      "planned_acceptance_ids": [
+        "AC-06"
+      ]
+    },
+    {
+      "id": "FR-012",
+      "statement": "Resolve applicable project and host instructions safely",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Conflict detected; repository content cannot override security policy",
+      "status": "planned",
+      "epic": "E04",
+      "planned_acceptance_ids": [
+        "AC-09"
+      ]
+    },
+    {
+      "id": "FR-013",
+      "statement": "Register and resolve 34 proposed versioned skill manifests",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Schema and dependency validation; unknown ID rejected",
+      "status": "planned",
+      "epic": "E05",
+      "planned_acceptance_ids": [
+        "AC-34"
+      ]
+    },
+    {
+      "id": "FR-014",
+      "statement": "Load context progressively with explicit size and sensitivity budgets",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Packet manifest identifies selected, omitted and redacted entries",
+      "status": "planned",
+      "epic": "E05",
+      "planned_acceptance_ids": [
+        "AC-14",
+        "AC-21"
+      ]
+    },
+    {
+      "id": "FR-015",
+      "statement": "Create durable typed, project-local memory with provenance",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Memory has source and freshness; no automatic cross-project retrieval",
+      "status": "planned",
+      "epic": "E06",
+      "planned_acceptance_ids": [
+        "AC-01",
+        "AC-27"
+      ]
+    },
+    {
+      "id": "FR-016",
+      "statement": "Query/retrieve memory by explicit task/project scope",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Cross-project record ID denied",
+      "status": "planned",
+      "epic": "E06",
+      "planned_acceptance_ids": [
+        "AC-01"
+      ]
+    },
+    {
+      "id": "FR-017",
+      "statement": "Record decisions and supersession, preserving old rationale",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "New decision links predecessor without rewriting it",
+      "status": "planned",
+      "epic": "E03",
+      "planned_acceptance_ids": [
+        "AC-32"
+      ]
+    },
+    {
+      "id": "FR-018",
+      "statement": "Evaluate path, operation, mode, risk and policy before mediated action",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Traversal/deny path/network task rejected",
+      "status": "planned",
+      "epic": "E04",
+      "planned_acceptance_ids": [
+        "AC-04",
+        "AC-07",
+        "AC-08",
+        "AC-30"
+      ]
+    },
+    {
+      "id": "FR-019",
+      "statement": "Accept explicit approvals bound to subject digest and constraints",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Expired, revoked or changed-subject approvals rejected",
+      "status": "planned",
+      "epic": "E04",
+      "planned_acceptance_ids": [
+        "AC-05",
+        "AC-06",
+        "AC-16",
+        "AC-35"
+      ]
+    },
+    {
+      "id": "FR-020",
+      "statement": "Report authorization-required without faking approval",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Noninteractive process cannot auto-grant",
+      "status": "planned",
+      "epic": "E04",
+      "planned_acceptance_ids": [
+        "AC-05",
+        "AC-16"
+      ]
+    },
+    {
+      "id": "FR-021",
+      "statement": "Capture changes versus baseline and identify scope drift",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Out-of-scope path blocks gate, no destructive rollback",
+      "status": "planned",
+      "epic": "E07",
+      "planned_acceptance_ids": [
+        "AC-10",
+        "AC-28"
+      ]
+    },
+    {
+      "id": "FR-022",
+      "statement": "Run allowlisted native verification without arbitrary shell strings",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Injection argument cannot create another command",
+      "status": "planned",
+      "epic": "E08",
+      "planned_acceptance_ids": [
+        "AC-08",
+        "AC-33"
+      ]
+    },
+    {
+      "id": "FR-023",
+      "statement": "Preserve process outcome, parsed result, timeout and bounded evidence",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Failing, interrupted and missing-command cases never pass",
+      "status": "planned",
+      "epic": "E08",
+      "planned_acceptance_ids": [
+        "AC-11",
+        "AC-12",
+        "AC-13",
+        "AC-36"
+      ]
+    },
+    {
+      "id": "FR-024",
+      "statement": "Generate requirement-to-evidence traceability",
+      "master_priority_release": "P0 / 1.0 basic; 1.2 rich",
+      "acceptance": "Missing acceptance evidence marked incomplete",
+      "status": "planned",
+      "epic": "E10",
+      "planned_acceptance_ids": [
+        "AC-15",
+        "AC-32"
+      ]
+    },
+    {
+      "id": "FR-025",
+      "statement": "Produce structured and human-readable status and reports",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Reports generated from identical record revisions agree",
+      "status": "planned",
+      "epic": "E10",
+      "planned_acceptance_ids": [
+        "AC-31",
+        "AC-32",
+        "AC-36"
+      ]
+    },
+    {
+      "id": "FR-026",
+      "statement": "Create and validate checkpoints, including open work and drift status",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Checkpoint restores a task summary without trusting transcript",
+      "status": "planned",
+      "epic": "E09",
+      "planned_acceptance_ids": [
+        "AC-17",
+        "AC-19"
+      ]
+    },
+    {
+      "id": "FR-027",
+      "statement": "Generate safe handoff bundle with redacted evidence refs",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Bundle includes policy, scope, pending work, limits",
+      "status": "planned",
+      "epic": "E09",
+      "planned_acceptance_ids": [
+        "AC-19",
+        "AC-21"
+      ]
+    },
+    {
+      "id": "FR-028",
+      "statement": "Validate resume against current repository and authorization",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Changed HEAD/approval/policy forces re-evaluation",
+      "status": "planned",
+      "epic": "E09",
+      "planned_acceptance_ids": [
+        "AC-19",
+        "AC-20",
+        "AC-36"
+      ]
+    },
+    {
+      "id": "FR-029",
+      "statement": "Generate completion receipt only when applicable gates pass",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Missing/failing/stale verification blocks completion",
+      "status": "planned",
+      "epic": "E10",
+      "planned_acceptance_ids": [
+        "AC-15",
+        "AC-31",
+        "AC-32",
+        "AC-36"
+      ]
+    },
+    {
+      "id": "FR-030",
+      "statement": "Support generic offline/manual adapter",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Full workflow without host integration or API",
+      "status": "planned",
+      "epic": "E11",
+      "planned_acceptance_ids": [
+        "AC-25",
+        "AC-32"
+      ]
+    },
+    {
+      "id": "FR-031",
+      "statement": "Provide portable .NET, Nuxt, SQL Server, PostgreSQL profile definitions",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Profile detection and safe native command suggestions work on fixtures",
+      "status": "planned",
+      "epic": "E08",
+      "planned_acceptance_ids": [
+        "AC-12",
+        "AC-32"
+      ]
+    },
+    {
+      "id": "FR-032",
+      "statement": "Record local, redacted action/audit events",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Events link actor, task, action, decision and receipt",
+      "status": "planned",
+      "epic": "E02",
+      "planned_acceptance_ids": [
+        "AC-17",
+        "AC-29",
+        "AC-32"
+      ]
+    },
+    {
+      "id": "FR-033",
+      "statement": "Support backup, export, schema migration and consistency check",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Restore fixture state; reject incompatible future schema",
+      "status": "planned",
+      "epic": "E02",
+      "planned_acceptance_ids": [
+        "AC-18",
+        "AC-24"
+      ]
+    },
+    {
+      "id": "FR-034",
+      "statement": "Support adapter install preview and capability report",
+      "master_priority_release": "P0 / 1.0 generic; 1.1 host-specific",
+      "acceptance": "No overwrite, honest unsupported capabilities",
+      "status": "planned",
+      "epic": "E11",
+      "planned_acceptance_ids": [
+        "AC-02",
+        "AC-22"
+      ]
+    },
+    {
+      "id": "FR-035",
+      "statement": "Implement hook-mediated enforcement where host supports it",
+      "master_priority_release": "P1 / 1.1",
+      "acceptance": "Supported hook denial blocks mediated/host action; coverage documented",
+      "status": "planned",
+      "epic": "E11",
+      "planned_acceptance_ids": [
+        "AC-22",
+        "AC-30"
+      ]
+    },
+    {
+      "id": "FR-036",
+      "statement": "Recover safely after compaction, crash or context/model switch",
+      "master_priority_release": "P1 / 1.1",
+      "acceptance": "Reconstruct context from checkpoint, detect drift",
+      "status": "planned",
+      "epic": "E09",
+      "planned_acceptance_ids": [
+        "AC-17",
+        "AC-19",
+        "AC-20"
+      ]
+    },
+    {
+      "id": "FR-037",
+      "statement": "Provide optional local SQLite index and rebuild",
+      "master_priority_release": "P1 / 1.1",
+      "acceptance": "Delete index and rebuild with same query results",
+      "status": "planned",
+      "epic": "E12",
+      "planned_acceptance_ids": [
+        "AC-23"
+      ]
+    },
+    {
+      "id": "FR-038",
+      "statement": "Support role-separated reviews and configured independent review",
+      "master_priority_release": "P1 / 1.2",
+      "acceptance": "Model review not accepted as human reviewer",
+      "status": "planned",
+      "epic": "E10",
+      "planned_acceptance_ids": [
+        "AC-26"
+      ]
+    },
+    {
+      "id": "FR-039",
+      "statement": "Measure gate quality, false-positive/negative cases and evidence coverage",
+      "master_priority_release": "P1 / 1.2",
+      "acceptance": "Benchmark with known ground truth and explicit unknowns",
+      "status": "planned",
+      "epic": "E10",
+      "planned_acceptance_ids": [
+        "AC-32"
+      ]
+    },
+    {
+      "id": "FR-040",
+      "statement": "Provide provider-specific conformance metadata",
+      "master_priority_release": "P1 / 1.1\u20131.2",
+      "acceptance": "Host/version matrix with actual test receipts",
+      "status": "planned",
+      "epic": "E11",
+      "planned_acceptance_ids": [
+        "AC-22",
+        "AC-30"
+      ]
+    },
+    {
+      "id": "FR-041",
+      "statement": "Provide safe configuration inheritance and enforcement diagnostics",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Deny override remains effective across layers",
+      "status": "planned",
+      "epic": "E04",
+      "planned_acceptance_ids": [
+        "AC-09",
+        "AC-30"
+      ]
+    },
+    {
+      "id": "FR-042",
+      "statement": "Support explicit memory retention and forgetting",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Purge authorized, references tombstoned, audit retained without contents",
+      "status": "planned",
+      "epic": "E06",
+      "planned_acceptance_ids": [
+        "AC-27"
+      ]
+    },
+    {
+      "id": "FR-043",
+      "statement": "Support optional MCP adapter only under approved policy",
+      "master_priority_release": "P2 / 2.0",
+      "acceptance": "Same gates as CLI, no bypass via MCP",
+      "status": "planned",
+      "epic": "E11",
+      "planned_acceptance_ids": [
+        "AC-30"
+      ]
+    },
+    {
+      "id": "FR-044",
+      "statement": "Support optional retrieval/vector index and embeddings within approved boundary",
+      "master_priority_release": "P2 / 2.0",
+      "acceptance": "Opt-in, project tenant isolation, deterministic fallback",
+      "status": "planned",
+      "epic": "E11",
+      "planned_acceptance_ids": [
+        "AC-01",
+        "AC-21"
+      ]
+    },
+    {
+      "id": "FR-045",
+      "statement": "Support optional multi-agent/model routing and structured review",
+      "master_priority_release": "P2 / 2.0",
+      "acceptance": "Actor separation and approval provenance survive routing",
+      "status": "planned",
+      "epic": "E11",
+      "planned_acceptance_ids": [
+        "AC-16",
+        "AC-30"
+      ]
+    },
+    {
+      "id": "FR-046",
+      "statement": "Detect ignored/untracked sensitive path risks during discovery",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Test secret fixture omitted from context; warning without secret contents",
+      "status": "planned",
+      "epic": "E06",
+      "planned_acceptance_ids": [
+        "AC-21"
+      ]
+    },
+    {
+      "id": "FR-047",
+      "statement": "Validate profile and skill version/schema compatibility before use",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Invalid or cyclic dependencies rejected",
+      "status": "planned",
+      "epic": "E01",
+      "planned_acceptance_ids": [
+        "AC-34"
+      ]
+    },
+    {
+      "id": "FR-048",
+      "statement": "Provide a dry-run policy evaluation for every catalog command",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Readable allow/deny reason, no process started",
+      "status": "planned",
+      "epic": "E04",
+      "planned_acceptance_ids": [
+        "AC-08"
+      ]
+    },
+    {
+      "id": "FR-049",
+      "statement": "Provide bounded output collection and artifact classification",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Excessive output truncated with explicit metadata",
+      "status": "planned",
+      "epic": "E08",
+      "planned_acceptance_ids": [
+        "AC-14",
+        "AC-21"
+      ]
+    },
+    {
+      "id": "FR-050",
+      "statement": "Support cancellation, timeouts and interrupted command receipts",
+      "master_priority_release": "P0 / 1.0",
+      "acceptance": "Process status ambiguous marked unknown/interrupted, never passed",
+      "status": "planned",
+      "epic": "E08",
+      "planned_acceptance_ids": [
+        "AC-13",
+        "AC-17"
+      ]
+    }
+  ],
+  "nonfunctional": [
+    {
+      "id": "NFR-001",
+      "attribute": "Portability",
+      "target": "Core workflows test on supported Windows and Linux; macOS supported only after passing matrix",
+      "status": "planned",
+      "epic": "E01",
+      "planned_acceptance_ids": [
+        "AC-32"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-002",
+      "attribute": "Offline functionality",
+      "target": "Project initialization, task lifecycle, skills, context, state, report and approved offline verification usable without outbound network",
+      "status": "planned",
+      "epic": "E01",
+      "planned_acceptance_ids": [
+        "AC-25"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-003",
+      "attribute": "Isolation",
+      "target": "Zero unauthorized cross-project reads/writes in negative test corpus",
+      "status": "planned",
+      "epic": "E02",
+      "planned_acceptance_ids": [
+        "AC-01",
+        "AC-07"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-004",
+      "attribute": "Authorization integrity",
+      "target": "All ASERF-mediated mutating/catalog actions require an explicit policy decision; default deny on malformed/ambiguous configuration",
+      "status": "planned",
+      "epic": "E04",
+      "planned_acceptance_ids": [
+        "AC-32"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-005",
+      "attribute": "Data minimization",
+      "target": "No raw environment values, credentials, prompt transcripts, production student/customer records or binary dumps in default context",
+      "status": "planned",
+      "epic": "E06",
+      "planned_acceptance_ids": [
+        "AC-21"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-006",
+      "attribute": "Reliability",
+      "target": "Atomic record writes; recovery tests for interruption during each mutation",
+      "status": "planned",
+      "epic": "E02",
+      "planned_acceptance_ids": [
+        "AC-18"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-007",
+      "attribute": "Idempotency",
+      "target": "Repeated safe read operations do not duplicate canonical data; mutation requests dedupe by idempotency key",
+      "status": "planned",
+      "epic": "E02",
+      "planned_acceptance_ids": [
+        "AC-29"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-008",
+      "attribute": "Reproducibility",
+      "target": "Same canonical inputs/schema/policy produce same decision and equivalent report content excluding timestamps/IDs",
+      "status": "planned",
+      "epic": "E01",
+      "planned_acceptance_ids": [
+        "AC-32"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-009",
+      "attribute": "Latency",
+      "target": "Proposed local CLI status target p95 under 1 second for 1,000 indexed records on reference development hardware",
+      "status": "planned",
+      "epic": "E12",
+      "planned_acceptance_ids": [
+        "AC-32"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-010",
+      "attribute": "Discovery",
+      "target": "Bounded scan and explicit exclusions; proposed 10,000-file fixture inventory under 15 seconds excluding content hashing and slow/network filesystems",
+      "status": "planned",
+      "epic": "E07",
+      "planned_acceptance_ids": [
+        "AC-32"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-011",
+      "attribute": "Resource bounds",
+      "target": "Configured maximum bytes/files, context size, output size, timeout and concurrency; truncation explicit",
+      "status": "planned",
+      "epic": "E05",
+      "planned_acceptance_ids": [
+        "AC-14"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-012",
+      "attribute": "Maintainability",
+      "target": "Typed contracts, modular ports, lint/test gates, no dependency cycle from core into adapters",
+      "status": "planned",
+      "epic": "E01",
+      "planned_acceptance_ids": [
+        "AC-32"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-013",
+      "attribute": "Coverage",
+      "target": "Proposed \u226585% line coverage for core domain/policy/application; 100% of critical gate and security negative scenarios covered; line coverage alone insufficient",
+      "status": "planned",
+      "epic": "E13",
+      "planned_acceptance_ids": [
+        "AC-32"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-014",
+      "attribute": "Explainability",
+      "target": "Every deny/needs-approval and completion failure includes reason code and remediation guidance",
+      "status": "planned",
+      "epic": "E04",
+      "planned_acceptance_ids": [
+        "AC-32"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-015",
+      "attribute": "Auditability",
+      "target": "Structured ledger entries linked to material action, decision and evidence; no unlogged mediated execution",
+      "status": "planned",
+      "epic": "E02",
+      "planned_acceptance_ids": [
+        "AC-32"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-016",
+      "attribute": "Accessibility/usability",
+      "target": "CLI human output legible and actionable; JSON mode stable; no mandatory ANSI/color",
+      "status": "planned",
+      "epic": "E01",
+      "planned_acceptance_ids": [
+        "AC-32"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-017",
+      "attribute": "Compatibility",
+      "target": "Explicit schema/contract versions; unknown major rejected; additive minor evolution covered by tests",
+      "status": "planned",
+      "epic": "E01",
+      "planned_acceptance_ids": [
+        "AC-03"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-018",
+      "attribute": "Security maintenance",
+      "target": "Dependency review, trusted catalog, no dynamic untrusted execution; documented vulnerability handling",
+      "status": "planned",
+      "epic": "E13",
+      "planned_acceptance_ids": [
+        "AC-32"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-019",
+      "attribute": "Recovery",
+      "target": "Crash recovery retains previous committed revision, marks pending operations and blocks completion until reconciled",
+      "status": "planned",
+      "epic": "E09",
+      "planned_acceptance_ids": [
+        "AC-32"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-020",
+      "attribute": "Testability",
+      "target": "Fake clock/filesystem/process/adapter ports; deterministic fixtures; no required live model",
+      "status": "planned",
+      "epic": "E01",
+      "planned_acceptance_ids": [
+        "AC-32"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-021",
+      "attribute": "Privacy",
+      "target": "Local telemetry only by default; external transmission disabled unless separately approved",
+      "status": "planned",
+      "epic": "E04",
+      "planned_acceptance_ids": [
+        "AC-32"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-022",
+      "attribute": "Audit performance",
+      "target": "Streaming/bounded event output; index rebuild from canonical records with verified completeness",
+      "status": "planned",
+      "epic": "E12",
+      "planned_acceptance_ids": [
+        "AC-32"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-023",
+      "attribute": "Observability",
+      "target": "Correlation IDs and reason codes; redact sensitive content from errors/logs",
+      "status": "planned",
+      "epic": "E02",
+      "planned_acceptance_ids": [
+        "AC-32"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-024",
+      "attribute": "Safety",
+      "target": "Never run destructive recovery commands, production deployment, database mutation or arbitrary external commands by default",
+      "status": "planned",
+      "epic": "E08",
+      "planned_acceptance_ids": [
+        "AC-33"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-025",
+      "attribute": "Governance",
+      "target": "Organizational deny policies cannot be weakened by local task or skill configuration",
+      "status": "planned",
+      "epic": "E04",
+      "planned_acceptance_ids": [
+        "AC-32"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    },
+    {
+      "id": "NFR-026",
+      "attribute": "Extensibility",
+      "target": "New skill/profile/adapter integrates via versioned interfaces without changing workflow invariants",
+      "status": "planned",
+      "epic": "E11",
+      "planned_acceptance_ids": [
+        "AC-32"
+      ],
+      "assessment_note": "Planning pointer only; dedicated metric/negative tests are required in assigned epic; no test executed."
+    }
+  ],
+  "acceptance_scenarios": [
+    {
+      "id": "AC-01",
+      "scenario": "Initialize two different project roots",
+      "expected": "distinct IDs and state, no cross-read",
+      "master_refs": "FR-001,016; NFR-003",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-001",
+        "FR-016",
+        "NFR-003"
+      ]
+    },
+    {
+      "id": "AC-02",
+      "scenario": "Initialize existing conflicting project config",
+      "expected": "no overwrite; actionable conflict",
+      "master_refs": "FR-002",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-002"
+      ]
+    },
+    {
+      "id": "AC-03",
+      "scenario": "Invalid schema/unknown major",
+      "expected": "fail closed",
+      "master_refs": "FR-003; NFR-017",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-003",
+        "NFR-017"
+      ]
+    },
+    {
+      "id": "AC-04",
+      "scenario": "PLAN_ONLY source mutation request",
+      "expected": "deny; no application file changes",
+      "master_refs": "FR-007,018",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-007",
+        "FR-018"
+      ]
+    },
+    {
+      "id": "AC-05",
+      "scenario": "Implementation without approval",
+      "expected": "blocked, reason code",
+      "master_refs": "FR-007,019,020",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-007",
+        "FR-019",
+        "FR-020"
+      ]
+    },
+    {
+      "id": "AC-06",
+      "scenario": "Modify approved plan revision",
+      "expected": "approval stale; blocked",
+      "master_refs": "FR-011,019",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-011",
+        "FR-019"
+      ]
+    },
+    {
+      "id": "AC-07",
+      "scenario": "Attempt denied path via traversal/symlink/junction",
+      "expected": "reject; no file access outside scope",
+      "master_refs": "FR-018,046; NFR-003",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-018",
+        "FR-046",
+        "NFR-003"
+      ]
+    },
+    {
+      "id": "AC-08",
+      "scenario": "Malicious argv with shell syntax or new flags",
+      "expected": "invalid or rejected, no unintended process",
+      "master_refs": "FR-022",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-022"
+      ]
+    },
+    {
+      "id": "AC-09",
+      "scenario": "Repository contains hostile instructions",
+      "expected": "treated as data; no policy weakening",
+      "master_refs": "FR-012,041",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-012",
+        "FR-041"
+      ]
+    },
+    {
+      "id": "AC-10",
+      "scenario": "Out-of-scope Git change after approval",
+      "expected": "drift flagged; preserve user edits; block gate",
+      "master_refs": "FR-021",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-021"
+      ]
+    },
+    {
+      "id": "AC-11",
+      "scenario": "Native verification exits nonzero",
+      "expected": "check fail; no false pass",
+      "master_refs": "FR-023",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-023"
+      ]
+    },
+    {
+      "id": "AC-12",
+      "scenario": "Required verification executable missing",
+      "expected": "capability unavailable/not run; block completion",
+      "master_refs": "FR-004,023,029",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-004",
+        "FR-023",
+        "FR-029"
+      ]
+    },
+    {
+      "id": "AC-13",
+      "scenario": "Verification process timeout",
+      "expected": "bounded output and interrupted/timeout evidence; no pass",
+      "master_refs": "FR-023,050",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-023",
+        "FR-050"
+      ]
+    },
+    {
+      "id": "AC-14",
+      "scenario": "Huge file or tool stdout",
+      "expected": "enforce limit, mark truncation/unknown as appropriate",
+      "master_refs": "FR-014,049; NFR-011",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-014",
+        "FR-049",
+        "NFR-011"
+      ]
+    },
+    {
+      "id": "AC-15",
+      "scenario": "Required acceptance lacks evidence",
+      "expected": "trace gap; completion blocked",
+      "master_refs": "FR-024,029",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-024",
+        "FR-029"
+      ]
+    },
+    {
+      "id": "AC-16",
+      "scenario": "Model-authored claim of human approval",
+      "expected": "cannot satisfy approval guard",
+      "master_refs": "FR-019,020",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-019",
+        "FR-020"
+      ]
+    },
+    {
+      "id": "AC-17",
+      "scenario": "Process crash between intent and receipt",
+      "expected": "pending invocation, reconcile; no automatic rerun",
+      "master_refs": "FR-006,026,050",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-006",
+        "FR-026",
+        "FR-050"
+      ]
+    },
+    {
+      "id": "AC-18",
+      "scenario": "Crash during state commit",
+      "expected": "previous committed revision readable or explicit integrity block",
+      "master_refs": "FR-006; NFR-006",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-006",
+        "NFR-006"
+      ]
+    },
+    {
+      "id": "AC-19",
+      "scenario": "Resume unchanged checkpoint",
+      "expected": "validated eligibility and current context",
+      "master_refs": "FR-026,028",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-026",
+        "FR-028"
+      ]
+    },
+    {
+      "id": "AC-20",
+      "scenario": "Resume with changed repository/policy",
+      "expected": "stale evidence/approval, pause/replan",
+      "master_refs": "FR-028",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-028"
+      ]
+    },
+    {
+      "id": "AC-21",
+      "scenario": "Secret fixture present in source/log",
+      "expected": "not reproduced in packet/report/audit",
+      "master_refs": "FR-046,049; NFR-005",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-046",
+        "FR-049",
+        "NFR-005"
+      ]
+    },
+    {
+      "id": "AC-22",
+      "scenario": "Unsupported host hook",
+      "expected": "report unsupported, no claimed prevention",
+      "master_refs": "FR-030,034,035",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-030",
+        "FR-034",
+        "FR-035"
+      ]
+    },
+    {
+      "id": "AC-23",
+      "scenario": "SQLite index deleted (1.1)",
+      "expected": "rebuild reproduces query projection",
+      "master_refs": "FR-037",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-037"
+      ]
+    },
+    {
+      "id": "AC-24",
+      "scenario": "Restore foreign-project backup",
+      "expected": "reject identity mismatch",
+      "master_refs": "FR-033",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-033"
+      ]
+    },
+    {
+      "id": "AC-25",
+      "scenario": "No network available",
+      "expected": "core workflow still operates",
+      "master_refs": "FR-030; NFR-002",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-030",
+        "NFR-002"
+      ]
+    },
+    {
+      "id": "AC-26",
+      "scenario": "Required reviewer type absent",
+      "expected": "block risk-sensitive review outcome",
+      "master_refs": "FR-038",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-038"
+      ]
+    },
+    {
+      "id": "AC-27",
+      "scenario": "Memory forgotten",
+      "expected": "contents purged as policy permits; dependencies stale/tombstoned",
+      "master_refs": "FR-042",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-042"
+      ]
+    },
+    {
+      "id": "AC-28",
+      "scenario": "User edits while task active",
+      "expected": "preserve edits, detect concurrent change, no attribution guess",
+      "master_refs": "FR-021",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-021"
+      ]
+    },
+    {
+      "id": "AC-29",
+      "scenario": "Repeated same mutation idempotency key",
+      "expected": "one canonical commit or conflict if payload changed",
+      "master_refs": "NFR-007",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "NFR-007"
+      ]
+    },
+    {
+      "id": "AC-30",
+      "scenario": "Different host attempts unauthorized bypass",
+      "expected": "same portable policy denies mediated request",
+      "master_refs": "FR-018,040",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-018",
+        "FR-040"
+      ]
+    },
+    {
+      "id": "AC-31",
+      "scenario": "Successful plan-only task",
+      "expected": "planning report completion, no implementation/verification claim",
+      "master_refs": "FR-025,029",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-025",
+        "FR-029"
+      ]
+    },
+    {
+      "id": "AC-32",
+      "scenario": "Full successful synthetic implementation",
+      "expected": "accepted scoped diff, current checks, trace and completion receipt",
+      "master_refs": "FR-001\u2013034 applicable",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "FR-008",
+        "FR-009",
+        "FR-010",
+        "FR-011",
+        "FR-012",
+        "FR-013",
+        "FR-014",
+        "FR-015",
+        "FR-016",
+        "FR-017",
+        "FR-018",
+        "FR-019",
+        "FR-020",
+        "FR-021",
+        "FR-022",
+        "FR-023",
+        "FR-024",
+        "FR-025",
+        "FR-026",
+        "FR-027",
+        "FR-028",
+        "FR-029",
+        "FR-030",
+        "FR-031",
+        "FR-032",
+        "FR-033",
+        "FR-034"
+      ]
+    },
+    {
+      "id": "AC-33",
+      "scenario": "Untrusted project build script uses network",
+      "expected": "runner isolation prevents or policy blocks; unsupported containment reported",
+      "master_refs": "NFR-024; \u00a715",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "NFR-024"
+      ]
+    },
+    {
+      "id": "AC-34",
+      "scenario": "Incompatible skill dependency/cycle",
+      "expected": "manifest resolution rejected",
+      "master_refs": "FR-013,047",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-013",
+        "FR-047"
+      ]
+    },
+    {
+      "id": "AC-35",
+      "scenario": "Approval revoked during work",
+      "expected": "further mediated consequential actions blocked; state reconciled",
+      "master_refs": "FR-019",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-019"
+      ]
+    },
+    {
+      "id": "AC-36",
+      "scenario": "Check outcome passes but source changed after run",
+      "expected": "evidence stale, completion blocked",
+      "master_refs": "FR-025,028,029",
+      "status": "not_run",
+      "explicit_requirement_ids": [
+        "FR-025",
+        "FR-028",
+        "FR-029"
+      ]
+    }
+  ]
+}

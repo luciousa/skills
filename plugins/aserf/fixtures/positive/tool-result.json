@@ -1,0 +1,27 @@
+{
+  "case_id": "tool-result",
+  "schema_name": "tool-result",
+  "expected_valid": true,
+  "data": {
+    "schema": "aserf.tool-result/v1",
+    "schema_version": "1.0.0",
+    "tool_id": "policy.evaluate",
+    "request_id": "req-001",
+    "correlation_id": "corr-001",
+    "status": "success",
+    "data": {
+      "decision_ref": "policy-decision-001",
+      "decision": "deny",
+      "reason_codes": [
+        "MODE_MUTATION_DENIED"
+      ],
+      "policy_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "warnings": [],
+    "evidence_ids": [],
+    "error_code": null,
+    "audit_event_ref": null,
+    "message": "Evaluation succeeded; action denied."
+  },
+  "note": "Synthetic structural fixture; does not represent actual project actions, authority or evidence."
+}

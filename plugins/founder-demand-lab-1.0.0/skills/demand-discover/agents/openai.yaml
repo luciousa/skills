@@ -1,0 +1,4 @@
+interface:
+  display_name: Demand Discovery
+  short_description: Find evidence-backed software opportunities
+  default_prompt: /demand-discover Find three underserved professional software jobs with evidence of existing spend and an accessible channel.

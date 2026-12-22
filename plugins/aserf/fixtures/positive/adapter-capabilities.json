@@ -1,0 +1,26 @@
+{
+  "case_id": "adapter-capabilities",
+  "schema_name": "adapter-capabilities",
+  "expected_valid": true,
+  "data": {
+    "schema": "aserf.adapter-capabilities/v1",
+    "schema_version": "1.0.0",
+    "adapter_id": "generic",
+    "adapter_version": "1.0.0",
+    "host_version": null,
+    "protocol_versions": [
+      "1.0.0"
+    ],
+    "capabilities": [
+      {
+        "id": "pre-edit-intercept",
+        "status": "unsupported",
+        "evidence_refs": [],
+        "limitations": [
+          "Foundation only"
+        ]
+      }
+    ]
+  },
+  "note": "Synthetic structural fixture; does not represent actual project actions, authority or evidence."
+}

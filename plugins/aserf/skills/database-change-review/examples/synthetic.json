@@ -1,0 +1,13 @@
+{
+  "skill_id": "database-change-review",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Schema/query/migration change",
+  "input_context": [
+    "scope"
+  ],
+  "expected_output": "aserf.finding/v1",
+  "expected_acceptance": "Migration assessment; no live mutation",
+  "negative_case": "Live migration is prohibited.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

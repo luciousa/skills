@@ -1,0 +1,13 @@
+{
+  "skill_id": "security-review",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Security tier/task checkpoint",
+  "input_context": [
+    "scope"
+  ],
+  "expected_output": "aserf.finding/v1",
+  "expected_acceptance": "Findings, severity and evidence",
+  "negative_case": "A credential fixture is not copied into findings.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

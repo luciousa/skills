@@ -1,0 +1,13 @@
+{
+  "skill_id": "context-recovery",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Resume/model switch/compaction",
+  "input_context": [
+    "checkpoint"
+  ],
+  "expected_output": "aserf.context-packet/v1",
+  "expected_acceptance": "Resume assessment; stale items listed",
+  "negative_case": "Checkpoint disagreeing with live state blocks resume.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

@@ -1,0 +1,13 @@
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: aserf
+  Building wheel for aserf (pyproject.toml): started
+  Building wheel for aserf (pyproject.toml): finished with status 'done'
+  Created wheel for aserf: filename=aserf-0.5.1-py3-none-any.whl size=222613 sha256=f38ded361cc9757d1d56639d042efea52893511c31f3129b196929aec98d536d
+  Stored in directory: /tmp/pip-ephem-wheel-cache-yeolg4n8/wheels/1e/26/d2/dd0838eda8d3339a768ba299c54cdabe8efe59d9cef1d156ff
+Successfully built aserf
+Processing /workspace/scratch/f5f3ae46a7d3/phase5b/deliverables/aserf-0.5.1-py3-none-any.whl
+Installing collected packages: aserf
+Successfully installed aserf-0.5.1
+Wheel byte parity: 143 normative and skill resources; 37 Python modules; CRC verified

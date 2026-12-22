@@ -1,0 +1,62 @@
+[
+  {
+    "fixture": "authorization-recovery",
+    "exit": 0,
+    "consistent": true,
+    "data": {
+      "consistent": true,
+      "missing_refs": [],
+      "report_ref": "sha256:f143a4fb7bee326ee5eeaedefef52ab91433c1f0baaa827882df5fe139c28941"
+    }
+  },
+  {
+    "fixture": "final-drift",
+    "exit": 0,
+    "consistent": true,
+    "data": {
+      "consistent": true,
+      "missing_refs": [],
+      "report_ref": "sha256:90e0ed4219cc6eeb52a3b39b7c83066b23660a6e25f690435fffaa07cec66e94"
+    }
+  },
+  {
+    "fixture": "high-finding",
+    "exit": 0,
+    "consistent": true,
+    "data": {
+      "consistent": true,
+      "missing_refs": [],
+      "report_ref": "sha256:83754aaf775a00286bfc2a6923a07f039af1ceed1a080defaf0c5c73c2da401d"
+    }
+  },
+  {
+    "fixture": "nominal-001",
+    "exit": 0,
+    "consistent": true,
+    "data": {
+      "consistent": true,
+      "missing_refs": [],
+      "report_ref": "sha256:728117b7ea608eeacb840767ea94cfb1cac0c231ad7932501d197b8054b6ebd1"
+    }
+  },
+  {
+    "fixture": "nominal-025",
+    "exit": 0,
+    "consistent": true,
+    "data": {
+      "consistent": true,
+      "missing_refs": [],
+      "report_ref": "sha256:728117b7ea608eeacb840767ea94cfb1cac0c231ad7932501d197b8054b6ebd1"
+    }
+  },
+  {
+    "fixture": "nominal-100",
+    "exit": 0,
+    "consistent": true,
+    "data": {
+      "consistent": true,
+      "missing_refs": [],
+      "report_ref": "sha256:728117b7ea608eeacb840767ea94cfb1cac0c231ad7932501d197b8054b6ebd1"
+    }
+  }
+]

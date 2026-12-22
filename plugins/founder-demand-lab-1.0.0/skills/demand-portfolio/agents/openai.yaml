@@ -1,0 +1,4 @@
+interface:
+  display_name: Portfolio and Retirement
+  short_description: Decide whether to maintain, pivot, or retire
+  default_prompt: /demand-portfolio Review my existing SaaS products, actual expenses and traction; recommend whether to pause, pivot or retire.

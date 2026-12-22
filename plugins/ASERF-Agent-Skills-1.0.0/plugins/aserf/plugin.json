@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aserf",
+  "version": "1.0.0",
+  "description": "Provider-neutral governed engineering: planning, implementation, testing, review and continuity; 35 instruction-only skills.",
+  "keywords": [
+    "software-engineering",
+    "agent-skills",
+    "governance",
+    "testing",
+    "review"
+  ]
+}

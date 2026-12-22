@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/f5f3ae46a7d3/phase6b/work/aserf/scripts/phase6b_native_pilot.py", line 111, in <module>
+    if __name__=="__main__":sys.exit(main())
+                                     ^^^^^^
+  File "/workspace/scratch/f5f3ae46a7d3/phase6b/work/aserf/scripts/phase6b_native_pilot.py", line 108, in main
+    root=out/case;root.mkdir();r=Driver(cli,root,fp,case).run(corrected);results.append(r);print(canonical(r),flush=True)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f5f3ae46a7d3/phase6b/work/aserf/scripts/phase6b_native_pilot.py", line 75, in run
+    self.confirm(["project","init","--root",str(self.root),"--name","Closed native pilot","--enable-synthetic-application"])
+  File "/workspace/scratch/f5f3ae46a7d3/phase6b/work/aserf/scripts/phase6b_native_pilot.py", line 58, in confirm
+    q=self.call(args+["--dry-run"]);return self.call(args+["--apply"],expect,confirm=q["proposal_digest"])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f5f3ae46a7d3/phase6b/work/aserf/scripts/phase6b_native_pilot.py", line 54, in call
+    must(rc==expect,f"Unexpected CLI status {rc}, expected {expect}: {args[:2]}")
+  File "/workspace/scratch/f5f3ae46a7d3/phase6b/work/aserf/scripts/phase6b_native_pilot.py", line 11, in must
+    if not v:raise AssertionError(msg)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Unexpected CLI status 3, expected 0: ['project', 'init']

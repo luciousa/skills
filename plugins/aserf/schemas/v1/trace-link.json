@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aserf.local/schema/v1/trace-link.json",
+  "title": "ASERF trace-link v1",
+  "description": "",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aserf.trace-link/v1"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/uuid"
+    },
+    "record_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/timestamp"
+    },
+    "actor": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/actor"
+    },
+    "task_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/uuid"
+    },
+    "requirement_ref": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "criterion_ref": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "plan_step_ref": {
+      "anyOf": [
+        {
+          "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "changeset_ref": {
+      "anyOf": [
+        {
+          "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+      },
+      "minItems": 0
+    },
+    "review_ref": {
+      "anyOf": [
+        {
+          "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "not_run",
+        "unknown",
+        "not_applicable"
+      ]
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "project_id",
+    "record_id",
+    "revision",
+    "created_at",
+    "actor",
+    "task_id",
+    "requirement_ref",
+    "criterion_ref",
+    "plan_step_ref",
+    "changeset_ref",
+    "evidence_refs",
+    "review_ref",
+    "outcome",
+    "reason"
+  ],
+  "additionalProperties": false
+}

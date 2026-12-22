@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aserf.local/schema/v1/skill.json",
+  "title": "ASERF skill v1",
+  "description": "",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aserf.skill/v1"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "catalog_id": {
+      "type": "string",
+      "pattern": "^SK-[0-9]{2}$"
+    },
+    "version": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/version"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "allowed_modes": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/mode"
+      },
+      "minItems": 1
+    },
+    "depends_on": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+      },
+      "minItems": 0
+    },
+    "required_context": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+      },
+      "minItems": 0
+    },
+    "tool_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+      },
+      "minItems": 0
+    },
+    "output_schema": {
+      "type": "string",
+      "pattern": "^aserf\\.[a-z0-9-]+/v[0-9]+$"
+    },
+    "classification": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/classification"
+    },
+    "completion_checks": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "id",
+    "catalog_id",
+    "version",
+    "title",
+    "allowed_modes",
+    "depends_on",
+    "required_context",
+    "tool_ids",
+    "output_schema",
+    "classification",
+    "completion_checks"
+  ],
+  "additionalProperties": false
+}

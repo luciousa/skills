@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aserf"
+version = "0.6.0"
+description = "ASERF Phase 6 governed synthetic application delivery (private alpha)"
+requires-python = ">=3.11"
+dependencies = ["jsonschema==4.26.0", "referencing==0.37.0"]
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3"]
+
+[project.optional-dependencies]
+fixture-delivery = ["cryptography==50.0.0"]
+
+[project.scripts]
+aserf = "aserf.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]

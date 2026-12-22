@@ -1,0 +1,14 @@
+{
+  "skill_id": "evidence-validation",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Before claim/review/completion",
+  "input_context": [
+    "evidence",
+    "snapshot"
+  ],
+  "expected_output": "aserf.evidence/v1",
+  "expected_acceptance": "Evidence validity report",
+  "negative_case": "Stale evidence cannot advance completion.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

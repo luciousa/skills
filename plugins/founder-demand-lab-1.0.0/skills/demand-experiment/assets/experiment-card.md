@@ -1,0 +1,11 @@
+# Experiment card (fill before test)
+- Experiment ID, opportunity ID, date, owner, decision at stake.
+- Hypothesis and evidence IDs, strongest disconfirming outcome.
+- Target buyer / inclusion / exclusion; recruitment channel and consent.
+- Treatment (actual product, manual pilot or clearly labeled concept) and baseline.
+- Protocol and artifact; data permissions; attribution window.
+- Metric: numerator and denominator; sample target; pass / hold / fail thresholds.
+- Cash loss cap (default zero), founder hours, deadline, stop and rollback.
+- External actions: none unless separately authorized; truthful offer and applicable policy check.
+- Results section (leave blank until observed): counts, raw evidence IDs, costs, defects, counterevidence, caveats.
+- Decision: proceed limited / revise / hold / stop. Record deviations as exploratory.

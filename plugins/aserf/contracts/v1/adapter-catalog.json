@@ -1,0 +1,35 @@
+{
+  "schema": "aserf.adapter-catalog/v1",
+  "entries": [
+    {
+      "id": "generic",
+      "status": "planned",
+      "release": "1.0",
+      "enforcement": "unverified"
+    },
+    {
+      "id": "claude-code",
+      "status": "planned",
+      "release": "1.1",
+      "enforcement": "unverified"
+    },
+    {
+      "id": "github-copilot",
+      "status": "planned",
+      "release": "1.1",
+      "enforcement": "unverified"
+    },
+    {
+      "id": "codex",
+      "status": "planned",
+      "release": "1.1",
+      "enforcement": "unverified"
+    },
+    {
+      "id": "antigravity",
+      "status": "planned",
+      "release": "1.1",
+      "enforcement": "unverified"
+    }
+  ]
+}

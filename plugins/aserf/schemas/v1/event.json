@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aserf.local/schema/v1/event.json",
+  "title": "ASERF event v1",
+  "description": "",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aserf.event/v1"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/uuid"
+    },
+    "record_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/timestamp"
+    },
+    "actor": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/actor"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "event_type": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "correlation_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "entity_ref": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "previous_digest": {
+      "anyOf": [
+        {
+          "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "digest": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+    },
+    "payload_ref": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/reason_code"
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "project_id",
+    "record_id",
+    "revision",
+    "created_at",
+    "actor",
+    "sequence",
+    "event_type",
+    "correlation_id",
+    "entity_ref",
+    "previous_digest",
+    "digest",
+    "payload_ref",
+    "reason_codes"
+  ],
+  "additionalProperties": false
+}

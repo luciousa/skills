@@ -1,0 +1,4 @@
+interface:
+  display_name: Go or No-Go
+  short_description: Apply rigorous go or no-go decision gates
+  default_prompt: /demand-decision Audit this opportunity and make an explicit evidence-gated build, hold, pivot or stop recommendation.

@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aserf.local/schema/v1/changeset.json",
+  "title": "ASERF changeset v1",
+  "description": "",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aserf.changeset/v1"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/uuid"
+    },
+    "record_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/timestamp"
+    },
+    "actor": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/actor"
+    },
+    "task_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/uuid"
+    },
+    "baseline_snapshot_ref": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "current_snapshot_ref": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "diff_digest": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "added",
+              "modified",
+              "deleted",
+              "renamed",
+              "unknown"
+            ]
+          },
+          "old_path": {
+            "anyOf": [
+              {
+                "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scope_status": {
+            "type": "string",
+            "enum": [
+              "expected",
+              "scope_violation",
+              "baseline_changed",
+              "concurrent_change",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "path",
+          "kind",
+          "old_path",
+          "scope_status"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "scope_status": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "blocked",
+        "unknown"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "project_id",
+    "record_id",
+    "revision",
+    "created_at",
+    "actor",
+    "task_id",
+    "baseline_snapshot_ref",
+    "current_snapshot_ref",
+    "diff_digest",
+    "changes",
+    "scope_status"
+  ],
+  "additionalProperties": false
+}

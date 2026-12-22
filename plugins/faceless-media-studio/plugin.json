@@ -1,0 +1,39 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "faceless-media-studio",
+  "version": "1.0.0",
+  "description": "36 portable Agent Skills for original AI-assisted faceless media research, production, publishing preparation and business operations.",
+  "author": {
+    "name": "Lucio A. Da Silva"
+  },
+  "keywords": [
+    "youtube",
+    "faceless",
+    "media",
+    "video",
+    "social-media",
+    "content",
+    "creator"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Faceless Media Studio",
+        "shortDescription": "AI media channel workflows",
+        "longDescription": "Plan and operate original faceless YouTube and social media channels with 36 portable skills, including beginner onboarding, evidence-based market research, editorial planning, video production, publishing preparation, analytics, rights/AI disclosures and budget controls. Optional third-party services require independent access, licensing and approval. Defaults to drafting only.",
+        "developerName": "Lucio A. Da Silva",
+        "category": "Creativity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "Help me start an original faceless channel with no experience and a small budget.",
+          "Research and validate three faceless YouTube niches using current evidence.",
+          "Plan an original video from research through an approved production brief."
+        ],
+        "logo": "./assets/studio-icon.png",
+        "composerIcon": "./assets/studio-icon.png"
+      }
+    }
+  }
+}

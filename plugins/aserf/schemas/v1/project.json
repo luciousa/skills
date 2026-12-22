@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aserf.local/schema/v1/project.json",
+  "title": "ASERF project v1",
+  "description": "Private project configuration. External state location is resolved by a separately approved mapping, not a raw path in a task request.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aserf.project/v1"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "root_fingerprint": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+      },
+      "minItems": 1
+    },
+    "state": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "filesystem"
+        },
+        "directory": {
+          "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+        },
+        "sqlite_index": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "directory",
+        "sqlite_index"
+      ],
+      "additionalProperties": false
+    },
+    "policy_ref": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+    },
+    "policy_digest": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "scan_max_files": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "source_max_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10485760
+        },
+        "context_max_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "process_output_max_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10485760
+        },
+        "process_timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600
+        },
+        "max_parallel_processes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "scan_max_files",
+        "source_max_bytes",
+        "context_max_bytes",
+        "process_output_max_bytes",
+        "process_timeout_seconds",
+        "max_parallel_processes"
+      ],
+      "additionalProperties": false
+    },
+    "defaults": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "const": "DISCOVER"
+        },
+        "risk": {
+          "$ref": "https://aserf.local/schema/v1/common.json#/$defs/risk"
+        }
+      },
+      "required": [
+        "mode",
+        "risk"
+      ],
+      "additionalProperties": false
+    },
+    "network": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "additionalProperties": false
+    },
+    "telemetry": {
+      "type": "object",
+      "properties": {
+        "external_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "external_enabled"
+      ],
+      "additionalProperties": false
+    },
+    "created_at": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/timestamp"
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "project_id",
+    "name",
+    "root_fingerprint",
+    "profiles",
+    "state",
+    "policy_ref",
+    "policy_digest",
+    "limits",
+    "defaults",
+    "network",
+    "telemetry",
+    "created_at"
+  ],
+  "additionalProperties": false
+}

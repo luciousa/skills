@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "frontend-architect",
+  "version": "1.0.0",
+  "description": "Research-driven frontend architecture, UI/UX, Nuxt and Vue engineering, marketing and quality audits.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Frontend Architect",
+        "shortDescription": "Frontend design & engineering",
+        "longDescription": "Modular frontend architecture, design, UX, Nuxt/Vue implementation, growth and quality evaluation.",
+        "category": "Productivity",
+        "capabilities": [],
+        "defaultPrompt": "Audit or design a frontend using evidence-based engineering and UX practices."
+      }
+    }
+  }
+}

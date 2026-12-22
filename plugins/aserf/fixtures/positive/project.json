@@ -1,0 +1,42 @@
+{
+  "case_id": "project",
+  "schema_name": "project",
+  "expected_valid": true,
+  "data": {
+    "schema": "aserf.project/v1",
+    "schema_version": "1.0.0",
+    "project_id": "11111111-1111-4111-8111-111111111111",
+    "name": "Synthetic fixture",
+    "root_fingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "profiles": [
+      "generic"
+    ],
+    "state": {
+      "kind": "filesystem",
+      "directory": ".aserf/runtime",
+      "sqlite_index": false
+    },
+    "policy_ref": ".aserf/policy.json",
+    "policy_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "limits": {
+      "scan_max_files": 10000,
+      "source_max_bytes": 1048576,
+      "context_max_bytes": 150000,
+      "process_output_max_bytes": 1048576,
+      "process_timeout_seconds": 300,
+      "max_parallel_processes": 1
+    },
+    "defaults": {
+      "mode": "DISCOVER",
+      "risk": "R1"
+    },
+    "network": {
+      "enabled": false
+    },
+    "telemetry": {
+      "external_enabled": false
+    },
+    "created_at": "2026-12-20T18:30:00Z"
+  },
+  "note": "Synthetic structural fixture; does not represent actual project actions, authority or evidence."
+}

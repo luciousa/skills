@@ -1,0 +1,3 @@
+# ASERF declarative skill bundles
+
+All 34 normative skill IDs have a directory with skill.json (closed manifest), SKILL.md (human-readable guidance) and examples/synthetic.json (synthetic positive and negative example). They are packaged in the wheel. The registry validates IDs, dependency graph, modes, referenced tools/context types, exact version pins and bundle digests. Regenerate with scripts/build_skill_bundle.py and review every change; do not change normative IDs or treat instructions as runtime permission. A manifest describes expected outputs and missing capabilities, not executed work. See the Phase 3 usage guide.

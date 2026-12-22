@@ -1,0 +1,282 @@
+[
+  {
+    "id": "F-01",
+    "name": "Applicability and roles",
+    "authority": "34 CFR §§ 99.1–99.3, 99.5",
+    "classification": "law",
+    "objective": "Determine coverage of institution, student attendance, record maintenance and vendor role; direct-to-consumer data is not automatically an education record.",
+    "evidence": "Funding/role/record-origin matrix, institution and vendor approvals",
+    "verification": "Trace source, controller, processor, student status and downstream recipients; distinguish records maintained on behalf of school.",
+    "caveat": "Uncertain coverage must be UNKNOWN, not exempt."
+  },
+  {
+    "id": "F-02",
+    "name": "Record and PII classification",
+    "authority": "34 CFR §§ 99.3, 99.8",
+    "classification": "law",
+    "objective": "Classify directly related maintained records and direct, indirect, biometric, linkable identifiers; assess narrow exclusions case by case.",
+    "evidence": "Schema, data flow, record classification decision",
+    "verification": "Trace columns, attachments, IDs, logs, messages, derived scores and free text; verify maintenance and linkage.",
+    "caveat": "Removing names alone is insufficient."
+  },
+  {
+    "id": "F-03",
+    "name": "Rights holder and guardianship",
+    "authority": "34 CFR §§ 99.3–99.5",
+    "classification": "law",
+    "objective": "Rights generally transfer at age 18 or postsecondary attendance at any age; respect parent rights absent evidence of a legal instrument limiting them and applicable exceptions.",
+    "evidence": "Rights-holder decision, enrolled status, custody restrictions, identity proof procedures",
+    "verification": "Test parent/eligible student transitions and separate consent/exception pathways; use verified relationships.",
+    "caveat": "Never infer access solely from surname or parental status."
+  },
+  {
+    "id": "F-04",
+    "name": "Annual FERPA notice",
+    "authority": "34 CFR § 99.7",
+    "classification": "law",
+    "objective": "Institution provides annual notice of rights, procedures for inspection/amendment, consent and complaint rights; defines school official and legitimate educational interest for that exception, with accessible notification.",
+    "evidence": "Current annual notice, delivery records, accessibility process",
+    "verification": "Verify configured roles/purposes match actual notice; check dated institution artifact.",
+    "caveat": "A privacy policy alone is not the annual notice."
+  },
+  {
+    "id": "F-05",
+    "name": "Access and inspection",
+    "authority": "34 CFR §§ 99.10–99.12",
+    "classification": "law",
+    "objective": "Support reasonable access within 45 days of receipt at most; reasonable explanations; copies/alternatives if access otherwise prevented; no destruction during pending request; restrict multi-student records to requester student's information; fee restrictions.",
+    "evidence": "Request records, dates, reviewer workflow, redaction and no-deletion hold",
+    "verification": "Test deadline clocks, representative validation, multi-student filtering, explanations, holds and accessible delivery.",
+    "caveat": "Not a blanket right to downloadable copies or deletion."
+  },
+  {
+    "id": "F-06",
+    "name": "Amendment and hearing",
+    "authority": "34 CFR §§ 99.20–99.22",
+    "classification": "law",
+    "objective": "Support amendment requests for inaccurate, misleading or privacy-violating content, decision, hearing rights, written decision, and continuing association/disclosure of contested statement when applicable.",
+    "evidence": "Institution handling policy, ticketing, historical amendments, hearing procedures",
+    "verification": "Test workflow, retention and output of contested statements; no automatic substantive grade override.",
+    "caveat": "Institutional process may be outside software; request evidence."
+  },
+  {
+    "id": "F-07",
+    "name": "Consent",
+    "authority": "34 CFR § 99.30",
+    "classification": "law",
+    "objective": "Before covered disclosure obtain signed/dated consent from correct rights holder unless exception applies; specify records, purpose and recipient(s); electronic consent must identify/authenticate signer and indicate approval.",
+    "evidence": "Versioned consent artifact, identity, purpose/recipient/records, time, approval and disclosure trace",
+    "verification": "Negative tests for missing/mismatched consent and expired/revoked authorization under policy; scope exports; handle copies when requested.",
+    "caveat": "Generic click-through or privacy notice is not automatically valid consent."
+  },
+  {
+    "id": "F-08",
+    "name": "School official exception",
+    "authority": "34 CFR §§ 99.7(a)(3)(iii), 99.31(a)(1), 99.33",
+    "classification": "law",
+    "objective": "Limit disclosure to school officials with legitimate educational interests; outsourced party performs function otherwise performed by employees, remains under institution's direct control, and is bound by applicable use/redisclosure limits.",
+    "evidence": "Role and purpose criteria, outsourcing/direct-control evidence, authorized purpose, agreements if available",
+    "verification": "Trace each service, district tenant, role, user and purpose; verify administrative or technical controls are effective.",
+    "caveat": "Written contract is recommended here, not universally mandated by FERPA itself."
+  },
+  {
+    "id": "F-09",
+    "name": "Identity authentication",
+    "authority": "34 CFR § 99.31(c)",
+    "classification": "law",
+    "objective": "Use reasonable methods to establish identity of parties receiving PII from education records.",
+    "evidence": "Identity proof, auth design/config, account provisioning, recipient verification",
+    "verification": "Test unauthenticated, stale, delegated and wrong-recipient requests; enforce server-side identity and fail closed.",
+    "caveat": "FERPA does not specifically mandate MFA; risk-based controls are engineering recommendations."
+  },
+  {
+    "id": "F-10",
+    "name": "Access restriction and educational interest",
+    "authority": "34 CFR § 99.31(a)(1)(ii)",
+    "classification": "law",
+    "objective": "Use reasonable methods to limit school officials to records matching legitimate educational interests; effective administrative policy may substitute for technology under rule.",
+    "evidence": "Authorization policy, role/scope mapping, policy enforcement and tests",
+    "verification": "Check all APIs, bulk/report exports, search, joins, dashboards, websocket/queues, tenant filters and background jobs for object-level authorization.",
+    "caveat": "Authentication or frontend hiding alone cannot demonstrate effective scoping."
+  },
+  {
+    "id": "F-11",
+    "name": "School transfer",
+    "authority": "34 CFR §§ 99.31(a)(2), 99.34",
+    "classification": "law",
+    "objective": "Disclosures to qualifying schools for enrollment/transfer purposes only; notice unless applicable exception; copy and hearing rights as required.",
+    "evidence": "Enrollment intent, recipient institution, purpose, notice/exception log",
+    "verification": "Test transfer workflow and verified recipient; distinguish generic sharing links.",
+    "caveat": "Do not treat all inter-school access as a transfer."
+  },
+  {
+    "id": "F-12",
+    "name": "Audit/evaluation and authorized representatives",
+    "authority": "34 CFR §§ 99.31(a)(3), 99.35",
+    "classification": "law",
+    "objective": "Validate qualifying authority, program purpose, designation, required written agreement for nonemployee authorized representative, protections and destruction subject to statutory exceptions.",
+    "evidence": "Authority, written agreement, PII scope, duration, destruction and access restrictions",
+    "verification": "Inspect scoped export/job permissions, end dates, downstream disclosure and deletion proof.",
+    "caveat": "Not a blanket analytics exception."
+  },
+  {
+    "id": "F-13",
+    "name": "Studies exception",
+    "authority": "34 CFR § 99.31(a)(6)",
+    "classification": "law",
+    "objective": "Qualifying study on behalf of institution for predictive tests, student aid or improving instruction; required agreement, legitimate-interest limits and destruction when no longer needed per agreed period.",
+    "evidence": "Study purpose, scope, duration, records, authorized representatives, destruction schedule and verification",
+    "verification": "Test study-specific datasets, deadline and revoke access; inspect onward transfer.",
+    "caveat": "Generic product research or model training is not automatically a qualifying study."
+  },
+  {
+    "id": "F-14",
+    "name": "Other limited exceptions",
+    "authority": "34 CFR §§ 99.31(a)(4)–(5), (7)–(9), (12)–(16), 99.38, 99.39",
+    "classification": "law",
+    "objective": "Review exact conditions for financial aid, juvenile justice, accrediting, tax-dependent student parent, court order/subpoena, parent/eligible student, disciplinary disclosures, alcohol/drug violations and sex offender information; enforce applicable restrictions including notice exceptions.",
+    "evidence": "Specific approved legal basis, authority and facts; counsel review as needed",
+    "verification": "Map dedicated routes to exact conditions; test missing prerequisites and data scope.",
+    "caveat": "Never use an omnibus exception flag; legal/factual review required."
+  },
+  {
+    "id": "F-15",
+    "name": "Health or safety emergencies",
+    "authority": "34 CFR §§ 99.31(a)(10), 99.32(a)(5), 99.36",
+    "classification": "law",
+    "objective": "Case-specific necessary disclosure to appropriate parties based on articulable significant threat; record threat and recipients.",
+    "evidence": "Emergency determination, reason, recipients and record",
+    "verification": "Test break-glass controls, necessary recipient and reason capture, expiration under policy and review.",
+    "caveat": "Not a routine indefinite exception."
+  },
+  {
+    "id": "F-16",
+    "name": "Directory information",
+    "authority": "34 CFR §§ 99.3, 99.31(a)(11), 99.37",
+    "classification": "law",
+    "objective": "Only institution-designated directory categories subject to public notice, opt-out and any recipient/purpose limits; respect continuing opt-outs, exceptions and identifier restrictions.",
+    "evidence": "Directory notice, category/purpose/recipient rules, opt-out records",
+    "verification": "Test disclosure before notice period, after opt-out, new category, multi-tenant variation and student IDs.",
+    "caveat": "Do not assume names, emails or student IDs are always public."
+  },
+  {
+    "id": "F-17",
+    "name": "De-identification and disclosure avoidance",
+    "authority": "34 CFR §§ 99.3, 99.31(b)",
+    "classification": "law",
+    "objective": "Remove all PII and reasonably determine non-identifiability considering single and multiple releases and other available information; research record codes subject to special conditions.",
+    "evidence": "Reidentification risk assessment, release history, suppression/linkage policy",
+    "verification": "Test small groups, differencing, rare combinations, joins, token reversibility, code linkage, exported summaries and repeated queries.",
+    "caveat": "No fixed universal safe cell size; hashing alone is not de-identification."
+  },
+  {
+    "id": "F-18",
+    "name": "Disclosure recordkeeping",
+    "authority": "34 CFR § 99.32",
+    "classification": "law",
+    "objective": "Record covered requests and disclosures with parties and legitimate interests; retain alongside education records for as long as records maintained; account for further disclosures and emergency details; apply subsection (d) exceptions.",
+    "evidence": "Disclosure ledger, retention, inspection and exception records",
+    "verification": "Test required cases, exception classifications, ledger access and reconstruction; verify retention and reporting.",
+    "caveat": "Ordinary internal security logs are recommended separately; not every access must be recorded by FERPA."
+  },
+  {
+    "id": "F-19",
+    "name": "Use and redisclosure",
+    "authority": "34 CFR § 99.33",
+    "classification": "law",
+    "objective": "Where applicable limit recipient personnel to disclosed purposes; restrict onward disclosure absent consent or permitted further disclosure; account for exceptions and required notice of restrictions.",
+    "evidence": "Purpose-limited recipient policy, downstream agreements, disclosure logs and approvals",
+    "verification": "Trace vendor APIs/webhooks, support, exports, subprocessors, analytics, marketing and secondary use; test unauthorized recipient.",
+    "caveat": "A vendor assurance alone is not proof of actual configuration or purpose control."
+  },
+  {
+    "id": "F-20",
+    "name": "State/local conflict and oversight",
+    "authority": "34 CFR §§ 99.60–99.67",
+    "classification": "law",
+    "objective": "Escalate conflicts with state/local law, including required notice within 45 days of determining conflict under §99.61; support oversight, complaint and remedial evidence.",
+    "evidence": "Counsel determination, notices, ownership, investigation evidence",
+    "verification": "Document conflicts; preserve evidence with restricted access; avoid automated legal decisions.",
+    "caveat": "Do not promise certification or enforcement outcome."
+  },
+  {
+    "id": "E-01",
+    "name": "Secure engineering and defense in depth",
+    "authority": "ED data security guidance; supports §§ 99.31(a)(1)(ii), 99.31(c), 99.33",
+    "classification": "practice",
+    "objective": "Risk-based security architecture: least privilege, MFA, secrets management, TLS, encryption at rest, secure deployment, vulnerability management.",
+    "evidence": "Threat model, IAM, key management, security controls, settings, scan results",
+    "verification": "Inspect code/config, deployment and tests; review IDOR, injection, unsafe deserialization, public buckets and weak sessions.",
+    "caveat": "Specific technologies are not universally mandated by FERPA."
+  },
+  {
+    "id": "E-02",
+    "name": "Data lifecycle and minimization",
+    "authority": "ED online services guidance; supports §§ 99.10(e), 99.31(a)(6), 99.35, 99.33",
+    "classification": "practice",
+    "objective": "Inventory collection, access, retention, backup, archive and destruction; impose purpose- and agreement-specific schedules; preserve mandatory holds.",
+    "evidence": "Classification, schedules, backup restore/deletion evidence and holds",
+    "verification": "Trace storage, caches, exports, logs, queues, search indexes, replicas and test environments; test deletion and hold conflict.",
+    "caveat": "FERPA has targeted destruction/retention rules, not a universal retention duration or deletion right."
+  },
+  {
+    "id": "E-03",
+    "name": "AI and provider risk",
+    "authority": "Engineering safeguards derived from §§ 99.31, 99.33 and ED online services guidance",
+    "classification": "practice",
+    "objective": "Treat AI requests, RAG, vectors, prompts, completions, telemetry, training/fine-tuning, agents and human review as potential disclosure/secondary use surfaces.",
+    "evidence": "Data flow, provider terms, actual endpoint/settings, subcontractors, consent/exception basis, redacted tests",
+    "verification": "Verify no unauthorized PII egress, purpose scope, retrieval isolation, tool permissions, training/retention config, output filtering and prompt injection boundaries.",
+    "caveat": "No cloud brand/model or contractual label proves FERPA compliance; locally hosted AI also requires controls."
+  },
+  {
+    "id": "E-04",
+    "name": "Vendor governance and contracts",
+    "authority": "ED school official contract FAQ and online services guidance",
+    "classification": "practice",
+    "objective": "Review direct control, subprocessors, purpose restrictions, breach cooperation, access, retention, termination, return/destruction, changes and auditability; distinguish mandatory studies/audit agreements.",
+    "evidence": "Signed current agreements, service inventory, versioned terms, configuration and oversight records",
+    "verification": "Check SDK integrations, endpoints, telemetry and vendor routes against approved contract and purpose.",
+    "caveat": "School official exception itself does not universally require a written contract; state/local requirements may."
+  },
+  {
+    "id": "E-05",
+    "name": "Incident response",
+    "authority": "ED PTAC Data Breach Response Checklist",
+    "classification": "practice",
+    "objective": "Prepare containment, investigation, preservation, communication, recovery and review. Assess applicable state law and contractual notification requirements.",
+    "evidence": "Playbook, contacts, exercise evidence, incident chronology",
+    "verification": "Test simulated leak detection, credential revocation, public link disablement, and safe incident escalation.",
+    "caveat": "FERPA itself does not specify a general breach notification deadline."
+  },
+  {
+    "id": "E-06",
+    "name": "Telemetry and restricted diagnostics",
+    "authority": "ED data security guidance; supports §§ 99.31, 99.33",
+    "classification": "practice",
+    "objective": "Limit sensitive logs, traces, error responses, session replay and third-party analytics; protect evidence and avoid raw PII where possible.",
+    "evidence": "Logging schemas, sink access, sampling, expiry and redacted example",
+    "verification": "Test synthetic markers across errors, telemetry, crash reporting, browser storage and URL parameters.",
+    "caveat": "Distinguish security audit trail from §99.32 disclosure ledger."
+  },
+  {
+    "id": "E-07",
+    "name": "Nonproduction and CI/CD",
+    "authority": "ED data security guidance; engineering best practice",
+    "classification": "practice",
+    "objective": "Prefer synthetic test data; protect pipeline secrets, artifacts, dev databases and backups; restrict external code assistants to approved environments.",
+    "evidence": "CI config, dev data provenance, secret policies, least privilege and artifact settings",
+    "verification": "Check fixtures, seeded databases, test reports, source history scope, PR automation and infrastructure.",
+    "caveat": "Never upload student records or secrets to an unapproved AI or scanner."
+  },
+  {
+    "id": "E-08",
+    "name": "Governance and evidence assurance",
+    "authority": "Engineering best practice supporting Part 99",
+    "classification": "practice",
+    "objective": "Establish owners, evidence provenance, risk acceptance, review intervals, independent sign-off and drift monitoring.",
+    "evidence": "Evidence register, commit SHA, configuration version, test run, policy approvals",
+    "verification": "Require reproducible evidence and track unknowns; separate code/test/runtime/contract evidence; never conclude certification.",
+    "caveat": "Absence of evidence is not conformance. No invented compliance percentages."
+  }
+]

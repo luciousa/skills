@@ -1,0 +1,3 @@
+2176fd36b14b292d8669eb272b3452fcd6a0d27ad9913909fd900eb66f5eb870  phase6b/deliverables/ASERF-Phase-6B1-Closed-Synthetic-Application-Verification-v0.6.0a1.zip
+b50166e84908cbc44faa8e327817a803f4f1b047616436450a414d658689e0e1  phase6b/deliverables/ASERF-Phase-6B1-Implementation-and-Readiness-v0.6.0a1.md
+930c1ed89b1d108e6cdab6653f2cd3a78868e8b98e6ab2b58ce101857f82e55e  phase6b/deliverables/aserf-0.6.0a1-py3-none-any.whl

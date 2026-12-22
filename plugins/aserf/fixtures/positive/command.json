@@ -1,0 +1,46 @@
+{
+  "case_id": "command",
+  "schema_name": "command",
+  "expected_valid": true,
+  "data": {
+    "schema": "aserf.command/v1",
+    "schema_version": "1.0.0",
+    "id": "dotnet.test",
+    "version": "1.0.0",
+    "executable": "dotnet",
+    "argv_template": [
+      "test",
+      "{target}",
+      "--no-restore"
+    ],
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "cwd": "project-root",
+    "default_timeout_seconds": 300,
+    "max_timeout_seconds": 900,
+    "network_required": false,
+    "writes": [
+      "build-output"
+    ],
+    "classification": "verification",
+    "result_parser": "exit-and-test-evidence",
+    "requires": [
+      "dotnet-sdk"
+    ],
+    "allowed_modes": [
+      "IMPLEMENT",
+      "VERIFY_ONLY"
+    ]
+  },
+  "note": "Synthetic structural fixture; does not represent actual project actions, authority or evidence."
+}

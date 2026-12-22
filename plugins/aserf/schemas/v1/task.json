@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aserf.local/schema/v1/task.json",
+  "title": "ASERF task v1",
+  "description": "Revision and record_id are separate from task_id; task ID remains stable.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aserf.task/v1"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/uuid"
+    },
+    "record_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/timestamp"
+    },
+    "actor": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/actor"
+    },
+    "task_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/uuid"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "intent": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "mode": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/mode"
+    },
+    "risk": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/risk"
+    },
+    "state": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/state"
+    },
+    "scope_ref": {
+      "anyOf": [
+        {
+          "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "plan_ref": {
+      "anyOf": [
+        {
+          "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "updated_at": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/timestamp"
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "project_id",
+    "record_id",
+    "revision",
+    "created_at",
+    "actor",
+    "task_id",
+    "title",
+    "intent",
+    "mode",
+    "risk",
+    "state",
+    "scope_ref",
+    "plan_ref",
+    "updated_at"
+  ],
+  "additionalProperties": false
+}

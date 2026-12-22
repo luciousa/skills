@@ -1,0 +1,689 @@
+{
+  "version": "1.0.0",
+  "engine_baseline": "0.6.0",
+  "entry": "aserf",
+  "specialists": [
+    {
+      "id": "SK-01",
+      "original": "project-init",
+      "name": "aserf-init",
+      "title": "Initialize project baseline and working agreement",
+      "deliverable": "Project snapshot, instruction list, tool availability, proposed boundaries and next task",
+      "example": "Onboard a disposable Nuxt 4 and ASP.NET Core solution in read-only mode.",
+      "modes": [
+        "DISCOVER",
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "VERIFY_ONLY",
+        "REVIEW_ONLY",
+        "HANDOFF"
+      ],
+      "required_context": [],
+      "depends_on": []
+    },
+    {
+      "id": "SK-02",
+      "original": "project-discovery",
+      "name": "aserf-discover",
+      "title": "Discover the actual repository architecture and implementation",
+      "deliverable": "Repository map, source references, stack and discovered checks, gaps",
+      "example": "Map the authentication and filtering logic of a synthetic .NET/Nuxt sample.",
+      "modes": [
+        "DISCOVER",
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "VERIFY_ONLY",
+        "REVIEW_ONLY",
+        "HANDOFF"
+      ],
+      "required_context": [
+        "task"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "SK-03",
+      "original": "instruction-resolution",
+      "name": "aserf-instructions",
+      "title": "Resolve applicable repository instructions and conflicts",
+      "deliverable": "Instruction map, effective constraints, conflicts and unknowns",
+      "example": "Identify AGENTS.md and CLAUDE.md rules affecting a reporting module.",
+      "modes": [
+        "DISCOVER",
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "VERIFY_ONLY",
+        "REVIEW_ONLY",
+        "HANDOFF"
+      ],
+      "required_context": [
+        "task"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "SK-04",
+      "original": "context-assembly",
+      "name": "aserf-context",
+      "title": "Assemble minimal task-relevant context",
+      "deliverable": "Context packet with source refs, assumptions, exclusions and next action",
+      "example": "Gather only files and test evidence needed for a report export.",
+      "modes": [
+        "DISCOVER",
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "VERIFY_ONLY",
+        "REVIEW_ONLY",
+        "HANDOFF"
+      ],
+      "required_context": [
+        "task"
+      ],
+      "depends_on": [
+        "instruction-resolution"
+      ]
+    },
+    {
+      "id": "SK-05",
+      "original": "requirements-analysis",
+      "name": "aserf-requirements",
+      "title": "Define functional, non-functional and constraint requirements",
+      "deliverable": "FR/NFR/constraint register with priority, acceptance criteria and sources",
+      "example": "Define requirements for a paginated read-only API with role and data-scope restrictions.",
+      "modes": [
+        "DISCOVER",
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "REVIEW_ONLY"
+      ],
+      "required_context": [
+        "task"
+      ],
+      "depends_on": [
+        "context-assembly"
+      ]
+    },
+    {
+      "id": "SK-06",
+      "original": "risk-classification",
+      "name": "aserf-risk",
+      "title": "Assess risk before engineering action",
+      "deliverable": "Operation-specific risk register, mitigations, ownership, go/hold/deny",
+      "example": "Assess a new EF Core query filter without changing a production database.",
+      "modes": [
+        "DISCOVER",
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "VERIFY_ONLY",
+        "REVIEW_ONLY",
+        "HANDOFF"
+      ],
+      "required_context": [
+        "task"
+      ],
+      "depends_on": [
+        "context-assembly"
+      ]
+    },
+    {
+      "id": "SK-07",
+      "original": "scope-definition",
+      "name": "aserf-scope",
+      "title": "Set explicit task boundaries and allowed operations",
+      "deliverable": "Included/excluded paths, operation scope, baseline, rollback and approval needs",
+      "example": "Limit work to an API endpoint and unit tests; exclude auth, migration and deployment.",
+      "modes": [
+        "DISCOVER",
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "VERIFY_ONLY"
+      ],
+      "required_context": [
+        "task"
+      ],
+      "depends_on": [
+        "risk-classification"
+      ]
+    },
+    {
+      "id": "SK-08",
+      "original": "architecture-analysis",
+      "name": "aserf-architecture",
+      "title": "Analyze the current architecture from actual source",
+      "deliverable": "Architecture map, structural findings, risk, options and priorities",
+      "example": "Review ASP.NET Core 10 and Nuxt 4 service boundaries and testability.",
+      "modes": [
+        "DISCOVER",
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "REVIEW_ONLY"
+      ],
+      "required_context": [
+        "scope"
+      ],
+      "depends_on": [
+        "context-assembly"
+      ]
+    },
+    {
+      "id": "SK-09",
+      "original": "solution-design",
+      "name": "aserf-design",
+      "title": "Design alternatives and recommend an implementable solution",
+      "deliverable": "Recommended design, alternatives, ADR candidates, affected surfaces and open questions",
+      "example": "Design server-side filtering with pagination and a typed Nuxt contract.",
+      "modes": [
+        "DISCOVER",
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "REVIEW_ONLY"
+      ],
+      "required_context": [
+        "requirement"
+      ],
+      "depends_on": [
+        "requirements-analysis"
+      ]
+    },
+    {
+      "id": "SK-10",
+      "original": "implementation-planning",
+      "name": "aserf-plan",
+      "title": "Create an evidence-based implementation plan and test strategy",
+      "deliverable": "Actionable plan with step IDs, paths, dependency order, acceptance criteria and rollback",
+      "example": "PLAN_ONLY: plan a reporting API and Nuxt consumer, with xUnit and component tests.",
+      "modes": [
+        "PLAN_ONLY",
+        "IMPLEMENT"
+      ],
+      "required_context": [
+        "scope",
+        "requirement"
+      ],
+      "depends_on": [
+        "solution-design"
+      ]
+    },
+    {
+      "id": "SK-11",
+      "original": "decision-recording",
+      "name": "aserf-decisions",
+      "title": "Record engineering decisions and tradeoffs as ADRs",
+      "deliverable": "ADR draft with options, recommendation, rationale and evidence",
+      "example": "Record whether test administrations need an independent stable lookup dimension.",
+      "modes": [
+        "DISCOVER",
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "REVIEW_ONLY"
+      ],
+      "required_context": [
+        "task"
+      ],
+      "depends_on": [
+        "context-assembly"
+      ]
+    },
+    {
+      "id": "SK-12",
+      "original": "acceptance-design",
+      "name": "aserf-acceptance",
+      "title": "Turn requirements into measurable acceptance criteria",
+      "deliverable": "Acceptance matrix, expected outcomes, evidence method and coverage gaps",
+      "example": "Define scenarios for unauthorized access, invalid page and empty results.",
+      "modes": [
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "REVIEW_ONLY"
+      ],
+      "required_context": [
+        "requirement"
+      ],
+      "depends_on": [
+        "requirements-analysis"
+      ]
+    },
+    {
+      "id": "SK-13",
+      "original": "approval-gate",
+      "name": "aserf-approval",
+      "title": "Request a clear human decision on specific plan and scope",
+      "deliverable": "Approval-ready summary and actual user response if available (not a crypto receipt)",
+      "example": "Request approval for local API edits and tests, excluding production/config.",
+      "modes": [
+        "IMPLEMENT"
+      ],
+      "required_context": [
+        "scope",
+        "plan"
+      ],
+      "depends_on": [
+        "implementation-planning"
+      ]
+    },
+    {
+      "id": "SK-14",
+      "original": "implementation-execution",
+      "name": "aserf-implement",
+      "title": "Implement an explicitly approved task using native tools",
+      "deliverable": "Changed files, rationale, requirement links, native test outcomes and exceptions",
+      "example": "Implement the previously approved endpoint and tests; no unrelated UI or migrations.",
+      "modes": [
+        "IMPLEMENT"
+      ],
+      "required_context": [
+        "scope",
+        "plan",
+        "approval"
+      ],
+      "depends_on": [
+        "approval-gate"
+      ]
+    },
+    {
+      "id": "SK-15",
+      "original": "change-impact-analysis",
+      "name": "aserf-impact",
+      "title": "Analyze blast radius and compatibility of a proposed or actual change",
+      "deliverable": "Impact matrix of component, source, effect, risk and needed checks",
+      "example": "Identify callers affected by changing a DTO field from optional to required.",
+      "modes": [
+        "IMPLEMENT",
+        "REVIEW_ONLY",
+        "VERIFY_ONLY"
+      ],
+      "required_context": [
+        "scope",
+        "changeset"
+      ],
+      "depends_on": [
+        "context-assembly"
+      ]
+    },
+    {
+      "id": "SK-16",
+      "original": "scope-drift-detection",
+      "name": "aserf-drift",
+      "title": "Detect unexpected changes while preserving user work",
+      "deliverable": "Drift report by path, baseline/current status, classification and blockers",
+      "example": "Check whether approved API work unexpectedly modified frontend configuration.",
+      "modes": [
+        "IMPLEMENT",
+        "VERIFY_ONLY"
+      ],
+      "required_context": [
+        "scope",
+        "snapshot"
+      ],
+      "depends_on": [
+        "context-assembly"
+      ]
+    },
+    {
+      "id": "SK-17",
+      "original": "dependency-governance",
+      "name": "aserf-dependencies",
+      "title": "Assess dependency and upgrade choices safely",
+      "deliverable": "Dependency review, exact proposed changes, compatibility and verification plan",
+      "example": "Evaluate an EF Core or AG Grid upgrade without changing package files.",
+      "modes": [
+        "DISCOVER",
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "REVIEW_ONLY"
+      ],
+      "required_context": [
+        "scope"
+      ],
+      "depends_on": [
+        "risk-classification"
+      ]
+    },
+    {
+      "id": "SK-18",
+      "original": "database-change-review",
+      "name": "aserf-database",
+      "title": "Review schemas, SQL, queries and EF Core migrations",
+      "deliverable": "Prioritized findings, design, migration/rollback plan and test criteria",
+      "example": "Review a synthetic administration lookup, FK and index design.",
+      "modes": [
+        "DISCOVER",
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "REVIEW_ONLY"
+      ],
+      "required_context": [
+        "scope"
+      ],
+      "depends_on": [
+        "risk-classification"
+      ]
+    },
+    {
+      "id": "SK-19",
+      "original": "api-contract-review",
+      "name": "aserf-api",
+      "title": "Review API contracts, consumers and boundary behavior",
+      "deliverable": "Endpoint matrix, findings, compatibility risks and test plan",
+      "example": "Review a report search endpoint and its Nuxt TypeScript client.",
+      "modes": [
+        "DISCOVER",
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "REVIEW_ONLY"
+      ],
+      "required_context": [
+        "scope"
+      ],
+      "depends_on": [
+        "context-assembly"
+      ]
+    },
+    {
+      "id": "SK-20",
+      "original": "security-review",
+      "name": "aserf-security",
+      "title": "Review authorized repository security with evidence",
+      "deliverable": "Threat boundaries, prioritized findings, remediation and safe verification",
+      "example": "Review access checks on a synthetic API export without using real records.",
+      "modes": [
+        "DISCOVER",
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "REVIEW_ONLY"
+      ],
+      "required_context": [
+        "scope"
+      ],
+      "depends_on": [
+        "risk-classification"
+      ]
+    },
+    {
+      "id": "SK-21",
+      "original": "test-design",
+      "name": "aserf-test",
+      "title": "Design focused test coverage and verification strategy",
+      "deliverable": "Test matrix, fixtures, test locations, discovered commands and gaps",
+      "example": "Design xUnit and Vitest cases for report filtering.",
+      "modes": [
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "REVIEW_ONLY"
+      ],
+      "required_context": [
+        "requirement"
+      ],
+      "depends_on": [
+        "requirements-analysis"
+      ]
+    },
+    {
+      "id": "SK-22",
+      "original": "verification-execution",
+      "name": "aserf-verify",
+      "title": "Run approved native checks and capture real evidence",
+      "deliverable": "Per-check observed outcome, command, exit, environment, evidence-to-criteria links",
+      "example": "Run existing authorized API unit tests without installing dependencies.",
+      "modes": [
+        "IMPLEMENT",
+        "VERIFY_ONLY"
+      ],
+      "required_context": [
+        "plan",
+        "scope"
+      ],
+      "depends_on": [
+        "context-assembly"
+      ]
+    },
+    {
+      "id": "SK-23",
+      "original": "failure-triage",
+      "name": "aserf-triage",
+      "title": "Diagnose build, test and runtime failures",
+      "deliverable": "Reproduction, evidence, likely root cause, confidence, fix and verification",
+      "example": "Diagnose a failing xUnit null-filter test without code changes.",
+      "modes": [
+        "IMPLEMENT",
+        "VERIFY_ONLY"
+      ],
+      "required_context": [
+        "verification-run"
+      ],
+      "depends_on": [
+        "context-assembly"
+      ]
+    },
+    {
+      "id": "SK-24",
+      "original": "evidence-validation",
+      "name": "aserf-evidence",
+      "title": "Validate evidence freshness and relevance",
+      "deliverable": "Evidence register with provenance, status, freshness, criterion and gaps",
+      "example": "Check whether yesterday's tests still apply to today's API changes.",
+      "modes": [
+        "IMPLEMENT",
+        "REVIEW_ONLY",
+        "VERIFY_ONLY"
+      ],
+      "required_context": [
+        "evidence",
+        "snapshot"
+      ],
+      "depends_on": [
+        "context-assembly"
+      ]
+    },
+    {
+      "id": "SK-25",
+      "original": "traceability-audit",
+      "name": "aserf-trace",
+      "title": "Map requirements through changes, tests, evidence and review",
+      "deliverable": "Requirement-to-criterion-to-change-to-test-to-review matrix with gaps",
+      "example": "Trace three export requirements through controller changes and executed tests.",
+      "modes": [
+        "IMPLEMENT",
+        "REVIEW_ONLY",
+        "VERIFY_ONLY"
+      ],
+      "required_context": [
+        "requirement",
+        "evidence"
+      ],
+      "depends_on": [
+        "context-assembly"
+      ]
+    },
+    {
+      "id": "SK-26",
+      "original": "code-review",
+      "name": "aserf-review",
+      "title": "Review a proposed or actual diff with prioritized actionable findings",
+      "deliverable": "Findings sorted by severity, source references, proposed repairs and review recommendation",
+      "example": "Review an EF Core query diff for incorrect filtering and performance.",
+      "modes": [
+        "IMPLEMENT",
+        "REVIEW_ONLY"
+      ],
+      "required_context": [
+        "changeset",
+        "evidence"
+      ],
+      "depends_on": [
+        "context-assembly"
+      ]
+    },
+    {
+      "id": "SK-27",
+      "original": "documentation-sync",
+      "name": "aserf-docs",
+      "title": "Align documentation with verified implementation",
+      "deliverable": "Docs drift list, authorized updates or proposal, refs and unknowns",
+      "example": "Refresh a Nuxt/.NET local setup runbook after approved changes.",
+      "modes": [
+        "DISCOVER",
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "REVIEW_ONLY"
+      ],
+      "required_context": [
+        "requirement"
+      ],
+      "depends_on": [
+        "context-assembly"
+      ]
+    },
+    {
+      "id": "SK-28",
+      "original": "memory-curation",
+      "name": "aserf-memory",
+      "title": "Maintain concise reusable project knowledge with sources",
+      "deliverable": "Memory notes with source, freshness trigger, scope and disposition",
+      "example": "Record verified API conventions and test commands for another agent.",
+      "modes": [
+        "DISCOVER",
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "VERIFY_ONLY",
+        "REVIEW_ONLY",
+        "HANDOFF"
+      ],
+      "required_context": [
+        "task"
+      ],
+      "depends_on": [
+        "context-assembly"
+      ]
+    },
+    {
+      "id": "SK-29",
+      "original": "checkpoint-create",
+      "name": "aserf-checkpoint",
+      "title": "Capture task continuation state before interruption",
+      "deliverable": "Checkpoint note with exact next safe action and refs",
+      "example": "Checkpoint after service tests before working on the frontend.",
+      "modes": [
+        "DISCOVER",
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "VERIFY_ONLY",
+        "REVIEW_ONLY",
+        "HANDOFF"
+      ],
+      "required_context": [
+        "task",
+        "snapshot"
+      ],
+      "depends_on": [
+        "context-assembly"
+      ]
+    },
+    {
+      "id": "SK-30",
+      "original": "context-recovery",
+      "name": "aserf-resume",
+      "title": "Resume a checkpoint after verifying current repository state",
+      "deliverable": "Recovery report, stale-check list, next action or hold",
+      "example": "Resume in a new model and confirm recorded code and test evidence remain current.",
+      "modes": [
+        "DISCOVER",
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "VERIFY_ONLY",
+        "REVIEW_ONLY",
+        "HANDOFF"
+      ],
+      "required_context": [
+        "checkpoint"
+      ],
+      "depends_on": [
+        "checkpoint-create"
+      ]
+    },
+    {
+      "id": "SK-31",
+      "original": "handoff-generate",
+      "name": "aserf-handoff",
+      "title": "Prepare concise cross-agent or developer handoff",
+      "deliverable": "Portable handoff note with refs and explicit resume instruction",
+      "example": "Handoff from Claude Code to Copilot with pending API tests.",
+      "modes": [
+        "IMPLEMENT",
+        "HANDOFF",
+        "REVIEW_ONLY"
+      ],
+      "required_context": [
+        "task"
+      ],
+      "depends_on": [
+        "context-assembly"
+      ]
+    },
+    {
+      "id": "SK-32",
+      "original": "release-readiness",
+      "name": "aserf-release",
+      "title": "Assess release readiness without deploying",
+      "deliverable": "Gate-by-gate release assessment, blockers and not-run limitations",
+      "example": "Assess a local sample release while marking Windows packaging untested.",
+      "modes": [
+        "IMPLEMENT",
+        "REVIEW_ONLY",
+        "HANDOFF"
+      ],
+      "required_context": [
+        "evidence",
+        "review"
+      ],
+      "depends_on": [
+        "context-assembly"
+      ]
+    },
+    {
+      "id": "SK-33",
+      "original": "completion-gate",
+      "name": "aserf-complete",
+      "title": "Assess task completion without false claims",
+      "deliverable": "Final status, deliverables, changed paths, criterion results, not-run checks and limitations",
+      "example": "Assess endpoint completeness and block if required tests were not run.",
+      "modes": [
+        "DISCOVER",
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "VERIFY_ONLY",
+        "REVIEW_ONLY",
+        "HANDOFF"
+      ],
+      "required_context": [
+        "requirement",
+        "evidence"
+      ],
+      "depends_on": [
+        "context-assembly"
+      ]
+    },
+    {
+      "id": "SK-34",
+      "original": "retrospective-improvement",
+      "name": "aserf-retro",
+      "title": "Improve engineering workflow based on observed results",
+      "deliverable": "Retrospective and prioritized improvement actions with validation",
+      "example": "Analyze why a task needed rework and propose one verification improvement.",
+      "modes": [
+        "DISCOVER",
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "VERIFY_ONLY",
+        "REVIEW_ONLY",
+        "HANDOFF"
+      ],
+      "required_context": [
+        "task"
+      ],
+      "depends_on": [
+        "context-assembly"
+      ]
+    }
+  ]
+}

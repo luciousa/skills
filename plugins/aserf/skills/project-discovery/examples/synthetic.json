@@ -1,0 +1,13 @@
+{
+  "skill_id": "project-discovery",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: New task or stale snapshot",
+  "input_context": [
+    "task"
+  ],
+  "expected_output": "aserf.snapshot/v1",
+  "expected_acceptance": "Discovery ledger with unknowns and evidence",
+  "negative_case": "An untracked secret fixture is omitted; no complete-Git claim.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

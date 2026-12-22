@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aserf.local/schema/v1/completion.json",
+  "title": "ASERF completion v1",
+  "description": "",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aserf.completion/v1"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/uuid"
+    },
+    "record_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/timestamp"
+    },
+    "actor": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/actor"
+    },
+    "task_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/uuid"
+    },
+    "mode": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/mode"
+    },
+    "final_snapshot_ref": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "changeset_ref": {
+      "anyOf": [
+        {
+          "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "trace_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+      },
+      "minItems": 0
+    },
+    "review_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+      },
+      "minItems": 0
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "blocked"
+      ]
+    },
+    "gate_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "gate_id": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "gate_id",
+          "status",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "project_id",
+    "record_id",
+    "revision",
+    "created_at",
+    "actor",
+    "task_id",
+    "mode",
+    "final_snapshot_ref",
+    "changeset_ref",
+    "trace_refs",
+    "review_refs",
+    "outcome",
+    "gate_results",
+    "limitations"
+  ],
+  "additionalProperties": false
+}

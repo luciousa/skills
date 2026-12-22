@@ -1,0 +1,30 @@
+{
+  "schema": "aserf.skill/v1",
+  "schema_version": "1.0.0",
+  "id": "instruction-resolution",
+  "catalog_id": "SK-03",
+  "version": "1.0.0",
+  "title": "Instruction Resolution",
+  "allowed_modes": [
+    "DISCOVER",
+    "PLAN_ONLY",
+    "IMPLEMENT",
+    "VERIFY_ONLY",
+    "REVIEW_ONLY",
+    "HANDOFF"
+  ],
+  "depends_on": [],
+  "required_context": [
+    "task"
+  ],
+  "tool_ids": [
+    "project.inspect"
+  ],
+  "output_schema": "aserf.context-packet/v1",
+  "classification": "INTERNAL",
+  "completion_checks": [
+    "validate-output-schema",
+    "verify-task-project",
+    "report-blockers-and-limitations"
+  ]
+}

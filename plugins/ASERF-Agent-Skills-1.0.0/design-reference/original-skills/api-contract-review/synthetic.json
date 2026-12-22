@@ -1,0 +1,13 @@
+{
+  "skill_id": "api-contract-review",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: API/event/interface change",
+  "input_context": [
+    "scope"
+  ],
+  "expected_output": "aserf.finding/v1",
+  "expected_acceptance": "Contract-impact and compatibility report",
+  "negative_case": "Unknown consumer coverage must be reported.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

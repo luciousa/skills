@@ -1,0 +1,32 @@
+{
+  "case_id": "transaction",
+  "schema_name": "transaction",
+  "expected_valid": true,
+  "data": {
+    "schema": "aserf.transaction/v1",
+    "schema_version": "1.0.0",
+    "project_id": "11111111-1111-4111-8111-111111111111",
+    "record_id": "transaction-001",
+    "revision": 1,
+    "created_at": "2026-12-20T18:30:00Z",
+    "actor": {
+      "kind": "human-local",
+      "ref": "synthetic-user"
+    },
+    "expected_task_revision": null,
+    "idempotency_key": "req-001",
+    "payload_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "record_entries": [
+      {
+        "ref": "task-001",
+        "path": "tasks/t1/task.json",
+        "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "size_bytes": 42
+      }
+    ],
+    "previous_commit_digest": null,
+    "commit_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "event_sequence": 1
+  },
+  "note": "Synthetic structural fixture; does not represent actual project actions, authority or evidence."
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: Evidence Audit
+  short_description: Audit sources, claims, and evidence quality
+  default_prompt: /demand-evidence Audit these opportunity claims and classify evidence; identify unsupported revenue or traffic assumptions.

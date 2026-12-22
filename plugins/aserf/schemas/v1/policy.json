@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aserf.local/schema/v1/policy.json",
+  "title": "ASERF policy v1",
+  "description": "Policy schema is a conservative v1 baseline, not a policy evaluator.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aserf.policy/v1"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "policy_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "network_default": {
+      "const": "deny"
+    },
+    "external_telemetry": {
+      "const": false
+    },
+    "operation_defaults": {
+      "type": "object",
+      "properties": {
+        "read_workspace": {
+          "const": "allow_scoped"
+        },
+        "write_aserf_state": {
+          "const": "allow_scoped"
+        },
+        "native_verification": {
+          "const": "approval_and_catalog"
+        },
+        "mutate_application": {
+          "const": "approval_and_scope"
+        },
+        "deploy": {
+          "const": "deny"
+        },
+        "live_database": {
+          "const": "deny"
+        },
+        "external_export": {
+          "const": "deny"
+        }
+      },
+      "required": [
+        "read_workspace",
+        "write_aserf_state",
+        "native_verification",
+        "mutate_application",
+        "deploy",
+        "live_database",
+        "external_export"
+      ],
+      "additionalProperties": false
+    },
+    "denied_paths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024
+      },
+      "minItems": 1
+    },
+    "allowed_command_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+      },
+      "minItems": 0
+    },
+    "approval_required_risks": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/risk"
+      },
+      "minItems": 0,
+      "allOf": [
+        {
+          "contains": {
+            "const": "R2"
+          }
+        },
+        {
+          "contains": {
+            "const": "R3"
+          }
+        }
+      ]
+    },
+    "blocked_risks": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/risk"
+      },
+      "minItems": 1,
+      "contains": {
+        "const": "R4"
+      }
+    },
+    "organization_policy_digest": {
+      "anyOf": [
+        {
+          "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "retention_days": {
+      "type": "object",
+      "properties": {
+        "task_receipts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        },
+        "checkpoints": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        },
+        "raw_logs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 365
+        },
+        "context_packets": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 365
+        }
+      },
+      "required": [
+        "task_receipts",
+        "checkpoints",
+        "raw_logs",
+        "context_packets"
+      ],
+      "additionalProperties": false
+    },
+    "max_approval_hours": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 24
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "policy_id",
+    "revision",
+    "network_default",
+    "external_telemetry",
+    "operation_defaults",
+    "denied_paths",
+    "allowed_command_ids",
+    "approval_required_risks",
+    "blocked_risks",
+    "organization_policy_digest",
+    "retention_days",
+    "max_approval_hours"
+  ],
+  "additionalProperties": false
+}

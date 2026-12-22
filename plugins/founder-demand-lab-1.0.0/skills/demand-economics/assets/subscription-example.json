@@ -1,0 +1,14 @@
+{
+  "mode": "subscription",
+  "currency": "USD",
+  "period": "month",
+  "input_kind": "illustrative_only",
+  "net_revenue_per_unit_cents": 1500,
+  "variable_cost_per_unit_cents": 450,
+  "fixed_cost_per_period_cents": 5000,
+  "units_per_period": 10,
+  "acquisition_cash_cents": 0,
+  "acquisition_labor_and_overhead_cents": null,
+  "new_paying_customers": 0,
+  "target_margin_bps": 7000
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ferpa-engineering-audit",
+  "version": "1.0.0",
+  "description": "Vendor-neutral FERPA engineering assessment, evidence-based code review, privacy architecture, remediation and verification skills. Not a certification or legal opinion.",
+  "author": {
+    "name": "Lucio A. Da Silva"
+  },
+  "keywords": [
+    "ferpa",
+    "student-privacy",
+    "audit",
+    "security",
+    "education",
+    "agent-skills"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "FERPA Engineering Audit",
+        "shortDescription": "Student privacy code audit",
+        "longDescription": "Review FERPA applicability, code, disclosures, access, data, AI, vendors and policies. Produce evidence-based findings and remediation plans, with read-only defaults and no legal certification claims.",
+        "developerName": "Lucio A. Da Silva",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": "Run a read-only FERPA engineering audit of an authorized sanitized repository. Start by mapping applicability, evidence, and scope; do not edit or transmit data.",
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg"
+      }
+    }
+  }
+}

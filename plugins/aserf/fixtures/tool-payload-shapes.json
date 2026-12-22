@@ -1,0 +1,777 @@
+{
+  "note": "Synthetic per-tool payload shapes; no execution, authority or semantic validity claimed.",
+  "entries": [
+    {
+      "tool_id": "project.init",
+      "args": {
+        "root": "sample",
+        "name": "sample",
+        "profile_ids": [],
+        "policy_ref": "fixture/example.json"
+      },
+      "success_data": {
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "config_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "tool_id": "project.inspect",
+      "args": {},
+      "success_data": {
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "config_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "capabilities": [],
+        "limitations": []
+      }
+    },
+    {
+      "tool_id": "doctor",
+      "args": {},
+      "success_data": {
+        "capability_report_ref": "sample-id",
+        "missing": [],
+        "warnings": []
+      }
+    },
+    {
+      "tool_id": "config.validate",
+      "args": {
+        "config_ref": "fixture/example.json"
+      },
+      "success_data": {
+        "config_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "findings": []
+      }
+    },
+    {
+      "tool_id": "repo.snapshot",
+      "args": {
+        "paths": []
+      },
+      "success_data": {
+        "snapshot_ref": "sample-id",
+        "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "completeness": "complete"
+      }
+    },
+    {
+      "tool_id": "repo.inventory",
+      "args": {
+        "paths": [],
+        "max_files": 0,
+        "max_bytes": 0
+      },
+      "success_data": {
+        "inventory_ref": "sample-id",
+        "completeness": "complete",
+        "omitted_count": 0
+      }
+    },
+    {
+      "tool_id": "repo.diff",
+      "args": {
+        "baseline_snapshot_ref": "sample-id"
+      },
+      "success_data": {
+        "changeset_ref": "sample-id",
+        "diff_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "completeness": "complete"
+      }
+    },
+    {
+      "tool_id": "task.create",
+      "args": {
+        "title": "sample",
+        "intent": "sample",
+        "mode": "PLAN_ONLY",
+        "risk": "R1"
+      },
+      "success_data": {
+        "task_id": "11111111-1111-4111-8111-111111111111",
+        "revision": 1,
+        "state": "CREATED"
+      }
+    },
+    {
+      "tool_id": "task.get",
+      "args": {},
+      "success_data": {
+        "task_ref": "sample-id",
+        "revision": 1,
+        "state": "CREATED"
+      }
+    },
+    {
+      "tool_id": "task.transition",
+      "args": {
+        "target_state": "CREATED",
+        "reason": "sample"
+      },
+      "success_data": {
+        "task_ref": "sample-id",
+        "revision": 1,
+        "event_ref": "sample-id",
+        "gate_refs": []
+      }
+    },
+    {
+      "tool_id": "requirement.upsert",
+      "args": {
+        "requirement": {
+          "schema": "aserf.requirement/v1",
+          "schema_version": "1.0.0",
+          "project_id": "11111111-1111-4111-8111-111111111111",
+          "record_id": "requirement-001",
+          "revision": 1,
+          "created_at": "2026-12-20T18:30:00Z",
+          "actor": {
+            "kind": "human-local",
+            "ref": "synthetic-user"
+          },
+          "task_id": "22222222-2222-4222-8222-222222222222",
+          "kind": "functional",
+          "statement": "Document current behavior",
+          "priority": "P0",
+          "status": "proposed",
+          "source_refs": [
+            "task-001"
+          ],
+          "acceptance_criteria": [
+            {
+              "criterion_id": "C-001",
+              "statement": "Evidence documented",
+              "required": true,
+              "evidence_kind": "source-observation"
+            }
+          ]
+        }
+      },
+      "success_data": {
+        "requirement_ref": "sample-id",
+        "revision": 1
+      }
+    },
+    {
+      "tool_id": "plan.draft",
+      "args": {
+        "plan": {
+          "schema": "aserf.plan/v1",
+          "schema_version": "1.0.0",
+          "project_id": "11111111-1111-4111-8111-111111111111",
+          "record_id": "plan-001",
+          "revision": 1,
+          "created_at": "2026-12-20T18:30:00Z",
+          "actor": {
+            "kind": "human-local",
+            "ref": "synthetic-user"
+          },
+          "task_id": "22222222-2222-4222-8222-222222222222",
+          "scope_ref": "scope-001",
+          "scope_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "baseline_snapshot_ref": "snapshot-001",
+          "policy_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "risk": "R1",
+          "status": "draft",
+          "steps": [
+            {
+              "step_id": "step-001",
+              "title": "Observe fixture",
+              "depends_on": [],
+              "affected_paths": [
+                "src/Example.cs"
+              ],
+              "requirement_refs": [
+                "requirement-001"
+              ],
+              "verification_ids": []
+            }
+          ],
+          "verification_ids": [],
+          "rollback": "No application writes",
+          "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "success_data": {
+        "plan_ref": "sample-id",
+        "revision": 1,
+        "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "tool_id": "risk.assess",
+      "args": {
+        "operation": "sample-id",
+        "paths": []
+      },
+      "success_data": {
+        "risk": "R1",
+        "reason_codes": [],
+        "required_approval_types": []
+      }
+    },
+    {
+      "tool_id": "policy.evaluate",
+      "args": {
+        "operation": "sample-id",
+        "paths": [],
+        "risk": "R1",
+        "network_required": false,
+        "classification": "INTERNAL"
+      },
+      "success_data": {
+        "decision_ref": "sample-id",
+        "decision": "allow",
+        "reason_codes": [],
+        "policy_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "tool_id": "approval.record",
+      "args": {
+        "approval": {
+          "schema": "aserf.approval/v1",
+          "schema_version": "1.0.0",
+          "project_id": "11111111-1111-4111-8111-111111111111",
+          "record_id": "approval-001",
+          "revision": 1,
+          "created_at": "2026-12-20T18:30:00Z",
+          "actor": {
+            "kind": "human-local",
+            "ref": "synthetic-user"
+          },
+          "task_id": "22222222-2222-4222-8222-222222222222",
+          "subject_kind": "plan",
+          "subject_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policy_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "status": "granted",
+          "authority_ref": "synthetic-authority",
+          "issued_at": "2026-12-20T18:30:00Z",
+          "expires_at": "2026-12-21T18:30:00Z",
+          "constraints": [
+            "synthetic fixture only"
+          ],
+          "supersedes": null
+        }
+      },
+      "success_data": {
+        "approval_ref": "sample-id",
+        "subject_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": 1
+      }
+    },
+    {
+      "tool_id": "approval.revoke",
+      "args": {
+        "approval_ref": "sample-id",
+        "reason": "sample"
+      },
+      "success_data": {
+        "revocation_ref": "sample-id",
+        "event_ref": "sample-id"
+      }
+    },
+    {
+      "tool_id": "skill.list",
+      "args": {},
+      "success_data": {
+        "skill_ids": []
+      }
+    },
+    {
+      "tool_id": "skill.resolve",
+      "args": {
+        "skill_ids": []
+      },
+      "success_data": {
+        "resolution_ref": "sample-id",
+        "skill_ids": [],
+        "missing": []
+      }
+    },
+    {
+      "tool_id": "context.build",
+      "args": {
+        "skill_refs": [],
+        "max_bytes": 0,
+        "source_refs": [],
+        "classification": "INTERNAL"
+      },
+      "success_data": {
+        "packet_ref": "sample-id",
+        "selected_bytes": 0,
+        "omitted_count": 0
+      }
+    },
+    {
+      "tool_id": "memory.put",
+      "args": {
+        "memory_item": {
+          "schema": "aserf.memory-item/v1",
+          "schema_version": "1.0.0",
+          "project_id": "11111111-1111-4111-8111-111111111111",
+          "record_id": "memory-item-001",
+          "revision": 1,
+          "created_at": "2026-12-20T18:30:00Z",
+          "actor": {
+            "kind": "human-local",
+            "ref": "synthetic-user"
+          },
+          "task_ref": "22222222-2222-4222-8222-222222222222",
+          "kind": "fact",
+          "topic": "fixture",
+          "statement": "Synthetic fact",
+          "source_refs": [
+            "evidence-001"
+          ],
+          "classification": "INTERNAL",
+          "status": "proposed",
+          "expires_at": null,
+          "supersedes": null
+        }
+      },
+      "success_data": {
+        "memory_ref": "sample-id",
+        "revision": 1
+      }
+    },
+    {
+      "tool_id": "memory.query",
+      "args": {
+        "limit": 0
+      },
+      "success_data": {
+        "item_refs": [],
+        "truncated": false
+      }
+    },
+    {
+      "tool_id": "memory.forget",
+      "args": {
+        "memory_refs": [],
+        "reason": "sample"
+      },
+      "success_data": {
+        "tombstone_refs": [],
+        "invalidated_refs": []
+      }
+    },
+    {
+      "tool_id": "decision.record",
+      "args": {
+        "decision": {
+          "schema": "aserf.decision/v1",
+          "schema_version": "1.0.0",
+          "project_id": "11111111-1111-4111-8111-111111111111",
+          "record_id": "decision-001",
+          "revision": 1,
+          "created_at": "2026-12-20T18:30:00Z",
+          "actor": {
+            "kind": "human-local",
+            "ref": "synthetic-user"
+          },
+          "task_id": "22222222-2222-4222-8222-222222222222",
+          "question": "Which state model?",
+          "alternatives": [
+            "filesystem",
+            "sqlite"
+          ],
+          "rationale": "One source of truth",
+          "selected_option": "filesystem",
+          "status": "proposed",
+          "source_refs": [
+            "requirement-001"
+          ],
+          "supersedes": null,
+          "approval_ref": null
+        }
+      },
+      "success_data": {
+        "decision_ref": "sample-id",
+        "revision": 1
+      }
+    },
+    {
+      "tool_id": "evidence.capture",
+      "args": {
+        "source_ref": "sample-id",
+        "kind": "sample-id",
+        "observation": "sample",
+        "claim_refs": [],
+        "classification": "INTERNAL"
+      },
+      "success_data": {
+        "evidence_ref": "sample-id",
+        "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "validity": "valid"
+      }
+    },
+    {
+      "tool_id": "evidence.validate",
+      "args": {
+        "evidence_refs": [],
+        "snapshot_ref": "sample-id"
+      },
+      "success_data": {
+        "report_ref": "sample-id",
+        "valid_refs": [],
+        "stale_refs": [],
+        "unknown_refs": []
+      }
+    },
+    {
+      "tool_id": "change.assess",
+      "args": {
+        "baseline_snapshot_ref": "sample-id",
+        "changeset_ref": "sample-id",
+        "scope_ref": "sample-id",
+        "plan_ref": "sample-id"
+      },
+      "success_data": {
+        "report_ref": "sample-id",
+        "scope_status": "pass",
+        "blocked_paths": []
+      }
+    },
+    {
+      "tool_id": "command.list",
+      "args": {
+        "profile_ids": []
+      },
+      "success_data": {
+        "command_ids": []
+      }
+    },
+    {
+      "tool_id": "command.preview",
+      "args": {
+        "command_id": "sample-id",
+        "args": {},
+        "cwd_ref": "fixture/example.json"
+      },
+      "success_data": {
+        "preview_ref": "sample-id",
+        "decision_ref": "sample-id",
+        "argv_redacted": []
+      }
+    },
+    {
+      "tool_id": "command.run",
+      "args": {
+        "command_id": "sample-id",
+        "args": {},
+        "cwd_ref": "fixture/example.json"
+      },
+      "success_data": {
+        "run_ref": "sample-id",
+        "execution_status": "success",
+        "check_outcome": "not_run",
+        "evidence_refs": []
+      }
+    },
+    {
+      "tool_id": "verify.run",
+      "args": {
+        "plan_ref": "sample-id",
+        "plan_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "success_data": {
+        "run_refs": [],
+        "aggregate_outcome": "not_run",
+        "required_not_run": []
+      }
+    },
+    {
+      "tool_id": "verify.status",
+      "args": {
+        "plan_ref": "sample-id"
+      },
+      "success_data": {
+        "run_refs": [],
+        "stale_refs": [],
+        "required_not_run": [],
+        "aggregate_outcome": "not_run"
+      }
+    },
+    {
+      "tool_id": "finding.record",
+      "args": {
+        "finding": {
+          "schema": "aserf.finding/v1",
+          "schema_version": "1.0.0",
+          "project_id": "11111111-1111-4111-8111-111111111111",
+          "record_id": "finding-001",
+          "revision": 1,
+          "created_at": "2026-12-20T18:30:00Z",
+          "actor": {
+            "kind": "human-local",
+            "ref": "synthetic-user"
+          },
+          "task_id": "22222222-2222-4222-8222-222222222222",
+          "review_ref": "review-001",
+          "severity": "high",
+          "statement": "Synthetic unresolved finding",
+          "evidence_refs": [
+            "evidence-001"
+          ],
+          "requirement_refs": [
+            "requirement-001"
+          ],
+          "status": "open",
+          "disposition_ref": null
+        }
+      },
+      "success_data": {
+        "finding_ref": "sample-id",
+        "revision": 1
+      }
+    },
+    {
+      "tool_id": "review.record",
+      "args": {
+        "review": {
+          "schema": "aserf.review/v1",
+          "schema_version": "1.0.0",
+          "project_id": "11111111-1111-4111-8111-111111111111",
+          "record_id": "review-001",
+          "revision": 1,
+          "created_at": "2026-12-20T18:30:00Z",
+          "actor": {
+            "kind": "human-local",
+            "ref": "synthetic-user"
+          },
+          "task_id": "22222222-2222-4222-8222-222222222222",
+          "reviewer": {
+            "kind": "assistant",
+            "ref": "synthetic-review"
+          },
+          "changeset_ref": "changeset-001",
+          "evidence_refs": [
+            "evidence-001"
+          ],
+          "finding_refs": [
+            "finding-001"
+          ],
+          "disposition": "advisory",
+          "independence_status": "unverified"
+        }
+      },
+      "success_data": {
+        "review_ref": "sample-id",
+        "disposition": "approved"
+      }
+    },
+    {
+      "tool_id": "trace.generate",
+      "args": {
+        "requirement_refs": [],
+        "evidence_refs": []
+      },
+      "success_data": {
+        "matrix_ref": "sample-id",
+        "missing_criteria": [],
+        "orphan_changes": []
+      }
+    },
+    {
+      "tool_id": "checkpoint.create",
+      "args": {
+        "summary": "sample",
+        "pending_action_refs": []
+      },
+      "success_data": {
+        "checkpoint_ref": "sample-id",
+        "manifest_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "tool_id": "checkpoint.validate",
+      "args": {
+        "checkpoint_ref": "sample-id"
+      },
+      "success_data": {
+        "report_ref": "sample-id",
+        "resume_eligible": false,
+        "reason_codes": []
+      }
+    },
+    {
+      "tool_id": "task.resume",
+      "args": {
+        "checkpoint_ref": "sample-id",
+        "target_state": "CREATED"
+      },
+      "success_data": {
+        "task_ref": "sample-id",
+        "revision": 1,
+        "transition_ref": "sample-id"
+      }
+    },
+    {
+      "tool_id": "handoff.create",
+      "args": {
+        "checkpoint_ref": "sample-id",
+        "classification": "INTERNAL",
+        "max_bytes": 0
+      },
+      "success_data": {
+        "handoff_ref": "sample-id",
+        "artifact_ref": "sample-id"
+      }
+    },
+    {
+      "tool_id": "report.generate",
+      "args": {
+        "report_type": "sample-id",
+        "format": "sample"
+      },
+      "success_data": {
+        "artifact_ref": "sample-id",
+        "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "tool_id": "task.complete",
+      "args": {
+        "final_snapshot_ref": "sample-id",
+        "gate_refs": []
+      },
+      "success_data": {
+        "completion_ref": "sample-id",
+        "revision": 1,
+        "outcome": "completed"
+      }
+    },
+    {
+      "tool_id": "state.check",
+      "args": {},
+      "success_data": {
+        "report_ref": "sample-id",
+        "consistent": false,
+        "missing_refs": []
+      }
+    },
+    {
+      "tool_id": "state.backup",
+      "args": {
+        "destination_ref": "fixture/example.json",
+        "include_policy": false,
+        "classification": "INTERNAL"
+      },
+      "success_data": {
+        "backup_ref": "sample-id",
+        "manifest_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "tool_id": "state.restore",
+      "args": {
+        "backup_ref": "sample-id",
+        "target_ref": "fixture/example.json"
+      },
+      "success_data": {
+        "restore_ref": "sample-id",
+        "manifest_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "tool_id": "state.migrate",
+      "args": {
+        "target_version": "sample",
+        "backup_ref": "sample-id"
+      },
+      "success_data": {
+        "migration_ref": "sample-id",
+        "target_version": "sample"
+      }
+    },
+    {
+      "tool_id": "index.rebuild",
+      "args": {
+        "index_version": "sample"
+      },
+      "success_data": {
+        "report_ref": "sample-id",
+        "record_count": 0
+      }
+    },
+    {
+      "tool_id": "adapter.inspect",
+      "args": {
+        "adapter_id": "sample-id"
+      },
+      "success_data": {
+        "capability_report_ref": "sample-id"
+      }
+    },
+    {
+      "tool_id": "adapter.prepare",
+      "args": {
+        "adapter_id": "sample-id",
+        "profile_ids": []
+      },
+      "success_data": {
+        "preview_ref": "sample-id",
+        "output_paths": []
+      }
+    },
+    {
+      "tool_id": "artifact.export",
+      "args": {
+        "artifact_refs": [],
+        "destination_ref": "fixture/example.json",
+        "classification": "INTERNAL"
+      },
+      "success_data": {
+        "export_ref": "sample-id",
+        "artifact_refs": []
+      }
+    },
+    {
+      "tool_id": "task.pause",
+      "args": {
+        "reason": "sample",
+        "incomplete": false
+      },
+      "success_data": {
+        "task_ref": "sample-id",
+        "revision": 1,
+        "checkpoint_ref": "sample-id"
+      }
+    },
+    {
+      "tool_id": "task.cancel",
+      "args": {
+        "reason": "sample"
+      },
+      "success_data": {
+        "task_ref": "sample-id",
+        "revision": 1,
+        "event_ref": "sample-id"
+      }
+    },
+    {
+      "tool_id": "profile.resolve",
+      "args": {
+        "profile_ids": []
+      },
+      "success_data": {
+        "resolution_ref": "sample-id",
+        "profile_ids": [],
+        "command_ids": []
+      }
+    },
+    {
+      "tool_id": "change.apply",
+      "args": {
+        "changeset_ref": "sample-id",
+        "patch_ref": "sample-id",
+        "current_snapshot_ref": "sample-id",
+        "scope_ref": "sample-id"
+      },
+      "success_data": {
+        "receipt_ref": "sample-id",
+        "changeset_ref": "sample-id"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: Traction Diagnosis
+  short_description: Diagnose activation, paid conversions, retention
+  default_prompt: /demand-traction Diagnose my actual visitor-to-paid funnel and give me one measurable next intervention.

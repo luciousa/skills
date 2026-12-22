@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aserf.local/schema/v1/approval.json",
+  "title": "ASERF approval v1",
+  "description": "Schema cannot verify human authority, expiration ordering, revocation, or digest binding; runtime guards must.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aserf.approval/v1"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/uuid"
+    },
+    "record_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/timestamp"
+    },
+    "actor": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/actor"
+    },
+    "task_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/uuid"
+    },
+    "subject_kind": {
+      "type": "string",
+      "enum": [
+        "plan",
+        "scope",
+        "command",
+        "review",
+        "restore",
+        "export",
+        "exception",
+        "initialization"
+      ]
+    },
+    "subject_digest": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+    },
+    "policy_digest": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "granted",
+        "denied",
+        "revoked"
+      ]
+    },
+    "authority_ref": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "issued_at": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/timestamp"
+    },
+    "expires_at": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/timestamp"
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "minItems": 0
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "project_id",
+    "record_id",
+    "revision",
+    "created_at",
+    "actor",
+    "task_id",
+    "subject_kind",
+    "subject_digest",
+    "policy_digest",
+    "status",
+    "authority_ref",
+    "issued_at",
+    "expires_at",
+    "constraints",
+    "supersedes"
+  ],
+  "additionalProperties": false
+}

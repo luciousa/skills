@@ -1,0 +1,11 @@
+{
+  "skill_id": "project-init",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Explicit onboarding, root, owner, policy",
+  "input_context": [],
+  "expected_output": "aserf.project/v1",
+  "expected_acceptance": "Project registration; no silent overwrite",
+  "negative_case": "Existing mismatched registration; stop rather than overwrite.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

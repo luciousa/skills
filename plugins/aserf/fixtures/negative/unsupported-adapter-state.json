@@ -1,0 +1,24 @@
+{
+  "case_id": "unsupported-adapter-state",
+  "schema_name": "adapter-capabilities",
+  "expected_valid": false,
+  "data": {
+    "schema": "aserf.adapter-capabilities/v1",
+    "schema_version": "1.0.0",
+    "adapter_id": "generic",
+    "adapter_version": "1.0.0",
+    "host_version": null,
+    "protocol_versions": [
+      "1.0.0"
+    ],
+    "capabilities": [
+      {
+        "id": "hook",
+        "status": "guaranteed",
+        "evidence_refs": [],
+        "limitations": []
+      }
+    ]
+  },
+  "note": "Synthetic structural fixture; does not represent actual project actions, authority or evidence."
+}

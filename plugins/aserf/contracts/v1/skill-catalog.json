@@ -1,0 +1,346 @@
+{
+  "schema": "aserf.skill-catalog/v1",
+  "schema_version": "1.0.0",
+  "entries": [
+    {
+      "catalog_id": "SK-01",
+      "id": "project-init",
+      "family": "context",
+      "version": "1.0.0",
+      "trigger": "Explicit onboarding, root, owner, policy",
+      "procedure": "Inspect root, configure identity/profile, dry-run writes, validate",
+      "output_acceptance": "Project registration; no silent overwrite",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-02",
+      "id": "project-discovery",
+      "family": "context",
+      "version": "1.0.0",
+      "trigger": "New task or stale snapshot",
+      "procedure": "Map bounded files, entrypoints, dependencies, tests, instructions, Git status",
+      "output_acceptance": "Discovery ledger with unknowns and evidence",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-03",
+      "id": "instruction-resolution",
+      "family": "context",
+      "version": "1.0.0",
+      "trigger": "Task begins or applicable instructions change",
+      "procedure": "Locate approved instruction sources, scope, detect conflict/injection, resolve policy order",
+      "output_acceptance": "Instruction manifest; conflicts surfaced",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-04",
+      "id": "context-assembly",
+      "family": "context",
+      "version": "1.0.0",
+      "trigger": "Task/skill load or resume",
+      "procedure": "Select minimal relevant content, verify hashes, classify/redact, budget",
+      "output_acceptance": "Context packet + omitted sources, freshness",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-05",
+      "id": "requirements-analysis",
+      "family": "planning",
+      "version": "1.0.0",
+      "trigger": "Intent stated",
+      "procedure": "Elicit goals, constraints, in/out scope, edge cases, measurable criteria",
+      "output_acceptance": "Numbered requirements and uncertainty",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-06",
+      "id": "risk-classification",
+      "family": "planning",
+      "version": "1.0.0",
+      "trigger": "New task or drift",
+      "procedure": "Classify affected operations, data, systems, impact; escalate conservatively",
+      "output_acceptance": "Tier and rationale; required gates",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-07",
+      "id": "scope-definition",
+      "family": "planning",
+      "version": "1.0.0",
+      "trigger": "Planning or change expansion",
+      "procedure": "Establish permitted paths, forbidden items, operations, constraints, baseline",
+      "output_acceptance": "Versioned scope; deny wins",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-08",
+      "id": "architecture-analysis",
+      "family": "planning",
+      "version": "1.0.0",
+      "trigger": "Design/refactor/task discovery",
+      "procedure": "Trace current flow and dependencies; separate observed from proposed",
+      "output_acceptance": "Architecture map and evidence gaps",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-09",
+      "id": "solution-design",
+      "family": "planning",
+      "version": "1.0.0",
+      "trigger": "Requirements agreed",
+      "procedure": "Compare alternatives, compatibility, risks; specify contracts",
+      "output_acceptance": "Design proposal; no implicit approval",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-10",
+      "id": "implementation-planning",
+      "family": "planning",
+      "version": "1.0.0",
+      "trigger": "Ready for sequencing",
+      "procedure": "Decompose tasks, dependencies, tests, rollback, checkpoints",
+      "output_acceptance": "Versioned plan digest and steps",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-11",
+      "id": "decision-recording",
+      "family": "planning",
+      "version": "1.0.0",
+      "trigger": "Material technical choice",
+      "procedure": "Record alternatives, rationale, evidence, owner and supersession",
+      "output_acceptance": "ADR/decision record; proposal distinguished",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-12",
+      "id": "acceptance-design",
+      "family": "planning",
+      "version": "1.0.0",
+      "trigger": "Requirements/plan",
+      "procedure": "Define pass criteria and evidence, including negative cases",
+      "output_acceptance": "Verification matrix mapped to requirements",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-13",
+      "id": "approval-gate",
+      "family": "planning",
+      "version": "1.0.0",
+      "trigger": "Transition/action requires permission",
+      "procedure": "Present exact scope, risks and consequences; capture authoritative decision",
+      "output_acceptance": "Bound approval or blocked reason",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-14",
+      "id": "implementation-execution",
+      "family": "change",
+      "version": "1.0.0",
+      "trigger": "Approved implementation task",
+      "procedure": "Follow plan, minimize edits, respect paths, checkpoint, track deviations",
+      "output_acceptance": "Change set; no out-of-scope changes",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-15",
+      "id": "change-impact-analysis",
+      "family": "change",
+      "version": "1.0.0",
+      "trigger": "Before/after material edits",
+      "procedure": "Examine dependencies, API/DB/contracts, security and related tests",
+      "output_acceptance": "Impact assessment with uncertainty",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-16",
+      "id": "scope-drift-detection",
+      "family": "change",
+      "version": "1.0.0",
+      "trigger": "Baseline/actual change set",
+      "procedure": "Compare planned vs actual paths/operations, detect user edits, pause if needed",
+      "output_acceptance": "Drift report, no auto-clean",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-17",
+      "id": "dependency-governance",
+      "family": "change",
+      "version": "1.0.0",
+      "trigger": "Add/update/remove dependency proposed",
+      "procedure": "Identify justification, compatibility, security/license and approval",
+      "output_acceptance": "Dependency decision and bounded change",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-18",
+      "id": "database-change-review",
+      "family": "change",
+      "version": "1.0.0",
+      "trigger": "Schema/query/migration change",
+      "procedure": "Assess data integrity, lock/transaction risk, compatibility, backup/rollback, isolated test",
+      "output_acceptance": "Migration assessment; no live mutation",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-19",
+      "id": "api-contract-review",
+      "family": "change",
+      "version": "1.0.0",
+      "trigger": "API/event/interface change",
+      "procedure": "Compare contract, types, consumers, errors, auth, versioning",
+      "output_acceptance": "Contract-impact and compatibility report",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-20",
+      "id": "security-review",
+      "family": "change",
+      "version": "1.0.0",
+      "trigger": "Security tier/task checkpoint",
+      "procedure": "Threat model, access control, secrets/data boundary, input and negative tests",
+      "output_acceptance": "Findings, severity and evidence",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-21",
+      "id": "test-design",
+      "family": "verification",
+      "version": "1.0.0",
+      "trigger": "Before implementation/verification",
+      "procedure": "Map unit/integration/contract/e2e and negative paths to requirements",
+      "output_acceptance": "Test matrix, fixture plan and missing coverage",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-22",
+      "id": "verification-execution",
+      "family": "verification",
+      "version": "1.0.0",
+      "trigger": "VERIFYING state",
+      "procedure": "Resolve profile commands; run policy-approved checks, capture outcomes",
+      "output_acceptance": "Immutable execution receipts",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-23",
+      "id": "failure-triage",
+      "family": "verification",
+      "version": "1.0.0",
+      "trigger": "Test/build/tool failure",
+      "procedure": "Separate setup failure, regression, flaky or unknown; map evidence, propose fix",
+      "output_acceptance": "Root-cause hypothesis plus evidence; no fake pass",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-24",
+      "id": "evidence-validation",
+      "family": "verification",
+      "version": "1.0.0",
+      "trigger": "Before claim/review/completion",
+      "procedure": "Check provenance, snapshot, freshness, output, correctness and contradictory records",
+      "output_acceptance": "Evidence validity report",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-25",
+      "id": "traceability-audit",
+      "family": "verification",
+      "version": "1.0.0",
+      "trigger": "Before final review",
+      "procedure": "Map requirements to changes, tests and dispositions; flag orphans",
+      "output_acceptance": "Traceability matrix and coverage gates",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-26",
+      "id": "code-review",
+      "family": "verification",
+      "version": "1.0.0",
+      "trigger": "Actual change set available",
+      "procedure": "Review behavior, maintainability, compatibility, security, tests and style",
+      "output_acceptance": "Prioritized findings; reviewer provenance",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-27",
+      "id": "documentation-sync",
+      "family": "verification",
+      "version": "1.0.0",
+      "trigger": "Behavior/config/contracts changed",
+      "procedure": "Verify actual implementation; update authorized docs only, detect stale docs",
+      "output_acceptance": "Documentation diff and evidence",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-28",
+      "id": "memory-curation",
+      "family": "continuity",
+      "version": "1.0.0",
+      "trigger": "Verified fact or approved decision",
+      "procedure": "Classify, de-duplicate, write scoped provenance and expiration",
+      "output_acceptance": "Durable memory item; no raw chat dump",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-29",
+      "id": "checkpoint-create",
+      "family": "continuity",
+      "version": "1.0.0",
+      "trigger": "Material transition, before interruption",
+      "procedure": "Record revision, snapshot, scope, approvals, evidence, pending actions",
+      "output_acceptance": "Consistent checkpoint and manifest",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-30",
+      "id": "context-recovery",
+      "family": "continuity",
+      "version": "1.0.0",
+      "trigger": "Resume/model switch/compaction",
+      "procedure": "Validate checkpoint, compare live repo, reconstruct minimum context, re-evaluate gates",
+      "output_acceptance": "Resume assessment; stale items listed",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-31",
+      "id": "handoff-generate",
+      "family": "continuity",
+      "version": "1.0.0",
+      "trigger": "Session ends or ownership transfers",
+      "procedure": "Package intent, current state, proofs, decisions, next safe action, limitations",
+      "output_acceptance": "Redacted handoff; no fabricated completion",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-32",
+      "id": "release-readiness",
+      "family": "continuity",
+      "version": "1.0.0",
+      "trigger": "Release candidate review",
+      "procedure": "Assess gates, migration/rollback, approvals, operational prerequisites; not deployment",
+      "output_acceptance": "Readiness report with blockers",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-33",
+      "id": "completion-gate",
+      "family": "continuity",
+      "version": "1.0.0",
+      "trigger": "Task requests completion",
+      "procedure": "Apply mode/risk gates, final drift check, evidence coverage, unresolved findings",
+      "output_acceptance": "Completion/blocked receipt",
+      "manifest_status": "planned"
+    },
+    {
+      "catalog_id": "SK-34",
+      "id": "retrospective-improvement",
+      "family": "continuity",
+      "version": "1.0.0",
+      "trigger": "Task terminal or benchmark review",
+      "procedure": "Summarize observed friction, control failures, improvement proposals; scrub data",
+      "output_acceptance": "Improvement backlog, separate from policy changes",
+      "manifest_status": "planned"
+    }
+  ]
+}

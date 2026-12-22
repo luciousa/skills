@@ -1,0 +1,49 @@
+{
+  "model": "subscription",
+  "scope": "substantial_build",
+  "gates": {
+    "G0": {
+      "status": "unknown",
+      "evidence_ids": [],
+      "actual": "unknown",
+      "threshold": "agree before test"
+    },
+    "G1": {
+      "status": "unknown",
+      "evidence_ids": [],
+      "actual": "unknown",
+      "threshold": "agree before test"
+    },
+    "G2": {
+      "status": "unknown",
+      "evidence_ids": [],
+      "actual": "unknown",
+      "threshold": "agree before test"
+    },
+    "G3": {
+      "status": "unknown",
+      "evidence_ids": [],
+      "actual": "unknown",
+      "threshold": "agree before test"
+    },
+    "G4": {
+      "status": "unknown",
+      "evidence_ids": [],
+      "actual": "unknown",
+      "threshold": "agree before test"
+    },
+    "G5": {
+      "status": "unknown",
+      "evidence_ids": [],
+      "actual": "unknown",
+      "threshold": "agree before test"
+    },
+    "G6": {
+      "status": "unknown",
+      "evidence_ids": [],
+      "actual": "unknown",
+      "threshold": "agree before test"
+    }
+  },
+  "note": "Example only. No evidence or approval."
+}

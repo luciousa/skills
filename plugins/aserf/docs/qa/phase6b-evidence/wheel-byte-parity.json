@@ -1,0 +1,7 @@
+{
+  "wheel_sha256": "930c1ed89b1d108e6cdab6653f2cd3a78868e8b98e6ab2b58ce101857f82e55e",
+  "package_payload_files": 183,
+  "all_installed_and_source_payload_bytes_match": true,
+  "module_path": "/workspace/scratch/f5f3ae46a7d3/phase6b/installed/lib/python3.12/site-packages/aserf/__init__.py",
+  "python": "Python 3.12.16"
+}

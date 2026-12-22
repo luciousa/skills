@@ -1,0 +1,26 @@
+{
+  "case_id": "event",
+  "schema_name": "event",
+  "expected_valid": true,
+  "data": {
+    "schema": "aserf.event/v1",
+    "schema_version": "1.0.0",
+    "project_id": "11111111-1111-4111-8111-111111111111",
+    "record_id": "event-001",
+    "revision": 1,
+    "created_at": "2026-12-20T18:30:00Z",
+    "actor": {
+      "kind": "human-local",
+      "ref": "synthetic-user"
+    },
+    "sequence": 1,
+    "event_type": "task.created",
+    "correlation_id": "corr-001",
+    "entity_ref": "task-001",
+    "previous_digest": null,
+    "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "payload_ref": "task-001",
+    "reason_codes": []
+  },
+  "note": "Synthetic structural fixture; does not represent actual project actions, authority or evidence."
+}

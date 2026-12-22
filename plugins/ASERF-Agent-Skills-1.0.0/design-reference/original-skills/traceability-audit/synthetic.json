@@ -1,0 +1,14 @@
+{
+  "skill_id": "traceability-audit",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Before final review",
+  "input_context": [
+    "requirement",
+    "evidence"
+  ],
+  "expected_output": "aserf.trace-link/v1",
+  "expected_acceptance": "Traceability matrix and coverage gates",
+  "negative_case": "Requirement without evidence remains uncovered.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

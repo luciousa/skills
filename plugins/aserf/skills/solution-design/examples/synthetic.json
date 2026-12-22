@@ -1,0 +1,13 @@
+{
+  "skill_id": "solution-design",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Requirements agreed",
+  "input_context": [
+    "requirement"
+  ],
+  "expected_output": "aserf.decision/v1",
+  "expected_acceptance": "Design proposal; no implicit approval",
+  "negative_case": "Compare alternatives; no implicit approval.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

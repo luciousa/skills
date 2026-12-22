@@ -1,0 +1,37 @@
+test_abandon_and_no_retry (test_phase6b.Fixture.test_abandon_and_no_retry) ... ok
+test_actual_native_fail (test_phase6b.Fixture.test_actual_native_fail) ... ok
+test_actual_native_pass (test_phase6b.Fixture.test_actual_native_pass) ... ok
+test_added_path (test_phase6b.Fixture.test_added_path) ... ok
+test_approval_revoked (test_phase6b.Fixture.test_approval_revoked) ... ok
+test_arbitrary_source (test_phase6b.Fixture.test_arbitrary_source) ... ok
+test_changed_head_tree (test_phase6b.Fixture.test_changed_head_tree) ... ok
+test_corrected_assessment (test_phase6b.Fixture.test_corrected_assessment) ... ok
+test_corrupt_head_object (test_phase6b.Fixture.test_corrupt_head_object) ... ok
+test_deleted (test_phase6b.Fixture.test_deleted) ... ok
+test_git_indirection (test_phase6b.Fixture.test_git_indirection) ... ok
+test_hardlink (test_phase6b.Fixture.test_hardlink) ... ok
+test_ignored_path (test_phase6b.Fixture.test_ignored_path) ... ok
+test_inspect_read_only (test_phase6b.Fixture.test_inspect_read_only) ... ok
+test_mode (test_phase6b.Fixture.test_mode) ... ok
+test_mutually_exclusive (test_phase6b.Fixture.test_mutually_exclusive) ... ok
+test_native_receipt_stale_on_mode_drift (test_phase6b.Fixture.test_native_receipt_stale_on_mode_drift) ... ok
+test_no_approval (test_phase6b.Fixture.test_no_approval) ... ok
+test_opt_in_denies_extra_before_write (test_phase6b.Fixture.test_opt_in_denies_extra_before_write) ... ok
+test_original_assessment (test_phase6b.Fixture.test_original_assessment) ... ok
+test_plan_only_denied (test_phase6b.Fixture.test_plan_only_denied) ... ok
+test_postcheck_drift (test_phase6b.Fixture.test_postcheck_drift) ... ok
+test_prelaunch_state_drift (test_phase6b.Fixture.test_prelaunch_state_drift) ... ok
+test_preview_drift (test_phase6b.Fixture.test_preview_drift) ... ok
+test_rename (test_phase6b.Fixture.test_rename) ... ok
+test_separate_opt_in (test_phase6b.Fixture.test_separate_opt_in) ... ok
+test_staged_correction (test_phase6b.Fixture.test_staged_correction) ... ok
+test_symlink (test_phase6b.Fixture.test_symlink) ... ok
+test_unavailable_isolation (test_phase6b.Fixture.test_unavailable_isolation) ... ok
+test_unknown_args_denied (test_phase6b.Fixture.test_unknown_args_denied) ... ok
+test_worker_binding_mismatch (test_phase6b.Fixture.test_worker_binding_mismatch) ... ok
+test_wrong_policy (test_phase6b.Fixture.test_wrong_policy) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 28.192s
+
+OK

@@ -1,0 +1,4 @@
+interface:
+  display_name: Founder Demand
+  short_description: Evidence-first business discovery and validation
+  default_prompt: /founder-demand Research real demand for software I could build as a solo founder; compare subscriptions and ad-funded tools, no spending.

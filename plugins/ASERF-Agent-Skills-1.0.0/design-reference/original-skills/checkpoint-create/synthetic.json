@@ -1,0 +1,14 @@
+{
+  "skill_id": "checkpoint-create",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Material transition, before interruption",
+  "input_context": [
+    "task",
+    "snapshot"
+  ],
+  "expected_output": "aserf.checkpoint/v1",
+  "expected_acceptance": "Consistent checkpoint and manifest",
+  "negative_case": "Never fabricate a consistent checkpoint.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

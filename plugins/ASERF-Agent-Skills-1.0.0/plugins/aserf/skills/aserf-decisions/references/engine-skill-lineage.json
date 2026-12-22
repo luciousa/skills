@@ -1,0 +1,30 @@
+{
+  "schema": "aserf.skill/v1",
+  "schema_version": "1.0.0",
+  "id": "decision-recording",
+  "catalog_id": "SK-11",
+  "version": "1.0.0",
+  "title": "Decision Recording",
+  "allowed_modes": [
+    "DISCOVER",
+    "PLAN_ONLY",
+    "IMPLEMENT",
+    "REVIEW_ONLY"
+  ],
+  "depends_on": [
+    "context-assembly"
+  ],
+  "required_context": [
+    "task"
+  ],
+  "tool_ids": [
+    "decision.record"
+  ],
+  "output_schema": "aserf.decision/v1",
+  "classification": "INTERNAL",
+  "completion_checks": [
+    "validate-output-schema",
+    "verify-task-project",
+    "report-blockers-and-limitations"
+  ]
+}

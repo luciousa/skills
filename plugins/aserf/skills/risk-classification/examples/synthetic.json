@@ -1,0 +1,13 @@
+{
+  "skill_id": "risk-classification",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: New task or drift",
+  "input_context": [
+    "task"
+  ],
+  "expected_output": "aserf.policy-decision/v1",
+  "expected_acceptance": "Tier and rationale; required gates",
+  "negative_case": "Unknown operation escalates risk rather than defaulting to safe.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

@@ -1,0 +1,14 @@
+{
+  "skill_id": "code-review",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Actual change set available",
+  "input_context": [
+    "changeset",
+    "evidence"
+  ],
+  "expected_output": "aserf.review/v1",
+  "expected_acceptance": "Prioritized findings; reviewer provenance",
+  "negative_case": "Independent reviewer cannot be inferred.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

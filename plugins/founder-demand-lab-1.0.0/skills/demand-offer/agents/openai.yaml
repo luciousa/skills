@@ -1,0 +1,4 @@
+interface:
+  display_name: Offer and Pricing
+  short_description: Design and validate paid offers and pricing
+  default_prompt: /demand-offer Define a deliverable paid offer and test subscription versus one-off without modifying any live price.

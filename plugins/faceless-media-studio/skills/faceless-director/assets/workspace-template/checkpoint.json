@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "channel_id": "",
+  "content_id": "",
+  "artifact_version": "",
+  "stage": "IDEA",
+  "approved_project_path": null,
+  "budget": {
+    "currency": "USD",
+    "incremental_cap": 0,
+    "actual_spend": null
+  },
+  "approved_actions": [],
+  "pending_approvals": [],
+  "evidence_gaps": [],
+  "artifacts": [],
+  "next_action": "",
+  "as_of": null
+}

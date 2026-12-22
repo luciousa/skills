@@ -1,0 +1,6 @@
+recursive-include schemas/v1 *.json
+recursive-include contracts/v1 *.json
+include README.md
+include setup.py
+
+recursive-include skills *.json *.md

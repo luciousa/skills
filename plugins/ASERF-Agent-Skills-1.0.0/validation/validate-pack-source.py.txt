@@ -1,0 +1,49 @@
+from pathlib import Path
+import json, re, hashlib, yaml, zipfile, shutil
+root=Path(__file__).resolve().parent
+b=root/'ASERF-Agent-Skills-1.0.0';p=b/'plugins/aserf';s=p/'skills'
+src=root.parent.parent/'phase6-final/work/aserf'
+c=json.loads((p/'skill-catalog.json').read_text())['specialists']
+names={x['name'] for x in c}|{'aserf'}
+assert len(c)==34 and len(names)==35
+actual={x.parent.name for x in s.glob('*/SKILL.md')}
+assert actual==names
+assert {x['id'] for x in c}=={f'SK-{i:02}' for i in range(1,35)}
+for name in sorted(names):
+ f=s/name/'SKILL.md';raw=f.read_text()
+ assert raw.startswith('---\n');_,front,body=raw.split('---\n',2)
+ m=yaml.safe_load(front)
+ assert set(m)=={'name','description'} and name==m['name'] and re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*',name) and len(name)<=64
+ assert isinstance(m['description'],str) and 0<len(m['description'])<=1024
+ assert '## Operating rules' in body and 'PLAN_ONLY' in body and 'explicit' in body and '## ' in body and 'example' in body.lower()
+ assert 'no ASERF Python tools' in body
+ assert not any(k in body for k in ('sk-live','BEGIN PRIVATE KEY'))
+ assert len(body.splitlines())<500
+for x in c:
+ orig=src/'skills'/x['original']
+ ref=b/'design-reference/original-skills'/x['original']
+ for a,d in [('SKILL.md','ORIGINAL-INSTRUCTIONS.md'),('skill.json','skill.json'),('examples/synthetic.json','synthetic.json')]:
+  assert (orig/a).read_bytes()==(ref/d).read_bytes()
+  assert (s/x['name']/'references/engine-skill-lineage.json').is_file()
+ assert json.loads((s/x['name']/'references/engine-skill-lineage.json').read_text())==json.loads((orig/'skill.json').read_text())
+assert (b/'design-reference/MASTER-SPECIFICATION.md').read_bytes()==(src/'docs/architecture/ASERF-Master-Architecture-and-Implementation-Specification-v1.0.md').read_bytes()
+for f in ['plugin.json','.claude-plugin/plugin.json','.codex-plugin/plugin.json']:
+ m=json.loads((p/f).read_text());assert m['name']=='aserf' and m['version']=='1.0.0'
+manifest=json.loads((p/'plugin.json').read_text())
+assert manifest['$schema']=='https://agent-plugins.org/schemas/1.0.0/plugin.schema.json'
+for f in ['.agents/plugins/marketplace.json','.github/plugin/marketplace.json','.claude-plugin/marketplace.json']:
+ m=json.loads((b/f).read_text());assert m['name']=='aserf-local' and len(m['plugins'])==1
+ e=m['plugins'][0];assert e['name']=='aserf'
+ path=e['source']['path'] if isinstance(e['source'],dict) else e['source']; assert (b/path).resolve()==p.resolve()
+assert not any(x for x in p.rglob('*') if x.is_file() and (x.suffix in ('.py','.ps1','.sh','.exe','.dll','.js','.whl') or x.name in ('mcp.json','.mcp.json','hooks.json')))
+assert not any(x.is_symlink() for x in b.rglob('*'))
+for f in (b/'optional-python-engine').iterdir():
+ assert f.read_bytes()==(root.parent.parent/'phase6-final/deliverables'/f.name).read_bytes()
+cache=root/'smoke-codex/plugins/cache/aserf-local/aserf/1.0.0/skills'
+count=0
+for f in s.rglob('*'):
+ if f.is_file():assert f.read_bytes()==(cache/f.relative_to(s)).read_bytes();count+=1
+assert count==69
+log=(root/'codex-local-smoke.txt').read_text();assert log.count('exit=0')==4 and '"installed": true' in log and '"enabled": true' in log
+print('PASS: 35 valid, uniquely named skill frontmatters; 34 normative ID mappings; 102 original skill files and master byte-identical; 3 plugin manifests and 3 marketplace paths; no executable hooks/scripts/MCP/symlinks; 3 prior engine artifacts byte-identical; 69 cached skill files match; 4 Codex install/list commands successful.')
+print('NOT RUN: Claude/Copilot live installation, actual model behavior, Windows/macOS; no production or real repo.')

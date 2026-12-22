@@ -1,0 +1,36 @@
+{
+  "case_id": "skill",
+  "schema_name": "skill",
+  "expected_valid": true,
+  "data": {
+    "schema": "aserf.skill/v1",
+    "schema_version": "1.0.0",
+    "id": "scope-drift-detection",
+    "catalog_id": "SK-16",
+    "version": "1.0.0",
+    "title": "Scope drift detection",
+    "allowed_modes": [
+      "IMPLEMENT",
+      "VERIFY_ONLY",
+      "REVIEW_ONLY"
+    ],
+    "depends_on": [
+      "scope-definition"
+    ],
+    "required_context": [
+      "approved_scope",
+      "baseline_snapshot"
+    ],
+    "tool_ids": [
+      "repo.diff",
+      "change.assess",
+      "policy.evaluate"
+    ],
+    "output_schema": "aserf.changeset/v1",
+    "classification": "INTERNAL",
+    "completion_checks": [
+      "scope_status_recorded"
+    ]
+  },
+  "note": "Synthetic structural fixture; does not represent actual project actions, authority or evidence."
+}

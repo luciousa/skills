@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aserf.local/schema/v1/tool-request.json",
+  "title": "ASERF tool-request v1",
+  "description": "Nullable project/task identity is only admitted for bootstrap/read-only capability operations listed in catalog. Runtime validates authority and applicability.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aserf.tool-request/v1"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "tool_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "request_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "correlation_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "project_id": {
+      "anyOf": [
+        {
+          "$ref": "https://aserf.local/schema/v1/common.json#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "task_id": {
+      "anyOf": [
+        {
+          "$ref": "https://aserf.local/schema/v1/common.json#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "expected_task_revision": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "policy_digest": {
+      "anyOf": [
+        {
+          "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "actor": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/actor"
+    },
+    "approval_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+      },
+      "minItems": 0
+    },
+    "args": {
+      "type": "object"
+    },
+    "dry_run": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "tool_id",
+    "request_id",
+    "correlation_id",
+    "project_id",
+    "task_id",
+    "expected_task_revision",
+    "policy_digest",
+    "actor",
+    "approval_refs",
+    "args",
+    "dry_run"
+  ],
+  "additionalProperties": false
+}

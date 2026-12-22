@@ -1,0 +1,32 @@
+{
+  "schema": "aserf.skill/v1",
+  "schema_version": "1.0.0",
+  "id": "context-assembly",
+  "catalog_id": "SK-04",
+  "version": "1.0.0",
+  "title": "Context Assembly",
+  "allowed_modes": [
+    "DISCOVER",
+    "PLAN_ONLY",
+    "IMPLEMENT",
+    "VERIFY_ONLY",
+    "REVIEW_ONLY",
+    "HANDOFF"
+  ],
+  "depends_on": [
+    "instruction-resolution"
+  ],
+  "required_context": [
+    "task"
+  ],
+  "tool_ids": [
+    "context.build"
+  ],
+  "output_schema": "aserf.context-packet/v1",
+  "classification": "INTERNAL",
+  "completion_checks": [
+    "validate-output-schema",
+    "verify-task-project",
+    "report-blockers-and-limitations"
+  ]
+}

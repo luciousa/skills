@@ -1,0 +1,2 @@
+PASS: 35 valid, uniquely named skill frontmatters; 34 normative ID mappings; 102 original skill files and master byte-identical; 3 plugin manifests and 3 marketplace paths; no executable hooks/scripts/MCP/symlinks; 3 prior engine artifacts byte-identical; 69 cached skill files match; 4 Codex install/list commands successful.
+NOT RUN: Claude/Copilot live installation, actual model behavior, Windows/macOS; no production or real repo.

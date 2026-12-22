@@ -1,0 +1,1 @@
+Initial structural check failed on case-sensitive Example heading in orchestrator; corrected validator to accept lowercase example. No skill or test outcome waived; fresh install and complete structural validation passed.

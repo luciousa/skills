@@ -1,0 +1,30 @@
+{
+  "schema": "aserf.skill/v1",
+  "schema_version": "1.0.0",
+  "id": "implementation-execution",
+  "catalog_id": "SK-14",
+  "version": "1.0.0",
+  "title": "Implementation Execution",
+  "allowed_modes": [
+    "IMPLEMENT"
+  ],
+  "depends_on": [
+    "approval-gate"
+  ],
+  "required_context": [
+    "scope",
+    "plan",
+    "approval"
+  ],
+  "tool_ids": [
+    "change.apply",
+    "change.assess"
+  ],
+  "output_schema": "aserf.changeset/v1",
+  "classification": "INTERNAL",
+  "completion_checks": [
+    "validate-output-schema",
+    "verify-task-project",
+    "report-blockers-and-limitations"
+  ]
+}

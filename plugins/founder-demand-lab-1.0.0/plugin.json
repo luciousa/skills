@@ -1,0 +1,39 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "founder-demand-lab",
+  "version": "1.0.0",
+  "description": "Evidence-first commercial opportunity discovery, customer validation, acquisition and monetization economics, and stage-gated product decisions for solo founders.",
+  "author": {
+    "name": "Acumen Intelligence LLC"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Founder Demand Lab",
+        "shortDescription": "Evidence before building",
+        "longDescription": "Research opportunities, verify real customer problems and existing spending, test reachable distribution, model subscriptions and advertising, design low-cost customer experiments, make auditable go/no-go decisions, and scope a minimal product only after evidence supports it. This private skills-only plugin uses available research and workspace tools; it never launches ads, contacts people, deploys or spends money without separate authorization. It cannot guarantee customers or revenue.",
+        "developerName": "Acumen Intelligence LLC",
+        "category": "Business & Operations",
+        "capabilities": [],
+        "defaultPrompt": [
+          "/founder-demand Find and rank underserved software opportunities for a solo developer. Start with evidence, not code.",
+          "/demand-portfolio Audit an existing SaaS using real traction, costs, and distribution evidence.",
+          "/demand-experiment Design the lowest-cost test of a paid customer problem. No outreach or spend yet."
+        ],
+        "logo": "assets/logo.png",
+        "composerIcon": "assets/logo.png"
+      }
+    }
+  },
+  "keywords": [
+    "market research",
+    "customer discovery",
+    "SaaS",
+    "micro-SaaS",
+    "validation",
+    "monetization",
+    "unit economics",
+    "advertising",
+    "solo founder"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "skill_id": "requirements-analysis",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Intent stated",
+  "input_context": [
+    "task"
+  ],
+  "expected_output": "aserf.requirement/v1",
+  "expected_acceptance": "Numbered requirements and uncertainty",
+  "negative_case": "A requirement lacks measurable criteria; request clarification.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

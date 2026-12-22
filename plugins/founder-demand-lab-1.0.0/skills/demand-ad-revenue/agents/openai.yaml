@@ -1,0 +1,4 @@
+interface:
+  display_name: Advertising Revenue
+  short_description: Evaluate ad-supported utility economics
+  default_prompt: /demand-ad-revenue Evaluate an ad-supported calculator or utility, including required traffic and policy risks.

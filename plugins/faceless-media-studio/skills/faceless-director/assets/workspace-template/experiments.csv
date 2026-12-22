@@ -1,0 +1,1 @@
+experiment_id,content_id,hypothesis,baseline_metric,baseline_value,primary_metric,guardrail,variant_a,variant_b,start_date,end_date,success_criterion,observed_result,confounders,confidence,decision,next_action

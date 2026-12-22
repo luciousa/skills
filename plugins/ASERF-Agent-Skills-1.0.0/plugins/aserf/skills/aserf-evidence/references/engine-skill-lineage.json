@@ -1,0 +1,30 @@
+{
+  "schema": "aserf.skill/v1",
+  "schema_version": "1.0.0",
+  "id": "evidence-validation",
+  "catalog_id": "SK-24",
+  "version": "1.0.0",
+  "title": "Evidence Validation",
+  "allowed_modes": [
+    "IMPLEMENT",
+    "REVIEW_ONLY",
+    "VERIFY_ONLY"
+  ],
+  "depends_on": [
+    "context-assembly"
+  ],
+  "required_context": [
+    "evidence",
+    "snapshot"
+  ],
+  "tool_ids": [
+    "evidence.validate"
+  ],
+  "output_schema": "aserf.evidence/v1",
+  "classification": "INTERNAL",
+  "completion_checks": [
+    "validate-output-schema",
+    "verify-task-project",
+    "report-blockers-and-limitations"
+  ]
+}

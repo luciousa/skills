@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aserf.local/schema/v1/command.json",
+  "title": "ASERF command v1",
+  "description": "Only trusted approved catalog entries can execute. JSON Schema validation is not proof of safe argv, executable, script, or network behavior.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aserf.command/v1"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "version": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/version"
+    },
+    "executable": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "argv_template": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024
+      },
+      "minItems": 1
+    },
+    "args_schema": {
+      "type": "object"
+    },
+    "cwd": {
+      "const": "project-root"
+    },
+    "default_timeout_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3600
+    },
+    "max_timeout_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3600
+    },
+    "network_required": {
+      "type": "boolean"
+    },
+    "writes": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+      },
+      "minItems": 0
+    },
+    "classification": {
+      "type": "string",
+      "enum": [
+        "read",
+        "verification"
+      ]
+    },
+    "result_parser": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+      },
+      "minItems": 0
+    },
+    "allowed_modes": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/mode"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "id",
+    "version",
+    "executable",
+    "argv_template",
+    "args_schema",
+    "cwd",
+    "default_timeout_seconds",
+    "max_timeout_seconds",
+    "network_required",
+    "writes",
+    "classification",
+    "result_parser",
+    "requires",
+    "allowed_modes"
+  ],
+  "additionalProperties": false
+}

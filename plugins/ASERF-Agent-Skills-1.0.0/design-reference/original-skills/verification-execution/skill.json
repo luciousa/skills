@@ -1,0 +1,30 @@
+{
+  "schema": "aserf.skill/v1",
+  "schema_version": "1.0.0",
+  "id": "verification-execution",
+  "catalog_id": "SK-22",
+  "version": "1.0.0",
+  "title": "Verification Execution",
+  "allowed_modes": [
+    "IMPLEMENT",
+    "VERIFY_ONLY"
+  ],
+  "depends_on": [
+    "context-assembly"
+  ],
+  "required_context": [
+    "plan",
+    "scope"
+  ],
+  "tool_ids": [
+    "verify.run",
+    "verify.status"
+  ],
+  "output_schema": "aserf.verification-run/v1",
+  "classification": "INTERNAL",
+  "completion_checks": [
+    "validate-output-schema",
+    "verify-task-project",
+    "report-blockers-and-limitations"
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: Unit Economics
+  short_description: Model break-even, margins, and acquisition costs
+  default_prompt: /demand-economics Model break-even and acquisition limits with explicit inputs, noting every unknown.

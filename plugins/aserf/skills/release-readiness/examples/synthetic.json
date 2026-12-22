@@ -1,0 +1,14 @@
+{
+  "skill_id": "release-readiness",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Release candidate review",
+  "input_context": [
+    "evidence",
+    "review"
+  ],
+  "expected_output": "aserf.review/v1",
+  "expected_acceptance": "Readiness report with blockers",
+  "negative_case": "No deployment or release certification.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

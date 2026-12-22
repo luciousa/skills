@@ -1,0 +1,20 @@
+{
+  "version": "0.6.0",
+  "case": "closed-synthetic-only",
+  "application_verified": true,
+  "human_identity_verified": false,
+  "task_state": "COMPLETED",
+  "task_id": "ef549869-d604-5048-bc95-7f294d1e48f4",
+  "original_sha256": "ee5341d92c3e6ea1b418d45f8c57e12e12367b1ec5739a4ef8a7608b64b865a6",
+  "corrected_sha256": "62ad855e8742a2bb6a8588f61d1fe773922b45ba419b855e7e4d8a7d799706f3",
+  "original_retained": true,
+  "head_unchanged": true,
+  "index_unchanged": true,
+  "actual_native_outcome": "pass",
+  "isolation_verified": true,
+  "journal_consistent": true,
+  "mutated": "fixture-changeset-4d3e6bdc0a36a204054083ccf8da347e",
+  "verification": "fixture-run-95d01afa4b52f8ebbf91b89a5388bffe",
+  "completion": "fixture-completion-b69af921036f31325498d94e533f6e4c",
+  "cli_calls": 39
+}

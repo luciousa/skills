@@ -13,3 +13,5 @@ __pycache__/
 .pytest_cache/
 .venv/
 .env
+plugins\.zip/
+.zip/

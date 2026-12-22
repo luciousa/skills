@@ -1,0 +1,13 @@
+test_confirmation_binding (test_repair.ActiveRepair.test_confirmation_binding) ... ok
+test_corruption_repaired_retained (test_repair.ActiveRepair.test_corruption_repaired_retained) ... ok
+test_interruption_after_exchange (test_repair.ActiveRepair.test_interruption_after_exchange) ... ok
+test_interruption_before_exchange (test_repair.ActiveRepair.test_interruption_before_exchange) ... ok
+test_manifest_damage_denied (test_repair.ActiveRepair.test_manifest_damage_denied) ... ok
+test_missing_payload_repaired (test_repair.ActiveRepair.test_missing_payload_repaired) ... ok
+test_no_rollback (test_repair.ActiveRepair.test_no_rollback) ... ok
+test_noop_denied (test_repair.ActiveRepair.test_noop_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.235s
+
+OK

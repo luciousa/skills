@@ -1,0 +1,29 @@
+{
+  "schema": "aserf.skill/v1",
+  "schema_version": "1.0.0",
+  "id": "test-design",
+  "catalog_id": "SK-21",
+  "version": "1.0.0",
+  "title": "Test Design",
+  "allowed_modes": [
+    "PLAN_ONLY",
+    "IMPLEMENT",
+    "REVIEW_ONLY"
+  ],
+  "depends_on": [
+    "requirements-analysis"
+  ],
+  "required_context": [
+    "requirement"
+  ],
+  "tool_ids": [
+    "plan.draft"
+  ],
+  "output_schema": "aserf.plan/v1",
+  "classification": "INTERNAL",
+  "completion_checks": [
+    "validate-output-schema",
+    "verify-task-project",
+    "report-blockers-and-limitations"
+  ]
+}

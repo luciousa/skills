@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aserf.local/schema/v1/profile.json",
+  "title": "ASERF profile v1",
+  "description": "",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aserf.profile/v1"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "version": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/version"
+    },
+    "detection_clues": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "minItems": 0
+    },
+    "skill_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+      },
+      "minItems": 0
+    },
+    "command_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+      },
+      "minItems": 0
+    },
+    "risk_path_patterns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "minItems": 0
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+      },
+      "minItems": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "verified"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "id",
+    "version",
+    "detection_clues",
+    "skill_ids",
+    "command_ids",
+    "risk_path_patterns",
+    "requires",
+    "status"
+  ],
+  "additionalProperties": false
+}

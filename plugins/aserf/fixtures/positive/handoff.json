@@ -1,0 +1,33 @@
+{
+  "case_id": "handoff",
+  "schema_name": "handoff",
+  "expected_valid": true,
+  "data": {
+    "schema": "aserf.handoff/v1",
+    "schema_version": "1.0.0",
+    "project_id": "11111111-1111-4111-8111-111111111111",
+    "record_id": "handoff-001",
+    "revision": 1,
+    "created_at": "2026-12-20T18:30:00Z",
+    "actor": {
+      "kind": "human-local",
+      "ref": "synthetic-user"
+    },
+    "task_id": "22222222-2222-4222-8222-222222222222",
+    "checkpoint_ref": "checkpoint-001",
+    "current_state": "PAUSED",
+    "requirements_refs": [
+      "requirement-001"
+    ],
+    "evidence_refs": [],
+    "pending_actions": [
+      "Finish planning"
+    ],
+    "limitations": [
+      "No actual tests"
+    ],
+    "artifact_ref": "artifact-001",
+    "classification": "INTERNAL"
+  },
+  "note": "Synthetic structural fixture; does not represent actual project actions, authority or evidence."
+}

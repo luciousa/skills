@@ -1,0 +1,4 @@
+interface:
+  display_name: Validation Experiments
+  short_description: Design real demand and payment experiments
+  default_prompt: /demand-experiment Design a no-spend validation test for the top opportunity with measurable pass/fail gates.

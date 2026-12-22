@@ -1,0 +1,15 @@
+{
+  "skill_id": "implementation-execution",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Approved implementation task",
+  "input_context": [
+    "scope",
+    "plan",
+    "approval"
+  ],
+  "expected_output": "aserf.changeset/v1",
+  "expected_acceptance": "Change set; no out-of-scope changes",
+  "negative_case": "Approved marker cannot launch application mutations in Phase 3.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

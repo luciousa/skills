@@ -1,0 +1,24 @@
+# Local runtime state must never be committed by default.
+.aserf/runtime/
+.aserf-local/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.env
+.env.*
+!.env.example
+**/secrets/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+dist/
+build/
+*.egg-info/
+.DS_Store
+*.whl
+*.tar.gz
+.coverage
+htmlcov/

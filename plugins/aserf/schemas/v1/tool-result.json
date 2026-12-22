@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aserf.local/schema/v1/tool-result.json",
+  "title": "ASERF tool-result v1",
+  "description": "Tool success does not imply a policy allow or passing verification. Validate data against compatible catalog output.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aserf.tool-result/v1"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "tool_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "request_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "correlation_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "status": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/tool_status"
+    },
+    "data": {
+      "type": "object"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "minItems": 0
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+      },
+      "minItems": 0
+    },
+    "error_code": {
+      "anyOf": [
+        {
+          "$ref": "https://aserf.local/schema/v1/common.json#/$defs/reason_code"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "audit_event_ref": {
+      "anyOf": [
+        {
+          "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "message": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 4096
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "tool_id",
+    "request_id",
+    "correlation_id",
+    "status",
+    "data",
+    "warnings",
+    "evidence_ids",
+    "error_code",
+    "audit_event_ref",
+    "message"
+  ],
+  "additionalProperties": false
+}

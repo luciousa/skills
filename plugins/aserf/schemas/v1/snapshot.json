@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aserf.local/schema/v1/snapshot.json",
+  "title": "ASERF snapshot v1",
+  "description": "",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aserf.snapshot/v1"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/uuid"
+    },
+    "record_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/timestamp"
+    },
+    "actor": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/actor"
+    },
+    "task_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/uuid"
+    },
+    "root_fingerprint": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+    },
+    "head_commit": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "branch": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "manifest": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "tracked",
+              "untracked",
+              "ignored",
+              "unknown"
+            ]
+          },
+          "digest": {
+            "anyOf": [
+              {
+                "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "path",
+          "kind",
+          "digest",
+          "size_bytes"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "omitted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+          },
+          "reason": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/reason_code"
+          }
+        },
+        "required": [
+          "path",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "completeness": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "bounded",
+        "unknown"
+      ]
+    },
+    "digest": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+    },
+    "observed_at": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/timestamp"
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "project_id",
+    "record_id",
+    "revision",
+    "created_at",
+    "actor",
+    "task_id",
+    "root_fingerprint",
+    "head_commit",
+    "branch",
+    "manifest",
+    "omitted",
+    "completeness",
+    "digest",
+    "observed_at"
+  ],
+  "additionalProperties": false
+}

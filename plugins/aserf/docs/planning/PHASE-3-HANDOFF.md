@@ -1,0 +1,9 @@
+# Phase 3 handoff — Skills, Context and Memory (not yet authorized)
+
+Entry: separately authorize Phase 3 after reviewing the Phase 2 package, scope and test ledger. Verify the actual source manifest and rerun Phase 1/2 suites. Preserve canonical contracts and journal compatibility. Continue using synthetic data only.
+
+Proposed scope E05–E06: implement versioned skill registry (34 skill IDs already defined), closed manifests and resolution/admission rules, applicable instruction resolver with precedence/conflict diagnostics (replace local attestation only with verified evidence), bounded context packets with provenance and redaction, project-local memory store/versioning/query, retention and deletion policies, stale/incompatible and cross-project rejection. Model-facing input is untrusted data, not instructions or authority. No external models, inference, vector service, network export, host hook installation, provider credentials, application mutation or native verification.
+
+Entry acceptance: actual Windows validation remains pending; keep Linux/private scope. Implement tests for missing/invalid/conflicting manifests and instruction precedence, prompt-injection fixtures, cross-project record/reference denial, secret and restricted-data exclusion, stale memory and retention, bounded context ordering/size/provenance, idempotent commits and compatibility. A skill's instructions or memory may never override policy, change mode or grant approval.
+
+Dependencies carried forward: Phase 2 bounded snapshots are not Git inventory; E07/E08 later verification, E09 checkpoint/resume, E10 review/trace/completion, managed authority and complete policy layering still unavailable. Phase 3 does not grant permission for those. Document every unsupported guard, no fabricated evidence. Deliver source, private build, actual validation and Phase 4 handoff; stop before Phase 4.

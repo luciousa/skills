@@ -1,0 +1,4 @@
+interface:
+  display_name: Competitive Research
+  short_description: Analyze competitors, prices, and unmet needs
+  default_prompt: /demand-competition Audit competitors, free substitutes and buyer complaints for my shortlisted concept.

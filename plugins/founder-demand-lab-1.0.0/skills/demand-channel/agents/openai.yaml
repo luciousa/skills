@@ -1,0 +1,4 @@
+interface:
+  display_name: Channel Strategy
+  short_description: Find a practical customer acquisition channel
+  default_prompt: /demand-channel Find a realistic no-spend route to first prospects for this niche and draft a two-week plan.

@@ -1,0 +1,33 @@
+test_external_native_failure_no_promotion (test_delivery.ClosedDelivery.test_external_native_failure_no_promotion) ... ok
+test_extra_path_after_signature (test_delivery.ClosedDelivery.test_extra_path_after_signature) ... ok
+test_forged_permit (test_delivery.ClosedDelivery.test_forged_permit) ... ok
+test_full_ac32 (test_delivery.ClosedDelivery.test_full_ac32) ... ok
+test_interrupt_and_reconcile (test_delivery.ClosedDelivery.test_interrupt_and_reconcile) ... ok
+test_missing_trace_denied (test_delivery.ClosedDelivery.test_missing_trace_denied) ... ok
+test_pending_never_abandoned_as_legacy_check (test_delivery.ClosedDelivery.test_pending_never_abandoned_as_legacy_check) ... ok
+test_pending_replay_denied (test_delivery.ClosedDelivery.test_pending_replay_denied) ... ok
+test_plan_only_denied (test_delivery.ClosedDelivery.test_plan_only_denied) ... ok
+test_post_ready_mode_drift (test_delivery.ClosedDelivery.test_post_ready_mode_drift) ... ok
+test_post_ready_revocation (test_delivery.ClosedDelivery.test_post_ready_revocation) ... ok
+test_precheck_source_drift (test_delivery.ClosedDelivery.test_precheck_source_drift) ... ok
+test_review_wrong_role (test_delivery.ClosedDelivery.test_review_wrong_role) ... ok
+test_revoked_permit (test_delivery.ClosedDelivery.test_revoked_permit) ... ok
+test_same_key_enrollment_denied (test_delivery.ClosedDelivery.test_same_key_enrollment_denied) ... ok
+test_signed_rejection_blocks_completion (test_delivery.ClosedDelivery.test_signed_rejection_blocks_completion) ... ok
+test_unauthorized_preseeded_edit (test_delivery.ClosedDelivery.test_unauthorized_preseeded_edit) ... ok
+test_wrong_role_signature (test_delivery.ClosedDelivery.test_wrong_role_signature) ... ok
+test_backup_migration (test_repair.ActiveRepair.test_backup_migration) ... ok
+test_confirmation_binding (test_repair.ActiveRepair.test_confirmation_binding) ... ok
+test_corruption_repaired_retained (test_repair.ActiveRepair.test_corruption_repaired_retained) ... ok
+test_interruption_after_exchange (test_repair.ActiveRepair.test_interruption_after_exchange) ... ok
+test_interruption_before_exchange (test_repair.ActiveRepair.test_interruption_before_exchange) ... ok
+test_manifest_damage_denied (test_repair.ActiveRepair.test_manifest_damage_denied) ... ok
+test_migration_partial_inert (test_repair.ActiveRepair.test_migration_partial_inert) ... ok
+test_missing_payload_repaired (test_repair.ActiveRepair.test_missing_payload_repaired) ... ok
+test_no_rollback (test_repair.ActiveRepair.test_no_rollback) ... ok
+test_noop_denied (test_repair.ActiveRepair.test_noop_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 50.483s
+
+OK

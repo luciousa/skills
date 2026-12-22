@@ -1,0 +1,8 @@
+{
+  "pip_exit": 0,
+  "stdout": "Found existing installation: aserf 0.6.0\nUninstalling aserf-0.6.0:\n  Successfully uninstalled aserf-0.6.0\n",
+  "stderr": "",
+  "project_files_hashed": 211,
+  "project_files_unchanged": true,
+  "aserf_import_spec_after_uninstall": "None"
+}

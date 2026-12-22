@@ -1,0 +1,30 @@
+{
+  "schema": "aserf.profile-catalog/v1",
+  "entries": [
+    {
+      "id": "generic",
+      "status": "planned",
+      "detection": "verify against consumer repository"
+    },
+    {
+      "id": "dotnet",
+      "status": "planned",
+      "detection": "verify against consumer repository"
+    },
+    {
+      "id": "nuxt",
+      "status": "planned",
+      "detection": "verify against consumer repository"
+    },
+    {
+      "id": "sql-server",
+      "status": "planned",
+      "detection": "verify against consumer repository"
+    },
+    {
+      "id": "postgresql",
+      "status": "planned",
+      "detection": "verify against consumer repository"
+    }
+  ]
+}

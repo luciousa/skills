@@ -1,0 +1,13 @@
+{
+  "skill_id": "memory-curation",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Verified fact or approved decision",
+  "input_context": [
+    "task"
+  ],
+  "expected_output": "aserf.memory-item/v1",
+  "expected_acceptance": "Durable memory item; no raw chat dump",
+  "negative_case": "A proposed decision stays proposed.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

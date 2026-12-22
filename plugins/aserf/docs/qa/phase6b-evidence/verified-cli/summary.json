@@ -1,0 +1,26 @@
+[
+  {
+    "case": "defective",
+    "outcome": "fail",
+    "source_digest": "sha256:ee5341d92c3e6ea1b418d45f8c57e12e12367b1ec5739a4ef8a7608b64b865a6",
+    "scope_status": "unchanged-closed-fixture",
+    "run_ref": "synthetic-run-8d063064c9087b8250957d4378a7de3e",
+    "isolation_verified": true,
+    "application_verified": false,
+    "criterion_outcome": "not_run",
+    "drift_status": "stale",
+    "journal_consistent": true
+  },
+  {
+    "case": "corrected",
+    "outcome": "pass",
+    "source_digest": "sha256:62ad855e8742a2bb6a8588f61d1fe773922b45ba419b855e7e4d8a7d799706f3",
+    "scope_status": "accepted-closed-fixture",
+    "run_ref": "synthetic-run-bb77fd6657723864513bfefc828d34f9",
+    "isolation_verified": true,
+    "application_verified": false,
+    "criterion_outcome": "not_run",
+    "drift_status": "stale",
+    "journal_consistent": true
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "case_id": "unknown-field",
+  "schema_name": "task",
+  "expected_valid": false,
+  "data": {
+    "schema": "aserf.task/v1",
+    "schema_version": "1.0.0",
+    "project_id": "11111111-1111-4111-8111-111111111111",
+    "record_id": "task-001",
+    "revision": 1,
+    "created_at": "2026-12-20T18:30:00Z",
+    "actor": {
+      "kind": "human-local",
+      "ref": "synthetic-user"
+    },
+    "task_id": "22222222-2222-4222-8222-222222222222",
+    "title": "Synthetic plan task",
+    "intent": "Design a fixture without modifying app source",
+    "mode": "PLAN_ONLY",
+    "risk": "R1",
+    "state": "CREATED",
+    "scope_ref": null,
+    "plan_ref": null,
+    "updated_at": "2026-12-20T18:30:00Z",
+    "unsafe_extra": true
+  },
+  "note": "Synthetic structural fixture; does not represent actual project actions, authority or evidence."
+}

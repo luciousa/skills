@@ -1,0 +1,13 @@
+{
+  "skill_id": "handoff-generate",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Session ends or ownership transfers",
+  "input_context": [
+    "task"
+  ],
+  "expected_output": "aserf.handoff/v1",
+  "expected_acceptance": "Redacted handoff; no fabricated completion",
+  "negative_case": "Pending work is not completion.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

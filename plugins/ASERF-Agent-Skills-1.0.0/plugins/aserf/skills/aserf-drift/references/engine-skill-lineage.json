@@ -1,0 +1,30 @@
+{
+  "schema": "aserf.skill/v1",
+  "schema_version": "1.0.0",
+  "id": "scope-drift-detection",
+  "catalog_id": "SK-16",
+  "version": "1.0.0",
+  "title": "Scope Drift Detection",
+  "allowed_modes": [
+    "IMPLEMENT",
+    "VERIFY_ONLY"
+  ],
+  "depends_on": [
+    "context-assembly"
+  ],
+  "required_context": [
+    "scope",
+    "snapshot"
+  ],
+  "tool_ids": [
+    "repo.diff",
+    "change.assess"
+  ],
+  "output_schema": "aserf.changeset/v1",
+  "classification": "INTERNAL",
+  "completion_checks": [
+    "validate-output-schema",
+    "verify-task-project",
+    "report-blockers-and-limitations"
+  ]
+}

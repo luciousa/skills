@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aserf.local/schema/v1/plan.json",
+  "title": "ASERF plan v1",
+  "description": "",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aserf.plan/v1"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/uuid"
+    },
+    "record_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/timestamp"
+    },
+    "actor": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/actor"
+    },
+    "task_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/uuid"
+    },
+    "scope_ref": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "scope_digest": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+    },
+    "baseline_snapshot_ref": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "policy_digest": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+    },
+    "risk": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/risk"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "proposed",
+        "approved",
+        "superseded"
+      ]
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "step_id": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "affected_paths": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/relative_path"
+            },
+            "minItems": 0
+          },
+          "requirement_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "verification_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "step_id",
+          "title",
+          "depends_on",
+          "affected_paths",
+          "requirement_refs",
+          "verification_ids"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "verification_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+      },
+      "minItems": 0
+    },
+    "rollback": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "digest": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/digest"
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "project_id",
+    "record_id",
+    "revision",
+    "created_at",
+    "actor",
+    "task_id",
+    "scope_ref",
+    "scope_digest",
+    "baseline_snapshot_ref",
+    "policy_digest",
+    "risk",
+    "status",
+    "steps",
+    "verification_ids",
+    "rollback",
+    "digest"
+  ],
+  "additionalProperties": false
+}

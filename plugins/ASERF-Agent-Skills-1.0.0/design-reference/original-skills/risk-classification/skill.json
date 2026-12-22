@@ -1,0 +1,32 @@
+{
+  "schema": "aserf.skill/v1",
+  "schema_version": "1.0.0",
+  "id": "risk-classification",
+  "catalog_id": "SK-06",
+  "version": "1.0.0",
+  "title": "Risk Classification",
+  "allowed_modes": [
+    "DISCOVER",
+    "PLAN_ONLY",
+    "IMPLEMENT",
+    "VERIFY_ONLY",
+    "REVIEW_ONLY",
+    "HANDOFF"
+  ],
+  "depends_on": [
+    "context-assembly"
+  ],
+  "required_context": [
+    "task"
+  ],
+  "tool_ids": [
+    "risk.assess"
+  ],
+  "output_schema": "aserf.policy-decision/v1",
+  "classification": "INTERNAL",
+  "completion_checks": [
+    "validate-output-schema",
+    "verify-task-project",
+    "report-blockers-and-limitations"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "aserf.skill/v1",
+  "schema_version": "1.0.0",
+  "id": "completion-gate",
+  "catalog_id": "SK-33",
+  "version": "1.0.0",
+  "title": "Completion Gate",
+  "allowed_modes": [
+    "DISCOVER",
+    "PLAN_ONLY",
+    "IMPLEMENT",
+    "VERIFY_ONLY",
+    "REVIEW_ONLY",
+    "HANDOFF"
+  ],
+  "depends_on": [
+    "context-assembly"
+  ],
+  "required_context": [
+    "requirement",
+    "evidence"
+  ],
+  "tool_ids": [
+    "task.complete"
+  ],
+  "output_schema": "aserf.completion/v1",
+  "classification": "INTERNAL",
+  "completion_checks": [
+    "validate-output-schema",
+    "verify-task-project",
+    "report-blockers-and-limitations"
+  ]
+}

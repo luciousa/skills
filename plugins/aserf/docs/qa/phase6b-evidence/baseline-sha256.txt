@@ -1,0 +1,4 @@
+e143266323f0d4f859f3bf5921aa8b2c15b680d5c7651c20ea7d2e54a0d34b8c  phase5b/deliverables/ASERF-Phase-5B-Review-Delivery-and-Completion-Governance-v0.5.1.zip
+f38ded361cc9757d1d56639d042efea52893511c31f3129b196929aec98d536d  phase5b/deliverables/aserf-0.5.1-py3-none-any.whl
+6912a1f6db5a764be81c636f18c6e9cafd6915fdd79c60edc2e70c6c0c8aecd3  phase6/deliverables/ASERF-Phase-6A-Controlled-Pilot-Evidence-v0.5.1.zip
+40597281c39bba9d2a64a3fdb5d0b9027a92581316ee3597430644a22ddbe211  phase6/deliverables/ASERF-Phase-6A-Pilot-Readiness-Assessment-v0.5.1.md

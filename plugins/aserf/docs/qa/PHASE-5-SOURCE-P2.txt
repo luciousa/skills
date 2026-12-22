@@ -1,0 +1,53 @@
+test_cancel_terminal (test_governance.GovernanceTests.test_cancel_terminal) ... ok
+test_classification (test_governance.GovernanceTests.test_classification) ... ok
+test_cli_interactive_exact_confirmation (test_governance.GovernanceTests.test_cli_interactive_exact_confirmation) ... ok
+test_cli_noninteractive_blocks_apply (test_governance.GovernanceTests.test_cli_noninteractive_blocks_apply) ... ok
+test_cross_project (test_governance.GovernanceTests.test_cross_project) ... ok
+test_decision_proposed_only (test_governance.GovernanceTests.test_decision_proposed_only) ... ok
+test_deleted_file_policy_deny_persists (test_governance.GovernanceTests.test_deleted_file_policy_deny_persists) ... ok
+test_denial_supersedes (test_governance.GovernanceTests.test_denial_supersedes) ... ok
+test_expired_approval (test_governance.GovernanceTests.test_expired_approval) ... ok
+test_explicit_deny_precedence (test_governance.GovernanceTests.test_explicit_deny_precedence) ... ok
+test_foreign_requirement (test_governance.GovernanceTests.test_foreign_requirement) ... ok
+test_foreign_task (test_governance.GovernanceTests.test_foreign_task) ... ok
+test_happy_path_governance_only (test_governance.GovernanceTests.test_happy_path_governance_only) ... ok
+test_high_risk_authority_unavailable (test_governance.GovernanceTests.test_high_risk_authority_unavailable) ... ok
+test_interruption_postpublication_replay (test_governance.GovernanceTests.test_interruption_postpublication_replay) ... ok
+test_interruption_prepublication (test_governance.GovernanceTests.test_interruption_prepublication) ... ok
+test_journal_semantic_tamper (test_governance.GovernanceTests.test_journal_semantic_tamper) ... ok
+test_legacy_prefix (test_governance.GovernanceTests.test_legacy_prefix) ... ok
+test_missing_approval (test_governance.GovernanceTests.test_missing_approval) ... ok
+test_missing_scope (test_governance.GovernanceTests.test_missing_scope) ... ok
+test_native_command_denied (test_governance.GovernanceTests.test_native_command_denied) ... ok
+test_pause_incomplete_only (test_governance.GovernanceTests.test_pause_incomplete_only) ... ok
+test_plan_cycle (test_governance.GovernanceTests.test_plan_cycle) ... ok
+test_plan_missing_coverage (test_governance.GovernanceTests.test_plan_missing_coverage) ... ok
+test_plan_only_completion_deferred (test_governance.GovernanceTests.test_plan_only_completion_deferred) ... ok
+test_plan_only_scope_denied (test_governance.GovernanceTests.test_plan_only_scope_denied) ... ok
+test_plan_outside_scope (test_governance.GovernanceTests.test_plan_outside_scope) ... ok
+test_policy_approval_required_then_allow_assessment (test_governance.GovernanceTests.test_policy_approval_required_then_allow_assessment) ... ok
+test_policy_denials (test_governance.GovernanceTests.test_policy_denials) ... ok
+test_preview_consent_and_no_writes (test_governance.GovernanceTests.test_preview_consent_and_no_writes) ... ok
+test_query_readonly (test_governance.GovernanceTests.test_query_readonly) ... ok
+test_query_risk_and_policy (test_governance.GovernanceTests.test_query_risk_and_policy) ... ok
+test_raw_catalog_task_creation_blocked (test_governance.GovernanceTests.test_raw_catalog_task_creation_blocked) ... ok
+test_replan_invalidates_approval (test_governance.GovernanceTests.test_replan_invalidates_approval) ... ok
+test_replay_exact_intent (test_governance.GovernanceTests.test_replay_exact_intent) ... ok
+test_requirement_revision_invalidates_plan (test_governance.GovernanceTests.test_requirement_revision_invalidates_plan) ... ok
+test_revoked_approval (test_governance.GovernanceTests.test_revoked_approval) ... ok
+test_risk_cannot_decrease (test_governance.GovernanceTests.test_risk_cannot_decrease) ... ok
+test_scope_attestation (test_governance.GovernanceTests.test_scope_attestation) ... ok
+test_sensitive_path (test_governance.GovernanceTests.test_sensitive_path) ... ok
+test_snapshot_later_drift (test_governance.GovernanceTests.test_snapshot_later_drift) ... ok
+test_snapshot_preview_drift (test_governance.GovernanceTests.test_snapshot_preview_drift) ... ok
+test_stale_revision (test_governance.GovernanceTests.test_stale_revision) ... ok
+test_symlink (test_governance.GovernanceTests.test_symlink) ... ok
+test_two_previews_conflict (test_governance.GovernanceTests.test_two_previews_conflict) ... ok
+test_unauthorized_fields (test_governance.GovernanceTests.test_unauthorized_fields) ... ok
+test_unknown_scope_op (test_governance.GovernanceTests.test_unknown_scope_op) ... ok
+test_wrong_edge (test_governance.GovernanceTests.test_wrong_edge) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 24.096s
+
+OK

@@ -1,0 +1,9 @@
+PASS — Phase 0 design validation
+Schemas: 34 | Positive fixture checks: 33 | Negative fixture checks: 20
+Tool payload checks: 104 positive / 203 negative
+Tool contracts: 52 | Skill index: 34 | Workflow modes: 6 | Edges: 87
+Requirements: 50 FR / 26 NFR | Acceptance scenarios: 36 (planned, NOT RUN)
+Phase 0 ADRs: 18 preserved | Master SHA-256: verified | Canonical digest golden vector: verified
+Deferred SQLite projection: 18 in-memory tables; cross-project FK and invalid mode rejected
+Relative Markdown links checked: 58
+No ASERF runtime, actual authorization, path containment, or host integration tested.

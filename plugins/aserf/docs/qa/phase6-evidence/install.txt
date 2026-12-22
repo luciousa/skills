@@ -1,0 +1,3 @@
+Processing /workspace/scratch/f5f3ae46a7d3/phase6-final/deliverables/aserf-0.6.0-py3-none-any.whl
+Installing collected packages: aserf
+Successfully installed aserf-0.6.0

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aserf.local/schema/v1/adapter-capabilities.json",
+  "title": "ASERF adapter-capabilities v1",
+  "description": "",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aserf.adapter-capabilities/v1"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "adapter_id": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+    },
+    "adapter_version": {
+      "$ref": "https://aserf.local/schema/v1/common.json#/$defs/version"
+    },
+    "host_version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "protocol_versions": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aserf.local/schema/v1/common.json#/$defs/version"
+      },
+      "minItems": 1
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "supported_verified",
+              "supported_unverified",
+              "unsupported",
+              "disabled_by_policy",
+              "unknown"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            "minItems": 0
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "evidence_refs",
+          "limitations"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "adapter_id",
+    "adapter_version",
+    "host_version",
+    "protocol_versions",
+    "capabilities"
+  ],
+  "additionalProperties": false
+}

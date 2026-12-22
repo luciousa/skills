@@ -1,0 +1,30 @@
+{
+  "schema": "aserf.skill/v1",
+  "schema_version": "1.0.0",
+  "id": "change-impact-analysis",
+  "catalog_id": "SK-15",
+  "version": "1.0.0",
+  "title": "Change Impact Analysis",
+  "allowed_modes": [
+    "IMPLEMENT",
+    "REVIEW_ONLY",
+    "VERIFY_ONLY"
+  ],
+  "depends_on": [
+    "context-assembly"
+  ],
+  "required_context": [
+    "scope",
+    "changeset"
+  ],
+  "tool_ids": [
+    "change.assess"
+  ],
+  "output_schema": "aserf.changeset/v1",
+  "classification": "INTERNAL",
+  "completion_checks": [
+    "validate-output-schema",
+    "verify-task-project",
+    "report-blockers-and-limitations"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "exit": 6,
+  "result": {
+    "audit_event_ref": null,
+    "correlation_id": "req-c6b29bc93218478e8517d846ed9e1b7e",
+    "data": {},
+    "error_code": "CAPABILITY_UNAVAILABLE",
+    "evidence_ids": [],
+    "message": "Policy exceeds Phase 1 safe baseline.",
+    "request_id": "req-c6b29bc93218478e8517d846ed9e1b7e",
+    "schema": "aserf.tool-result/v1",
+    "schema_version": "1.0.0",
+    "status": "blocked",
+    "tool_id": "state.check",
+    "warnings": []
+  }
+}

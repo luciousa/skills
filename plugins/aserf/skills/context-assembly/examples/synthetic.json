@@ -1,0 +1,13 @@
+{
+  "skill_id": "context-assembly",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Task/skill load or resume",
+  "input_context": [
+    "task"
+  ],
+  "expected_output": "aserf.context-packet/v1",
+  "expected_acceptance": "Context packet + omitted sources, freshness",
+  "negative_case": "Budget cannot include a large source; record explicit omission.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "aserf.skill/v1",
+  "schema_version": "1.0.0",
+  "id": "scope-definition",
+  "catalog_id": "SK-07",
+  "version": "1.0.0",
+  "title": "Scope Definition",
+  "allowed_modes": [
+    "DISCOVER",
+    "PLAN_ONLY",
+    "IMPLEMENT",
+    "VERIFY_ONLY"
+  ],
+  "depends_on": [
+    "risk-classification"
+  ],
+  "required_context": [
+    "task"
+  ],
+  "tool_ids": [
+    "repo.snapshot",
+    "policy.evaluate"
+  ],
+  "output_schema": "aserf.scope/v1",
+  "classification": "INTERNAL",
+  "completion_checks": [
+    "validate-output-schema",
+    "verify-task-project",
+    "report-blockers-and-limitations"
+  ]
+}

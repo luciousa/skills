@@ -1,0 +1,33 @@
+{
+  "schema": "aserf.skill/v1",
+  "schema_version": "1.0.0",
+  "id": "memory-curation",
+  "catalog_id": "SK-28",
+  "version": "1.0.0",
+  "title": "Memory Curation",
+  "allowed_modes": [
+    "DISCOVER",
+    "PLAN_ONLY",
+    "IMPLEMENT",
+    "VERIFY_ONLY",
+    "REVIEW_ONLY",
+    "HANDOFF"
+  ],
+  "depends_on": [
+    "context-assembly"
+  ],
+  "required_context": [
+    "task"
+  ],
+  "tool_ids": [
+    "memory.put",
+    "memory.query"
+  ],
+  "output_schema": "aserf.memory-item/v1",
+  "classification": "INTERNAL",
+  "completion_checks": [
+    "validate-output-schema",
+    "verify-task-project",
+    "report-blockers-and-limitations"
+  ]
+}

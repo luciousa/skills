@@ -1,0 +1,14 @@
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: aserf
+  Building wheel for aserf (pyproject.toml): started
+  Building wheel for aserf (pyproject.toml): finished with status 'done'
+  Created wheel for aserf: filename=aserf-0.2.0-py3-none-any.whl size=91998 sha256=56f7634d3ed2e4a9c36333cca4be2d0715c2f2ba50f1c59478de0f69a2bd842d
+  Stored in directory: /tmp/pip-ephem-wheel-cache-gcl5u0_6/wheels/bf/27/f0/45603fd78ea3953ba681f26e56e0dca617b0450fc5b36f78a0
+Successfully built aserf
+Processing /mnt/data/aserf-0.2.0-py3-none-any.whl
+Installing collected packages: aserf
+Successfully installed aserf-0.2.0
+/mnt/data/phase2-work/installed/aserf/__init__.py 0.2.0
+Wheel ZIP integrity PASS; 21 Python files and 41 normative resources verified byte-identical.

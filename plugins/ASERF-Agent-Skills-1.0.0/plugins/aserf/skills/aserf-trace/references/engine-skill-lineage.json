@@ -1,0 +1,30 @@
+{
+  "schema": "aserf.skill/v1",
+  "schema_version": "1.0.0",
+  "id": "traceability-audit",
+  "catalog_id": "SK-25",
+  "version": "1.0.0",
+  "title": "Traceability Audit",
+  "allowed_modes": [
+    "IMPLEMENT",
+    "REVIEW_ONLY",
+    "VERIFY_ONLY"
+  ],
+  "depends_on": [
+    "context-assembly"
+  ],
+  "required_context": [
+    "requirement",
+    "evidence"
+  ],
+  "tool_ids": [
+    "trace.generate"
+  ],
+  "output_schema": "aserf.trace-link/v1",
+  "classification": "INTERNAL",
+  "completion_checks": [
+    "validate-output-schema",
+    "verify-task-project",
+    "report-blockers-and-limitations"
+  ]
+}

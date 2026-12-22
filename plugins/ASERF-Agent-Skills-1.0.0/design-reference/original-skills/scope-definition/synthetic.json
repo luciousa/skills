@@ -1,0 +1,13 @@
+{
+  "skill_id": "scope-definition",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Planning or change expansion",
+  "input_context": [
+    "task"
+  ],
+  "expected_output": "aserf.scope/v1",
+  "expected_acceptance": "Versioned scope; deny wins",
+  "negative_case": "Denied path remains inaccessible despite an allow request.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

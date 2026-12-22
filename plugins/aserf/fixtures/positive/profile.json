@@ -1,0 +1,22 @@
+{
+  "case_id": "profile",
+  "schema_name": "profile",
+  "expected_valid": true,
+  "data": {
+    "schema": "aserf.profile/v1",
+    "schema_version": "1.0.0",
+    "id": "generic",
+    "version": "1.0.0",
+    "detection_clues": [
+      "Git root"
+    ],
+    "skill_ids": [
+      "project-discovery"
+    ],
+    "command_ids": [],
+    "risk_path_patterns": [],
+    "requires": [],
+    "status": "proposed"
+  },
+  "note": "Synthetic structural fixture; does not represent actual project actions, authority or evidence."
+}

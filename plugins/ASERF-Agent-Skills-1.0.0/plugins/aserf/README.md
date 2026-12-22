@@ -1,0 +1,2 @@
+# ASERF Agent Skills 1.0.0
+Private, portable skill bundle. Orchestrator plus 34 individual specialists adapted from Engine v0.6.0. Plugin manifests support Claude Code and the Agent Plugins 1.0 format; a Codex fallback is included. No executable hook, MCP server, Python requirement or background work. Native host tools and actual permissions apply; not an enforcement boundary. See distribution START-HERE.md and handbook for installation and limits. No public license or publication authorized.

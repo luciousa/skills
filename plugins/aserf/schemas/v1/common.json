@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aserf.local/schema/v1/common.json",
+  "title": "ASERF common v1",
+  "description": "Definitions; relative path pattern is lexical only. Runtime canonical root and OS-specific path checks are required.",
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "relative_path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^(?![\\\\/]|[A-Za-z]:)(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?!.*[\\x00-\\x1f])[A-Za-z0-9_.@() -][^\\\\]*$"
+    },
+    "actor": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "human-local",
+            "human-verified-host",
+            "organization-authority",
+            "assistant",
+            "system",
+            "unknown"
+          ]
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "authority_ref": {
+          "anyOf": [
+            {
+              "$ref": "https://aserf.local/schema/v1/common.json#/$defs/record_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "ref"
+      ],
+      "additionalProperties": false
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "DISCOVER",
+        "PLAN_ONLY",
+        "IMPLEMENT",
+        "VERIFY_ONLY",
+        "REVIEW_ONLY",
+        "HANDOFF"
+      ]
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "CREATED",
+        "DISCOVERY",
+        "PLANNING",
+        "AWAITING_APPROVAL",
+        "APPROVED",
+        "IMPLEMENTING",
+        "VERIFYING",
+        "REVIEWING",
+        "READY_TO_COMPLETE",
+        "COMPLETED",
+        "PAUSED",
+        "CANCELLED"
+      ]
+    },
+    "risk": {
+      "type": "string",
+      "enum": [
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    },
+    "classification": {
+      "type": "string",
+      "enum": [
+        "PUBLIC",
+        "INTERNAL",
+        "CONFIDENTIAL",
+        "RESTRICTED"
+      ]
+    },
+    "check_outcome": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "skipped",
+        "not_run",
+        "unknown"
+      ]
+    },
+    "tool_status": {
+      "type": "string",
+      "enum": [
+        "success",
+        "blocked",
+        "invalid",
+        "failed",
+        "timeout",
+        "interrupted",
+        "conflict",
+        "unknown"
+      ]
+    },
+    "reason_code": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{1,79}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "bounded_text": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 16384
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "case_id": "context-packet",
+  "schema_name": "context-packet",
+  "expected_valid": true,
+  "data": {
+    "schema": "aserf.context-packet/v1",
+    "schema_version": "1.0.0",
+    "project_id": "11111111-1111-4111-8111-111111111111",
+    "record_id": "context-packet-001",
+    "revision": 1,
+    "created_at": "2026-12-20T18:30:00Z",
+    "actor": {
+      "kind": "human-local",
+      "ref": "synthetic-user"
+    },
+    "task_id": "22222222-2222-4222-8222-222222222222",
+    "skill_refs": [
+      "context-assembly"
+    ],
+    "byte_budget": 10000,
+    "selected_bytes": 40,
+    "entries": [
+      {
+        "source_ref": "evidence-001",
+        "classification": "INTERNAL",
+        "freshness": "current",
+        "bytes": 40,
+        "status": "included",
+        "reason": "synthetic fixture",
+        "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "artifact_ref": null,
+    "export_allowed": false
+  },
+  "note": "Synthetic structural fixture; does not represent actual project actions, authority or evidence."
+}

@@ -1,0 +1,14 @@
+{
+  "skill_id": "approval-gate",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Transition/action requires permission",
+  "input_context": [
+    "scope",
+    "plan"
+  ],
+  "expected_output": "aserf.approval/v1",
+  "expected_acceptance": "Bound approval or blocked reason",
+  "negative_case": "Pasted model approval is not authority.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

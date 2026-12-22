@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "content-studio",
+  "version": "1.0.0",
+  "description": "Brand-aware content strategy, writing, repurposing, video planning, channel workflows and evidence-based performance review; independently adapted from Blotato ContentSkills.",
+  "author": {
+    "name": "Content Studio — independent adaptation for Lucio A. Da Silva"
+  },
+  "license": "MIT",
+  "keywords": [
+    "content",
+    "marketing",
+    "social media",
+    "video planning",
+    "repurposing",
+    "editorial"
+  ],
+  "repository": "https://github.com/blotato/contentskills",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Content Studio",
+        "shortDescription": "Content creation and planning",
+        "longDescription": "Twenty portable skills for brand briefs, editorial calendars, social posts, hooks, grading, repurposing, original visual and video production plans, publishing handoff and analytics. No paid API or external renderer is required for text workflows; actual media or publishing depends on available authorized tools.",
+        "developerName": "Independent adaptation",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "Create a brand brief for my project.",
+          "Repurpose an article into a weekly social campaign.",
+          "Create a 30-second video storyboard."
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "aserf.skill/v1",
+  "schema_version": "1.0.0",
+  "id": "code-review",
+  "catalog_id": "SK-26",
+  "version": "1.0.0",
+  "title": "Code Review",
+  "allowed_modes": [
+    "IMPLEMENT",
+    "REVIEW_ONLY"
+  ],
+  "depends_on": [
+    "context-assembly"
+  ],
+  "required_context": [
+    "changeset",
+    "evidence"
+  ],
+  "tool_ids": [
+    "review.record",
+    "finding.record"
+  ],
+  "output_schema": "aserf.review/v1",
+  "classification": "INTERNAL",
+  "completion_checks": [
+    "validate-output-schema",
+    "verify-task-project",
+    "report-blockers-and-limitations"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "skill_id": "documentation-sync",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Behavior/config/contracts changed",
+  "input_context": [
+    "requirement"
+  ],
+  "expected_output": "aserf.decision/v1",
+  "expected_acceptance": "Documentation diff and evidence",
+  "negative_case": "No source change in this phase.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

@@ -1,0 +1,6 @@
+{
+  "pluginId": "aserf@aserf-local",
+  "name": "aserf",
+  "marketplaceName": "aserf-local"
+}
+Removed marketplace `aserf-local`.

@@ -1,0 +1,4 @@
+interface:
+  display_name: Paid Acquisition
+  short_description: Plan capped paid acquisition experiments
+  default_prompt: /demand-paid-ads Evaluate a small customer-acquisition test, but do not create ads or spend any money.

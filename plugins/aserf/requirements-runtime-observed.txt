@@ -1,0 +1,9 @@
+# Exact versions observed in the Phase 1 Linux test environment.
+# Inventory/constraints only, not a portable hash-locked supply-chain certification.
+jsonschema==4.26.0
+referencing==0.37.0
+attrs==26.1.0
+jsonschema-specifications==2025.9.1
+rpds-py==2026.6.3
+# Phase 6 optional fixture-delivery backend, already available in test environment:
+# cryptography==50.0.0 (optional extra; required for signed-journal replay)

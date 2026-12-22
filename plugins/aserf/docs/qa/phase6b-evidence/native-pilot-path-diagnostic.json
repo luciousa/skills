@@ -1,0 +1,1 @@
+{"audit_event_ref":null,"correlation_id":"req-2db961a5edbe478ea1c0eda859a22248","data":{},"error_code":"POLICY_PATH_DENIED","evidence_ids":[],"message":"Ambiguous parent traversal in project root.","request_id":"req-2db961a5edbe478ea1c0eda859a22248","schema":"aserf.tool-result/v1","schema_version":"1.0.0","status":"blocked","tool_id":"cli.invalid","warnings":[]}

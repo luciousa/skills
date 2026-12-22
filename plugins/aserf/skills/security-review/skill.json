@@ -1,0 +1,31 @@
+{
+  "schema": "aserf.skill/v1",
+  "schema_version": "1.0.0",
+  "id": "security-review",
+  "catalog_id": "SK-20",
+  "version": "1.0.0",
+  "title": "Security Review",
+  "allowed_modes": [
+    "DISCOVER",
+    "PLAN_ONLY",
+    "IMPLEMENT",
+    "REVIEW_ONLY"
+  ],
+  "depends_on": [
+    "risk-classification"
+  ],
+  "required_context": [
+    "scope"
+  ],
+  "tool_ids": [
+    "finding.record",
+    "policy.evaluate"
+  ],
+  "output_schema": "aserf.finding/v1",
+  "classification": "INTERNAL",
+  "completion_checks": [
+    "validate-output-schema",
+    "verify-task-project",
+    "report-blockers-and-limitations"
+  ]
+}

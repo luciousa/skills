@@ -1,0 +1,12 @@
+{
+  "mode": "ads",
+  "currency": "USD",
+  "period": "month",
+  "input_kind": "illustrative_only_not_market_RPM",
+  "total_pageviews_per_period": 10000,
+  "rpm_basis": "eligible",
+  "eligible_share_bps": 5000,
+  "net_page_rpm_cents": 400,
+  "variable_cost_per_1000_total_views_cents": 40,
+  "fixed_cost_per_period_cents": 5000
+}

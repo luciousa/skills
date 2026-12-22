@@ -1,0 +1,13 @@
+{
+  "skill_id": "failure-triage",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Test/build/tool failure",
+  "input_context": [
+    "verification-run"
+  ],
+  "expected_output": "aserf.finding/v1",
+  "expected_acceptance": "Root-cause hypothesis plus evidence; no fake pass",
+  "negative_case": "Missing tool is not application test failure.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

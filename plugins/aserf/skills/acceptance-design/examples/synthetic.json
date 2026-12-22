@@ -1,0 +1,13 @@
+{
+  "skill_id": "acceptance-design",
+  "version": "1.0.0",
+  "scenario": "Synthetic engineering task: Requirements/plan",
+  "input_context": [
+    "requirement"
+  ],
+  "expected_output": "aserf.plan/v1",
+  "expected_acceptance": "Verification matrix mapped to requirements",
+  "negative_case": "Planned check is not passing-test evidence.",
+  "negative_outcome": "blocked-or-explicit-gap",
+  "execution_status": "illustrative-not-executed"
+}

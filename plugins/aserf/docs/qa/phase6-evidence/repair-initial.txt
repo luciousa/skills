@@ -1,0 +1,149 @@
+test_confirmation_binding (test_repair.ActiveRepair.test_confirmation_binding) ... ERROR
+test_corruption_repaired_retained (test_repair.ActiveRepair.test_corruption_repaired_retained) ... ERROR
+test_interruption_after_exchange (test_repair.ActiveRepair.test_interruption_after_exchange) ... ERROR
+test_interruption_before_exchange (test_repair.ActiveRepair.test_interruption_before_exchange) ... ERROR
+test_manifest_damage_denied (test_repair.ActiveRepair.test_manifest_damage_denied) ... ERROR
+test_missing_payload_repaired (test_repair.ActiveRepair.test_missing_payload_repaired) ... ERROR
+test_no_rollback (test_repair.ActiveRepair.test_no_rollback) ... ERROR
+test_noop_denied (test_repair.ActiveRepair.test_noop_denied) ... ERROR
+
+======================================================================
+ERROR: test_confirmation_binding (test_repair.ActiveRepair.test_confirmation_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/tests/phase6/test_repair.py", line 16, in setUp
+    reg=ContractRegistry();init=ProjectInitializer(reg);q=init.preview(self.root,"Repair fixture",["generic"],synthetic_application=True)
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/application/project.py", line 141, in preview
+    g=PathGuard(root); proposal,policy=self._proposal(g,name,profiles,policy_ref,synthetic=synthetic,synthetic_application=synthetic_application)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/application/project.py", line 124, in _proposal
+    root_assessment(g)
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/infrastructure/application_fixture.py", line 36, in root_assessment
+    if not expected<=names:raise Denied("Fixture path missing or renamed.")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+aserf.domain.errors.Denied: Fixture path missing or renamed.
+
+======================================================================
+ERROR: test_corruption_repaired_retained (test_repair.ActiveRepair.test_corruption_repaired_retained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/tests/phase6/test_repair.py", line 16, in setUp
+    reg=ContractRegistry();init=ProjectInitializer(reg);q=init.preview(self.root,"Repair fixture",["generic"],synthetic_application=True)
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/application/project.py", line 141, in preview
+    g=PathGuard(root); proposal,policy=self._proposal(g,name,profiles,policy_ref,synthetic=synthetic,synthetic_application=synthetic_application)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/application/project.py", line 124, in _proposal
+    root_assessment(g)
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/infrastructure/application_fixture.py", line 36, in root_assessment
+    if not expected<=names:raise Denied("Fixture path missing or renamed.")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+aserf.domain.errors.Denied: Fixture path missing or renamed.
+
+======================================================================
+ERROR: test_interruption_after_exchange (test_repair.ActiveRepair.test_interruption_after_exchange)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/tests/phase6/test_repair.py", line 16, in setUp
+    reg=ContractRegistry();init=ProjectInitializer(reg);q=init.preview(self.root,"Repair fixture",["generic"],synthetic_application=True)
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/application/project.py", line 141, in preview
+    g=PathGuard(root); proposal,policy=self._proposal(g,name,profiles,policy_ref,synthetic=synthetic,synthetic_application=synthetic_application)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/application/project.py", line 124, in _proposal
+    root_assessment(g)
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/infrastructure/application_fixture.py", line 36, in root_assessment
+    if not expected<=names:raise Denied("Fixture path missing or renamed.")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+aserf.domain.errors.Denied: Fixture path missing or renamed.
+
+======================================================================
+ERROR: test_interruption_before_exchange (test_repair.ActiveRepair.test_interruption_before_exchange)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/tests/phase6/test_repair.py", line 16, in setUp
+    reg=ContractRegistry();init=ProjectInitializer(reg);q=init.preview(self.root,"Repair fixture",["generic"],synthetic_application=True)
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/application/project.py", line 141, in preview
+    g=PathGuard(root); proposal,policy=self._proposal(g,name,profiles,policy_ref,synthetic=synthetic,synthetic_application=synthetic_application)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/application/project.py", line 124, in _proposal
+    root_assessment(g)
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/infrastructure/application_fixture.py", line 36, in root_assessment
+    if not expected<=names:raise Denied("Fixture path missing or renamed.")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+aserf.domain.errors.Denied: Fixture path missing or renamed.
+
+======================================================================
+ERROR: test_manifest_damage_denied (test_repair.ActiveRepair.test_manifest_damage_denied)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/tests/phase6/test_repair.py", line 16, in setUp
+    reg=ContractRegistry();init=ProjectInitializer(reg);q=init.preview(self.root,"Repair fixture",["generic"],synthetic_application=True)
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/application/project.py", line 141, in preview
+    g=PathGuard(root); proposal,policy=self._proposal(g,name,profiles,policy_ref,synthetic=synthetic,synthetic_application=synthetic_application)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/application/project.py", line 124, in _proposal
+    root_assessment(g)
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/infrastructure/application_fixture.py", line 36, in root_assessment
+    if not expected<=names:raise Denied("Fixture path missing or renamed.")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+aserf.domain.errors.Denied: Fixture path missing or renamed.
+
+======================================================================
+ERROR: test_missing_payload_repaired (test_repair.ActiveRepair.test_missing_payload_repaired)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/tests/phase6/test_repair.py", line 16, in setUp
+    reg=ContractRegistry();init=ProjectInitializer(reg);q=init.preview(self.root,"Repair fixture",["generic"],synthetic_application=True)
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/application/project.py", line 141, in preview
+    g=PathGuard(root); proposal,policy=self._proposal(g,name,profiles,policy_ref,synthetic=synthetic,synthetic_application=synthetic_application)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/application/project.py", line 124, in _proposal
+    root_assessment(g)
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/infrastructure/application_fixture.py", line 36, in root_assessment
+    if not expected<=names:raise Denied("Fixture path missing or renamed.")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+aserf.domain.errors.Denied: Fixture path missing or renamed.
+
+======================================================================
+ERROR: test_no_rollback (test_repair.ActiveRepair.test_no_rollback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/tests/phase6/test_repair.py", line 16, in setUp
+    reg=ContractRegistry();init=ProjectInitializer(reg);q=init.preview(self.root,"Repair fixture",["generic"],synthetic_application=True)
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/application/project.py", line 141, in preview
+    g=PathGuard(root); proposal,policy=self._proposal(g,name,profiles,policy_ref,synthetic=synthetic,synthetic_application=synthetic_application)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/application/project.py", line 124, in _proposal
+    root_assessment(g)
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/infrastructure/application_fixture.py", line 36, in root_assessment
+    if not expected<=names:raise Denied("Fixture path missing or renamed.")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+aserf.domain.errors.Denied: Fixture path missing or renamed.
+
+======================================================================
+ERROR: test_noop_denied (test_repair.ActiveRepair.test_noop_denied)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/tests/phase6/test_repair.py", line 16, in setUp
+    reg=ContractRegistry();init=ProjectInitializer(reg);q=init.preview(self.root,"Repair fixture",["generic"],synthetic_application=True)
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/application/project.py", line 141, in preview
+    g=PathGuard(root); proposal,policy=self._proposal(g,name,profiles,policy_ref,synthetic=synthetic,synthetic_application=synthetic_application)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/application/project.py", line 124, in _proposal
+    root_assessment(g)
+  File "/workspace/scratch/f5f3ae46a7d3/phase6-final/work/aserf/src/aserf/infrastructure/application_fixture.py", line 36, in root_assessment
+    if not expected<=names:raise Denied("Fixture path missing or renamed.")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+aserf.domain.errors.Denied: Fixture path missing or renamed.
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.192s
+
+FAILED (errors=8)

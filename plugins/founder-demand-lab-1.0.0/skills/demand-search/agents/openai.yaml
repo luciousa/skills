@@ -1,0 +1,4 @@
+interface:
+  display_name: Search Demand
+  short_description: Research search intent and organic traffic
+  default_prompt: /demand-search Find search-driven utility opportunities using verified intent and clearly marked unknown volume.

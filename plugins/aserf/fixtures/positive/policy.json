@@ -1,0 +1,45 @@
+{
+  "case_id": "policy",
+  "schema_name": "policy",
+  "expected_valid": true,
+  "data": {
+    "schema": "aserf.policy/v1",
+    "schema_version": "1.0.0",
+    "policy_id": "policy-001",
+    "revision": 1,
+    "network_default": "deny",
+    "external_telemetry": false,
+    "operation_defaults": {
+      "read_workspace": "allow_scoped",
+      "write_aserf_state": "allow_scoped",
+      "native_verification": "approval_and_catalog",
+      "mutate_application": "approval_and_scope",
+      "deploy": "deny",
+      "live_database": "deny",
+      "external_export": "deny"
+    },
+    "denied_paths": [
+      ".env",
+      ".env.*",
+      "**/secrets/**",
+      "**/appsettings.Production.json"
+    ],
+    "allowed_command_ids": [],
+    "approval_required_risks": [
+      "R2",
+      "R3"
+    ],
+    "blocked_risks": [
+      "R4"
+    ],
+    "organization_policy_digest": null,
+    "retention_days": {
+      "task_receipts": 180,
+      "checkpoints": 90,
+      "raw_logs": 0,
+      "context_packets": 7
+    },
+    "max_approval_hours": 24
+  },
+  "note": "Synthetic structural fixture; does not represent actual project actions, authority or evidence."
+}

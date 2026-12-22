@@ -1,0 +1,662 @@
+{
+  "schema": "aserf.workflow-catalog/v1",
+  "schema_version": "1.0.0",
+  "guards": {
+    "G01": "Registered identity/config/policy; trusted actor admission; expected revision if applicable.",
+    "G02": "Current scoped inventory/snapshot or explicit no-Git limitations; applicable instructions resolved.",
+    "G03": "Current draft requirements, measurable acceptance, scope, risk, plan and verification plan.",
+    "G04": "Valid authoritative approval bound to plan/scope/policy; exact digests; no revocation/expiry.",
+    "G05": "Current baseline and policy; no blocking drift; IMPLEMENT mode and current approval.",
+    "G06": "Actual change set assessed against current scope; no blocking drift.",
+    "G07": "Required verification or documented review-of-failure path; freshness, result validity; never promotes failed checks.",
+    "G08": "Review disposition, risk-specific independent reviewer rule, no unresolved blocking findings, trace and fresh evidence.",
+    "G09": "Mode-specific completion checks, final snapshot, current task revision and all applicable criteria.",
+    "G10": "Pause reason, checkpoint or explicit incomplete capture and pending invocations.",
+    "G11": "Validate checkpoint, identity, current snapshot, scope/plan/policy/approvals; re-evaluate affected guards.",
+    "G12": "Explicit cancellation and current revision; preserve changes and evidence, no undo.",
+    "G13": "Mode deliverable is present and acceptance criteria met; no implementation claim.",
+    "G14": "Verification target and catalog authorized, environment safe; current verification plan.",
+    "G15": "Review target and evidence available; missing evidence transparent, no claim of implementation authorization.",
+    "G16": "Handoff packet redacted and validated, pending work/limitations listed.",
+    "G17": "Current scope for remediation; no expansion without revised approval."
+  },
+  "templates": {
+    "IMPLEMENT": [
+      {
+        "from": "CREATED",
+        "to": "DISCOVERY",
+        "guards": [
+          "G01"
+        ]
+      },
+      {
+        "from": "DISCOVERY",
+        "to": "PLANNING",
+        "guards": [
+          "G02"
+        ]
+      },
+      {
+        "from": "PLANNING",
+        "to": "AWAITING_APPROVAL",
+        "guards": [
+          "G03"
+        ]
+      },
+      {
+        "from": "AWAITING_APPROVAL",
+        "to": "PLANNING",
+        "guards": [
+          "G01"
+        ]
+      },
+      {
+        "from": "AWAITING_APPROVAL",
+        "to": "APPROVED",
+        "guards": [
+          "G04"
+        ]
+      },
+      {
+        "from": "APPROVED",
+        "to": "IMPLEMENTING",
+        "guards": [
+          "G05"
+        ]
+      },
+      {
+        "from": "IMPLEMENTING",
+        "to": "VERIFYING",
+        "guards": [
+          "G06",
+          "G14"
+        ]
+      },
+      {
+        "from": "VERIFYING",
+        "to": "IMPLEMENTING",
+        "guards": [
+          "G17",
+          "G05"
+        ]
+      },
+      {
+        "from": "VERIFYING",
+        "to": "REVIEWING",
+        "guards": [
+          "G07"
+        ]
+      },
+      {
+        "from": "REVIEWING",
+        "to": "IMPLEMENTING",
+        "guards": [
+          "G17",
+          "G05"
+        ]
+      },
+      {
+        "from": "REVIEWING",
+        "to": "READY_TO_COMPLETE",
+        "guards": [
+          "G08"
+        ]
+      },
+      {
+        "from": "READY_TO_COMPLETE",
+        "to": "COMPLETED",
+        "guards": [
+          "G09"
+        ]
+      },
+      {
+        "from": "APPROVED",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "AWAITING_APPROVAL",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "DISCOVERY",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "IMPLEMENTING",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "PLANNING",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "READY_TO_COMPLETE",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "REVIEWING",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "VERIFYING",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "APPROVED",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "AWAITING_APPROVAL",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "DISCOVERY",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "IMPLEMENTING",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "PLANNING",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "READY_TO_COMPLETE",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "REVIEWING",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "VERIFYING",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "CREATED",
+        "to": "CANCELLED",
+        "guards": [
+          "G12"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "CANCELLED",
+        "guards": [
+          "G12"
+        ]
+      }
+    ],
+    "DISCOVER": [
+      {
+        "from": "CREATED",
+        "to": "DISCOVERY",
+        "guards": [
+          "G01"
+        ]
+      },
+      {
+        "from": "DISCOVERY",
+        "to": "READY_TO_COMPLETE",
+        "guards": [
+          "G02",
+          "G13"
+        ]
+      },
+      {
+        "from": "READY_TO_COMPLETE",
+        "to": "COMPLETED",
+        "guards": [
+          "G09"
+        ]
+      },
+      {
+        "from": "DISCOVERY",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "READY_TO_COMPLETE",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "DISCOVERY",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "READY_TO_COMPLETE",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "CREATED",
+        "to": "CANCELLED",
+        "guards": [
+          "G12"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "CANCELLED",
+        "guards": [
+          "G12"
+        ]
+      }
+    ],
+    "PLAN_ONLY": [
+      {
+        "from": "CREATED",
+        "to": "DISCOVERY",
+        "guards": [
+          "G01"
+        ]
+      },
+      {
+        "from": "DISCOVERY",
+        "to": "PLANNING",
+        "guards": [
+          "G02"
+        ]
+      },
+      {
+        "from": "PLANNING",
+        "to": "READY_TO_COMPLETE",
+        "guards": [
+          "G03",
+          "G13"
+        ]
+      },
+      {
+        "from": "READY_TO_COMPLETE",
+        "to": "COMPLETED",
+        "guards": [
+          "G09"
+        ]
+      },
+      {
+        "from": "DISCOVERY",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "PLANNING",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "READY_TO_COMPLETE",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "DISCOVERY",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "PLANNING",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "READY_TO_COMPLETE",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "CREATED",
+        "to": "CANCELLED",
+        "guards": [
+          "G12"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "CANCELLED",
+        "guards": [
+          "G12"
+        ]
+      }
+    ],
+    "VERIFY_ONLY": [
+      {
+        "from": "CREATED",
+        "to": "DISCOVERY",
+        "guards": [
+          "G01"
+        ]
+      },
+      {
+        "from": "DISCOVERY",
+        "to": "VERIFYING",
+        "guards": [
+          "G02",
+          "G14"
+        ]
+      },
+      {
+        "from": "VERIFYING",
+        "to": "REVIEWING",
+        "guards": [
+          "G07",
+          "G15"
+        ]
+      },
+      {
+        "from": "REVIEWING",
+        "to": "READY_TO_COMPLETE",
+        "guards": [
+          "G13"
+        ]
+      },
+      {
+        "from": "READY_TO_COMPLETE",
+        "to": "COMPLETED",
+        "guards": [
+          "G09"
+        ]
+      },
+      {
+        "from": "DISCOVERY",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "READY_TO_COMPLETE",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "REVIEWING",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "VERIFYING",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "DISCOVERY",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "READY_TO_COMPLETE",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "REVIEWING",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "VERIFYING",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "CREATED",
+        "to": "CANCELLED",
+        "guards": [
+          "G12"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "CANCELLED",
+        "guards": [
+          "G12"
+        ]
+      }
+    ],
+    "REVIEW_ONLY": [
+      {
+        "from": "CREATED",
+        "to": "DISCOVERY",
+        "guards": [
+          "G01"
+        ]
+      },
+      {
+        "from": "DISCOVERY",
+        "to": "REVIEWING",
+        "guards": [
+          "G02",
+          "G15"
+        ]
+      },
+      {
+        "from": "REVIEWING",
+        "to": "READY_TO_COMPLETE",
+        "guards": [
+          "G13"
+        ]
+      },
+      {
+        "from": "READY_TO_COMPLETE",
+        "to": "COMPLETED",
+        "guards": [
+          "G09"
+        ]
+      },
+      {
+        "from": "DISCOVERY",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "READY_TO_COMPLETE",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "REVIEWING",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "DISCOVERY",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "READY_TO_COMPLETE",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "REVIEWING",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "CREATED",
+        "to": "CANCELLED",
+        "guards": [
+          "G12"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "CANCELLED",
+        "guards": [
+          "G12"
+        ]
+      }
+    ],
+    "HANDOFF": [
+      {
+        "from": "CREATED",
+        "to": "DISCOVERY",
+        "guards": [
+          "G01"
+        ]
+      },
+      {
+        "from": "DISCOVERY",
+        "to": "READY_TO_COMPLETE",
+        "guards": [
+          "G16",
+          "G13"
+        ]
+      },
+      {
+        "from": "READY_TO_COMPLETE",
+        "to": "COMPLETED",
+        "guards": [
+          "G09"
+        ]
+      },
+      {
+        "from": "DISCOVERY",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "READY_TO_COMPLETE",
+        "to": "PAUSED",
+        "guards": [
+          "G10"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "DISCOVERY",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "READY_TO_COMPLETE",
+        "guards": [
+          "G11"
+        ]
+      },
+      {
+        "from": "CREATED",
+        "to": "CANCELLED",
+        "guards": [
+          "G12"
+        ]
+      },
+      {
+        "from": "PAUSED",
+        "to": "CANCELLED",
+        "guards": [
+          "G12"
+        ]
+      }
+    ]
+  },
+  "resume_rule": "Target must be recorded prior active state, or DISCOVERY/PLANNING if template permits and prior approval/evidence is invalidated. Re-evaluate target-state guards; cannot promote state during resume.",
+  "terminal_states": [
+    "COMPLETED",
+    "CANCELLED"
+  ],
+  "completion_rule": "For IMPLEMENT required failed, missing, stale, skipped, unknown or unapproved not-applicable acceptance blocks completion. VERIFY_ONLY and REVIEW_ONLY may complete a report of failures/findings only when their explicitly approved deliverable criteria permit; report outcome distinct from application pass.",
+  "phase": "design"
+}

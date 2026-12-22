@@ -1,0 +1,6 @@
+{
+  "name": "aserf",
+  "version": "1.0.0",
+  "description": "Provider-neutral governed engineering: planning, implementation, testing, review and continuity; 35 instruction-only skills.",
+  "skills": "./skills/"
+}

@@ -1,0 +1,39 @@
+{
+  "case_id": "completion",
+  "schema_name": "completion",
+  "expected_valid": true,
+  "data": {
+    "schema": "aserf.completion/v1",
+    "schema_version": "1.0.0",
+    "project_id": "11111111-1111-4111-8111-111111111111",
+    "record_id": "completion-001",
+    "revision": 1,
+    "created_at": "2026-12-20T18:30:00Z",
+    "actor": {
+      "kind": "human-local",
+      "ref": "synthetic-user"
+    },
+    "task_id": "22222222-2222-4222-8222-222222222222",
+    "mode": "IMPLEMENT",
+    "final_snapshot_ref": "snapshot-001",
+    "changeset_ref": "changeset-001",
+    "trace_refs": [
+      "trace-link-001"
+    ],
+    "review_refs": [
+      "review-001"
+    ],
+    "outcome": "blocked",
+    "gate_results": [
+      {
+        "gate_id": "G09",
+        "status": "fail",
+        "reason": "Required check failed"
+      }
+    ],
+    "limitations": [
+      "Synthetic shape fixture"
+    ]
+  },
+  "note": "Synthetic structural fixture; does not represent actual project actions, authority or evidence."
+}

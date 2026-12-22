@@ -1,0 +1,547 @@
+running bdist_wheel
+running build
+running build_py
+creating build/lib/aserf
+copying src/aserf/cli.py -> build/lib/aserf
+copying src/aserf/__init__.py -> build/lib/aserf
+copying src/aserf/__main__.py -> build/lib/aserf
+creating build/lib/aserf/ports
+copying src/aserf/ports/filesystem.py -> build/lib/aserf/ports
+copying src/aserf/ports/state.py -> build/lib/aserf/ports
+copying src/aserf/ports/__init__.py -> build/lib/aserf/ports
+copying src/aserf/ports/clock.py -> build/lib/aserf/ports
+creating build/lib/aserf/domain
+copying src/aserf/domain/skills.py -> build/lib/aserf/domain
+copying src/aserf/domain/governance.py -> build/lib/aserf/domain
+copying src/aserf/domain/continuity.py -> build/lib/aserf/domain
+copying src/aserf/domain/models.py -> build/lib/aserf/domain
+copying src/aserf/domain/delivery.py -> build/lib/aserf/domain
+copying src/aserf/domain/__init__.py -> build/lib/aserf/domain
+copying src/aserf/domain/fixture_delivery.py -> build/lib/aserf/domain
+copying src/aserf/domain/context.py -> build/lib/aserf/domain
+copying src/aserf/domain/errors.py -> build/lib/aserf/domain
+copying src/aserf/domain/verification.py -> build/lib/aserf/domain
+copying src/aserf/domain/synthetic_application.py -> build/lib/aserf/domain
+copying src/aserf/domain/jsoncodec.py -> build/lib/aserf/domain
+copying src/aserf/domain/path_rules.py -> build/lib/aserf/domain
+creating build/lib/aserf/application
+copying src/aserf/application/context_service.py -> build/lib/aserf/application
+copying src/aserf/application/delivery_service.py -> build/lib/aserf/application
+copying src/aserf/application/__init__.py -> build/lib/aserf/application
+copying src/aserf/application/service.py -> build/lib/aserf/application
+copying src/aserf/application/verification_service.py -> build/lib/aserf/application
+copying src/aserf/application/project.py -> build/lib/aserf/application
+copying src/aserf/application/continuity_service.py -> build/lib/aserf/application
+creating build/lib/aserf/infrastructure
+copying src/aserf/infrastructure/filesystem.py -> build/lib/aserf/infrastructure
+copying src/aserf/infrastructure/continuity_observation.py -> build/lib/aserf/infrastructure
+copying src/aserf/infrastructure/repository.py -> build/lib/aserf/infrastructure
+copying src/aserf/infrastructure/application_runner.py -> build/lib/aserf/infrastructure
+copying src/aserf/infrastructure/state.py -> build/lib/aserf/infrastructure
+copying src/aserf/infrastructure/governance_store.py -> build/lib/aserf/infrastructure
+copying src/aserf/infrastructure/instructions.py -> build/lib/aserf/infrastructure
+copying src/aserf/infrastructure/resources.py -> build/lib/aserf/infrastructure
+copying src/aserf/infrastructure/__init__.py -> build/lib/aserf/infrastructure
+copying src/aserf/infrastructure/backup_migration.py -> build/lib/aserf/infrastructure
+copying src/aserf/infrastructure/active_restore.py -> build/lib/aserf/infrastructure
+copying src/aserf/infrastructure/fixture_execution.py -> build/lib/aserf/infrastructure
+copying src/aserf/infrastructure/recovery.py -> build/lib/aserf/infrastructure
+copying src/aserf/infrastructure/fixture_restore.py -> build/lib/aserf/infrastructure
+copying src/aserf/infrastructure/application_fixture.py -> build/lib/aserf/infrastructure
+copying src/aserf/infrastructure/synthetic_runner.py -> build/lib/aserf/infrastructure
+copying src/aserf/infrastructure/backup.py -> build/lib/aserf/infrastructure
+running egg_info
+creating src/aserf.egg-info
+writing src/aserf.egg-info/PKG-INFO
+writing dependency_links to src/aserf.egg-info/dependency_links.txt
+writing entry points to src/aserf.egg-info/entry_points.txt
+writing requirements to src/aserf.egg-info/requires.txt
+writing top-level names to src/aserf.egg-info/top_level.txt
+writing manifest file 'src/aserf.egg-info/SOURCES.txt'
+reading manifest file 'src/aserf.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'src/aserf.egg-info/SOURCES.txt'
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/setuptools/_distutils/cmd.py:90: SetuptoolsDeprecationWarning: setup.py install is deprecated.
+!!
+
+        ********************************************************************************
+        Please avoid running ``setup.py`` directly.
+        Instead, use pypa/build, pypa/installer or other
+        standards-based tools.
+
+        This deprecation is overdue, please update your project and remove deprecated
+        calls to avoid build errors in the future.
+
+        See https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html for details.
+        ********************************************************************************
+
+!!
+  self.initialize_options()
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/aserf
+creating build/bdist.linux-x86_64/wheel/aserf/ports
+copying build/lib/aserf/ports/filesystem.py -> build/bdist.linux-x86_64/wheel/./aserf/ports
+copying build/lib/aserf/ports/state.py -> build/bdist.linux-x86_64/wheel/./aserf/ports
+copying build/lib/aserf/ports/__init__.py -> build/bdist.linux-x86_64/wheel/./aserf/ports
+copying build/lib/aserf/ports/clock.py -> build/bdist.linux-x86_64/wheel/./aserf/ports
+creating build/bdist.linux-x86_64/wheel/aserf/_resources
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/schemas
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/common.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/tool-result.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/finding.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/scope.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/policy-decision.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/changeset.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/snapshot.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/idempotency.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/invocation.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/adapter-capabilities.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/evidence.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/memory-item.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/tool-request.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/handoff.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/plan.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/command.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/project.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/completion.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/transaction.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/requirement.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/task.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/artifact.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/profile.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/approval.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/checkpoint.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/verification-run.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/claim.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/policy.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/review.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/decision.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/trace-link.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/context-packet.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+copying build/lib/aserf/_resources/schemas/v1/event.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/schemas/v1
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/documentation-sync
+copying build/lib/aserf/_resources/skills/documentation-sync/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/documentation-sync
+copying build/lib/aserf/_resources/skills/documentation-sync/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/documentation-sync
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/documentation-sync/examples
+copying build/lib/aserf/_resources/skills/documentation-sync/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/documentation-sync/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/change-impact-analysis
+copying build/lib/aserf/_resources/skills/change-impact-analysis/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/change-impact-analysis
+copying build/lib/aserf/_resources/skills/change-impact-analysis/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/change-impact-analysis
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/change-impact-analysis/examples
+copying build/lib/aserf/_resources/skills/change-impact-analysis/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/change-impact-analysis/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/scope-drift-detection
+copying build/lib/aserf/_resources/skills/scope-drift-detection/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/scope-drift-detection
+copying build/lib/aserf/_resources/skills/scope-drift-detection/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/scope-drift-detection
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/scope-drift-detection/examples
+copying build/lib/aserf/_resources/skills/scope-drift-detection/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/scope-drift-detection/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/instruction-resolution
+copying build/lib/aserf/_resources/skills/instruction-resolution/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/instruction-resolution
+copying build/lib/aserf/_resources/skills/instruction-resolution/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/instruction-resolution
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/instruction-resolution/examples
+copying build/lib/aserf/_resources/skills/instruction-resolution/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/instruction-resolution/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/acceptance-design
+copying build/lib/aserf/_resources/skills/acceptance-design/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/acceptance-design
+copying build/lib/aserf/_resources/skills/acceptance-design/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/acceptance-design
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/acceptance-design/examples
+copying build/lib/aserf/_resources/skills/acceptance-design/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/acceptance-design/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/release-readiness
+copying build/lib/aserf/_resources/skills/release-readiness/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/release-readiness
+copying build/lib/aserf/_resources/skills/release-readiness/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/release-readiness
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/release-readiness/examples
+copying build/lib/aserf/_resources/skills/release-readiness/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/release-readiness/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/decision-recording
+copying build/lib/aserf/_resources/skills/decision-recording/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/decision-recording
+copying build/lib/aserf/_resources/skills/decision-recording/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/decision-recording
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/decision-recording/examples
+copying build/lib/aserf/_resources/skills/decision-recording/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/decision-recording/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/dependency-governance
+copying build/lib/aserf/_resources/skills/dependency-governance/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/dependency-governance
+copying build/lib/aserf/_resources/skills/dependency-governance/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/dependency-governance
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/dependency-governance/examples
+copying build/lib/aserf/_resources/skills/dependency-governance/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/dependency-governance/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/architecture-analysis
+copying build/lib/aserf/_resources/skills/architecture-analysis/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/architecture-analysis
+copying build/lib/aserf/_resources/skills/architecture-analysis/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/architecture-analysis
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/architecture-analysis/examples
+copying build/lib/aserf/_resources/skills/architecture-analysis/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/architecture-analysis/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/completion-gate
+copying build/lib/aserf/_resources/skills/completion-gate/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/completion-gate
+copying build/lib/aserf/_resources/skills/completion-gate/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/completion-gate
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/completion-gate/examples
+copying build/lib/aserf/_resources/skills/completion-gate/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/completion-gate/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/solution-design
+copying build/lib/aserf/_resources/skills/solution-design/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/solution-design
+copying build/lib/aserf/_resources/skills/solution-design/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/solution-design
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/solution-design/examples
+copying build/lib/aserf/_resources/skills/solution-design/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/solution-design/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/database-change-review
+copying build/lib/aserf/_resources/skills/database-change-review/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/database-change-review
+copying build/lib/aserf/_resources/skills/database-change-review/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/database-change-review
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/database-change-review/examples
+copying build/lib/aserf/_resources/skills/database-change-review/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/database-change-review/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/evidence-validation
+copying build/lib/aserf/_resources/skills/evidence-validation/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/evidence-validation
+copying build/lib/aserf/_resources/skills/evidence-validation/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/evidence-validation
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/evidence-validation/examples
+copying build/lib/aserf/_resources/skills/evidence-validation/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/evidence-validation/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/verification-execution
+copying build/lib/aserf/_resources/skills/verification-execution/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/verification-execution
+copying build/lib/aserf/_resources/skills/verification-execution/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/verification-execution
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/verification-execution/examples
+copying build/lib/aserf/_resources/skills/verification-execution/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/verification-execution/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/failure-triage
+copying build/lib/aserf/_resources/skills/failure-triage/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/failure-triage
+copying build/lib/aserf/_resources/skills/failure-triage/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/failure-triage
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/failure-triage/examples
+copying build/lib/aserf/_resources/skills/failure-triage/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/failure-triage/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/project-discovery
+copying build/lib/aserf/_resources/skills/project-discovery/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/project-discovery
+copying build/lib/aserf/_resources/skills/project-discovery/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/project-discovery
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/project-discovery/examples
+copying build/lib/aserf/_resources/skills/project-discovery/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/project-discovery/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/handoff-generate
+copying build/lib/aserf/_resources/skills/handoff-generate/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/handoff-generate
+copying build/lib/aserf/_resources/skills/handoff-generate/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/handoff-generate
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/handoff-generate/examples
+copying build/lib/aserf/_resources/skills/handoff-generate/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/handoff-generate/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/context-recovery
+copying build/lib/aserf/_resources/skills/context-recovery/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/context-recovery
+copying build/lib/aserf/_resources/skills/context-recovery/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/context-recovery
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/context-recovery/examples
+copying build/lib/aserf/_resources/skills/context-recovery/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/context-recovery/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/traceability-audit
+copying build/lib/aserf/_resources/skills/traceability-audit/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/traceability-audit
+copying build/lib/aserf/_resources/skills/traceability-audit/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/traceability-audit
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/traceability-audit/examples
+copying build/lib/aserf/_resources/skills/traceability-audit/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/traceability-audit/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/implementation-execution
+copying build/lib/aserf/_resources/skills/implementation-execution/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/implementation-execution
+copying build/lib/aserf/_resources/skills/implementation-execution/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/implementation-execution
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/implementation-execution/examples
+copying build/lib/aserf/_resources/skills/implementation-execution/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/implementation-execution/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/checkpoint-create
+copying build/lib/aserf/_resources/skills/checkpoint-create/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/checkpoint-create
+copying build/lib/aserf/_resources/skills/checkpoint-create/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/checkpoint-create
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/checkpoint-create/examples
+copying build/lib/aserf/_resources/skills/checkpoint-create/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/checkpoint-create/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/memory-curation
+copying build/lib/aserf/_resources/skills/memory-curation/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/memory-curation
+copying build/lib/aserf/_resources/skills/memory-curation/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/memory-curation
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/memory-curation/examples
+copying build/lib/aserf/_resources/skills/memory-curation/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/memory-curation/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/test-design
+copying build/lib/aserf/_resources/skills/test-design/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/test-design
+copying build/lib/aserf/_resources/skills/test-design/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/test-design
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/test-design/examples
+copying build/lib/aserf/_resources/skills/test-design/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/test-design/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/code-review
+copying build/lib/aserf/_resources/skills/code-review/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/code-review
+copying build/lib/aserf/_resources/skills/code-review/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/code-review
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/code-review/examples
+copying build/lib/aserf/_resources/skills/code-review/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/code-review/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/context-assembly
+copying build/lib/aserf/_resources/skills/context-assembly/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/context-assembly
+copying build/lib/aserf/_resources/skills/context-assembly/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/context-assembly
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/context-assembly/examples
+copying build/lib/aserf/_resources/skills/context-assembly/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/context-assembly/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/risk-classification
+copying build/lib/aserf/_resources/skills/risk-classification/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/risk-classification
+copying build/lib/aserf/_resources/skills/risk-classification/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/risk-classification
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/risk-classification/examples
+copying build/lib/aserf/_resources/skills/risk-classification/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/risk-classification/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/retrospective-improvement
+copying build/lib/aserf/_resources/skills/retrospective-improvement/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/retrospective-improvement
+copying build/lib/aserf/_resources/skills/retrospective-improvement/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/retrospective-improvement
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/retrospective-improvement/examples
+copying build/lib/aserf/_resources/skills/retrospective-improvement/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/retrospective-improvement/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/approval-gate
+copying build/lib/aserf/_resources/skills/approval-gate/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/approval-gate
+copying build/lib/aserf/_resources/skills/approval-gate/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/approval-gate
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/approval-gate/examples
+copying build/lib/aserf/_resources/skills/approval-gate/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/approval-gate/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/requirements-analysis
+copying build/lib/aserf/_resources/skills/requirements-analysis/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/requirements-analysis
+copying build/lib/aserf/_resources/skills/requirements-analysis/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/requirements-analysis
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/requirements-analysis/examples
+copying build/lib/aserf/_resources/skills/requirements-analysis/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/requirements-analysis/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/project-init
+copying build/lib/aserf/_resources/skills/project-init/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/project-init
+copying build/lib/aserf/_resources/skills/project-init/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/project-init
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/project-init/examples
+copying build/lib/aserf/_resources/skills/project-init/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/project-init/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/api-contract-review
+copying build/lib/aserf/_resources/skills/api-contract-review/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/api-contract-review
+copying build/lib/aserf/_resources/skills/api-contract-review/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/api-contract-review
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/api-contract-review/examples
+copying build/lib/aserf/_resources/skills/api-contract-review/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/api-contract-review/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/implementation-planning
+copying build/lib/aserf/_resources/skills/implementation-planning/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/implementation-planning
+copying build/lib/aserf/_resources/skills/implementation-planning/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/implementation-planning
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/implementation-planning/examples
+copying build/lib/aserf/_resources/skills/implementation-planning/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/implementation-planning/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/scope-definition
+copying build/lib/aserf/_resources/skills/scope-definition/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/scope-definition
+copying build/lib/aserf/_resources/skills/scope-definition/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/scope-definition
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/scope-definition/examples
+copying build/lib/aserf/_resources/skills/scope-definition/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/scope-definition/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/security-review
+copying build/lib/aserf/_resources/skills/security-review/SKILL.md -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/security-review
+copying build/lib/aserf/_resources/skills/security-review/skill.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/security-review
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/skills/security-review/examples
+copying build/lib/aserf/_resources/skills/security-review/examples/synthetic.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/skills/security-review/examples
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/contracts
+creating build/bdist.linux-x86_64/wheel/aserf/_resources/contracts/v1
+copying build/lib/aserf/_resources/contracts/v1/requirements-register.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/contracts/v1
+copying build/lib/aserf/_resources/contracts/v1/workflows.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/contracts/v1
+copying build/lib/aserf/_resources/contracts/v1/profile-catalog.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/contracts/v1
+copying build/lib/aserf/_resources/contracts/v1/tool-catalog.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/contracts/v1
+copying build/lib/aserf/_resources/contracts/v1/skill-catalog.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/contracts/v1
+copying build/lib/aserf/_resources/contracts/v1/adapter-catalog.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/contracts/v1
+copying build/lib/aserf/_resources/contracts/v1/errors.json -> build/bdist.linux-x86_64/wheel/./aserf/_resources/contracts/v1
+copying build/lib/aserf/cli.py -> build/bdist.linux-x86_64/wheel/./aserf
+copying build/lib/aserf/__init__.py -> build/bdist.linux-x86_64/wheel/./aserf
+creating build/bdist.linux-x86_64/wheel/aserf/domain
+copying build/lib/aserf/domain/skills.py -> build/bdist.linux-x86_64/wheel/./aserf/domain
+copying build/lib/aserf/domain/governance.py -> build/bdist.linux-x86_64/wheel/./aserf/domain
+copying build/lib/aserf/domain/continuity.py -> build/bdist.linux-x86_64/wheel/./aserf/domain
+copying build/lib/aserf/domain/models.py -> build/bdist.linux-x86_64/wheel/./aserf/domain
+copying build/lib/aserf/domain/delivery.py -> build/bdist.linux-x86_64/wheel/./aserf/domain
+copying build/lib/aserf/domain/__init__.py -> build/bdist.linux-x86_64/wheel/./aserf/domain
+copying build/lib/aserf/domain/fixture_delivery.py -> build/bdist.linux-x86_64/wheel/./aserf/domain
+copying build/lib/aserf/domain/context.py -> build/bdist.linux-x86_64/wheel/./aserf/domain
+copying build/lib/aserf/domain/errors.py -> build/bdist.linux-x86_64/wheel/./aserf/domain
+copying build/lib/aserf/domain/verification.py -> build/bdist.linux-x86_64/wheel/./aserf/domain
+copying build/lib/aserf/domain/synthetic_application.py -> build/bdist.linux-x86_64/wheel/./aserf/domain
+copying build/lib/aserf/domain/jsoncodec.py -> build/bdist.linux-x86_64/wheel/./aserf/domain
+copying build/lib/aserf/domain/path_rules.py -> build/bdist.linux-x86_64/wheel/./aserf/domain
+creating build/bdist.linux-x86_64/wheel/aserf/application
+copying build/lib/aserf/application/context_service.py -> build/bdist.linux-x86_64/wheel/./aserf/application
+copying build/lib/aserf/application/delivery_service.py -> build/bdist.linux-x86_64/wheel/./aserf/application
+copying build/lib/aserf/application/__init__.py -> build/bdist.linux-x86_64/wheel/./aserf/application
+copying build/lib/aserf/application/service.py -> build/bdist.linux-x86_64/wheel/./aserf/application
+copying build/lib/aserf/application/verification_service.py -> build/bdist.linux-x86_64/wheel/./aserf/application
+copying build/lib/aserf/application/project.py -> build/bdist.linux-x86_64/wheel/./aserf/application
+copying build/lib/aserf/application/continuity_service.py -> build/bdist.linux-x86_64/wheel/./aserf/application
+copying build/lib/aserf/__main__.py -> build/bdist.linux-x86_64/wheel/./aserf
+creating build/bdist.linux-x86_64/wheel/aserf/infrastructure
+copying build/lib/aserf/infrastructure/filesystem.py -> build/bdist.linux-x86_64/wheel/./aserf/infrastructure
+copying build/lib/aserf/infrastructure/continuity_observation.py -> build/bdist.linux-x86_64/wheel/./aserf/infrastructure
+copying build/lib/aserf/infrastructure/repository.py -> build/bdist.linux-x86_64/wheel/./aserf/infrastructure
+copying build/lib/aserf/infrastructure/application_runner.py -> build/bdist.linux-x86_64/wheel/./aserf/infrastructure
+copying build/lib/aserf/infrastructure/state.py -> build/bdist.linux-x86_64/wheel/./aserf/infrastructure
+copying build/lib/aserf/infrastructure/governance_store.py -> build/bdist.linux-x86_64/wheel/./aserf/infrastructure
+copying build/lib/aserf/infrastructure/instructions.py -> build/bdist.linux-x86_64/wheel/./aserf/infrastructure
+copying build/lib/aserf/infrastructure/resources.py -> build/bdist.linux-x86_64/wheel/./aserf/infrastructure
+copying build/lib/aserf/infrastructure/__init__.py -> build/bdist.linux-x86_64/wheel/./aserf/infrastructure
+copying build/lib/aserf/infrastructure/backup_migration.py -> build/bdist.linux-x86_64/wheel/./aserf/infrastructure
+copying build/lib/aserf/infrastructure/active_restore.py -> build/bdist.linux-x86_64/wheel/./aserf/infrastructure
+copying build/lib/aserf/infrastructure/fixture_execution.py -> build/bdist.linux-x86_64/wheel/./aserf/infrastructure
+copying build/lib/aserf/infrastructure/recovery.py -> build/bdist.linux-x86_64/wheel/./aserf/infrastructure
+copying build/lib/aserf/infrastructure/fixture_restore.py -> build/bdist.linux-x86_64/wheel/./aserf/infrastructure
+copying build/lib/aserf/infrastructure/application_fixture.py -> build/bdist.linux-x86_64/wheel/./aserf/infrastructure
+copying build/lib/aserf/infrastructure/synthetic_runner.py -> build/bdist.linux-x86_64/wheel/./aserf/infrastructure
+copying build/lib/aserf/infrastructure/backup.py -> build/bdist.linux-x86_64/wheel/./aserf/infrastructure
+running install_egg_info
+Copying src/aserf.egg-info to build/bdist.linux-x86_64/wheel/./aserf-0.6.0-py3.12.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/aserf-0.6.0.dist-info/WHEEL
+creating '../../deliverables/aserf-0.6.0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'aserf/__init__.py'
+adding 'aserf/__main__.py'
+adding 'aserf/cli.py'
+adding 'aserf/_resources/contracts/v1/adapter-catalog.json'
+adding 'aserf/_resources/contracts/v1/errors.json'
+adding 'aserf/_resources/contracts/v1/profile-catalog.json'
+adding 'aserf/_resources/contracts/v1/requirements-register.json'
+adding 'aserf/_resources/contracts/v1/skill-catalog.json'
+adding 'aserf/_resources/contracts/v1/tool-catalog.json'
+adding 'aserf/_resources/contracts/v1/workflows.json'
+adding 'aserf/_resources/schemas/v1/adapter-capabilities.json'
+adding 'aserf/_resources/schemas/v1/approval.json'
+adding 'aserf/_resources/schemas/v1/artifact.json'
+adding 'aserf/_resources/schemas/v1/changeset.json'
+adding 'aserf/_resources/schemas/v1/checkpoint.json'
+adding 'aserf/_resources/schemas/v1/claim.json'
+adding 'aserf/_resources/schemas/v1/command.json'
+adding 'aserf/_resources/schemas/v1/common.json'
+adding 'aserf/_resources/schemas/v1/completion.json'
+adding 'aserf/_resources/schemas/v1/context-packet.json'
+adding 'aserf/_resources/schemas/v1/decision.json'
+adding 'aserf/_resources/schemas/v1/event.json'
+adding 'aserf/_resources/schemas/v1/evidence.json'
+adding 'aserf/_resources/schemas/v1/finding.json'
+adding 'aserf/_resources/schemas/v1/handoff.json'
+adding 'aserf/_resources/schemas/v1/idempotency.json'
+adding 'aserf/_resources/schemas/v1/invocation.json'
+adding 'aserf/_resources/schemas/v1/memory-item.json'
+adding 'aserf/_resources/schemas/v1/plan.json'
+adding 'aserf/_resources/schemas/v1/policy-decision.json'
+adding 'aserf/_resources/schemas/v1/policy.json'
+adding 'aserf/_resources/schemas/v1/profile.json'
+adding 'aserf/_resources/schemas/v1/project.json'
+adding 'aserf/_resources/schemas/v1/requirement.json'
+adding 'aserf/_resources/schemas/v1/review.json'
+adding 'aserf/_resources/schemas/v1/scope.json'
+adding 'aserf/_resources/schemas/v1/skill.json'
+adding 'aserf/_resources/schemas/v1/snapshot.json'
+adding 'aserf/_resources/schemas/v1/task.json'
+adding 'aserf/_resources/schemas/v1/tool-request.json'
+adding 'aserf/_resources/schemas/v1/tool-result.json'
+adding 'aserf/_resources/schemas/v1/trace-link.json'
+adding 'aserf/_resources/schemas/v1/transaction.json'
+adding 'aserf/_resources/schemas/v1/verification-run.json'
+adding 'aserf/_resources/skills/acceptance-design/SKILL.md'
+adding 'aserf/_resources/skills/acceptance-design/skill.json'
+adding 'aserf/_resources/skills/acceptance-design/examples/synthetic.json'
+adding 'aserf/_resources/skills/api-contract-review/SKILL.md'
+adding 'aserf/_resources/skills/api-contract-review/skill.json'
+adding 'aserf/_resources/skills/api-contract-review/examples/synthetic.json'
+adding 'aserf/_resources/skills/approval-gate/SKILL.md'
+adding 'aserf/_resources/skills/approval-gate/skill.json'
+adding 'aserf/_resources/skills/approval-gate/examples/synthetic.json'
+adding 'aserf/_resources/skills/architecture-analysis/SKILL.md'
+adding 'aserf/_resources/skills/architecture-analysis/skill.json'
+adding 'aserf/_resources/skills/architecture-analysis/examples/synthetic.json'
+adding 'aserf/_resources/skills/change-impact-analysis/SKILL.md'
+adding 'aserf/_resources/skills/change-impact-analysis/skill.json'
+adding 'aserf/_resources/skills/change-impact-analysis/examples/synthetic.json'
+adding 'aserf/_resources/skills/checkpoint-create/SKILL.md'
+adding 'aserf/_resources/skills/checkpoint-create/skill.json'
+adding 'aserf/_resources/skills/checkpoint-create/examples/synthetic.json'
+adding 'aserf/_resources/skills/code-review/SKILL.md'
+adding 'aserf/_resources/skills/code-review/skill.json'
+adding 'aserf/_resources/skills/code-review/examples/synthetic.json'
+adding 'aserf/_resources/skills/completion-gate/SKILL.md'
+adding 'aserf/_resources/skills/completion-gate/skill.json'
+adding 'aserf/_resources/skills/completion-gate/examples/synthetic.json'
+adding 'aserf/_resources/skills/context-assembly/SKILL.md'
+adding 'aserf/_resources/skills/context-assembly/skill.json'
+adding 'aserf/_resources/skills/context-assembly/examples/synthetic.json'
+adding 'aserf/_resources/skills/context-recovery/SKILL.md'
+adding 'aserf/_resources/skills/context-recovery/skill.json'
+adding 'aserf/_resources/skills/context-recovery/examples/synthetic.json'
+adding 'aserf/_resources/skills/database-change-review/SKILL.md'
+adding 'aserf/_resources/skills/database-change-review/skill.json'
+adding 'aserf/_resources/skills/database-change-review/examples/synthetic.json'
+adding 'aserf/_resources/skills/decision-recording/SKILL.md'
+adding 'aserf/_resources/skills/decision-recording/skill.json'
+adding 'aserf/_resources/skills/decision-recording/examples/synthetic.json'
+adding 'aserf/_resources/skills/dependency-governance/SKILL.md'
+adding 'aserf/_resources/skills/dependency-governance/skill.json'
+adding 'aserf/_resources/skills/dependency-governance/examples/synthetic.json'
+adding 'aserf/_resources/skills/documentation-sync/SKILL.md'
+adding 'aserf/_resources/skills/documentation-sync/skill.json'
+adding 'aserf/_resources/skills/documentation-sync/examples/synthetic.json'
+adding 'aserf/_resources/skills/evidence-validation/SKILL.md'
+adding 'aserf/_resources/skills/evidence-validation/skill.json'
+adding 'aserf/_resources/skills/evidence-validation/examples/synthetic.json'
+adding 'aserf/_resources/skills/failure-triage/SKILL.md'
+adding 'aserf/_resources/skills/failure-triage/skill.json'
+adding 'aserf/_resources/skills/failure-triage/examples/synthetic.json'
+adding 'aserf/_resources/skills/handoff-generate/SKILL.md'
+adding 'aserf/_resources/skills/handoff-generate/skill.json'
+adding 'aserf/_resources/skills/handoff-generate/examples/synthetic.json'
+adding 'aserf/_resources/skills/implementation-execution/SKILL.md'
+adding 'aserf/_resources/skills/implementation-execution/skill.json'
+adding 'aserf/_resources/skills/implementation-execution/examples/synthetic.json'
+adding 'aserf/_resources/skills/implementation-planning/SKILL.md'
+adding 'aserf/_resources/skills/implementation-planning/skill.json'
+adding 'aserf/_resources/skills/implementation-planning/examples/synthetic.json'
+adding 'aserf/_resources/skills/instruction-resolution/SKILL.md'
+adding 'aserf/_resources/skills/instruction-resolution/skill.json'
+adding 'aserf/_resources/skills/instruction-resolution/examples/synthetic.json'
+adding 'aserf/_resources/skills/memory-curation/SKILL.md'
+adding 'aserf/_resources/skills/memory-curation/skill.json'
+adding 'aserf/_resources/skills/memory-curation/examples/synthetic.json'
+adding 'aserf/_resources/skills/project-discovery/SKILL.md'
+adding 'aserf/_resources/skills/project-discovery/skill.json'
+adding 'aserf/_resources/skills/project-discovery/examples/synthetic.json'
+adding 'aserf/_resources/skills/project-init/SKILL.md'
+adding 'aserf/_resources/skills/project-init/skill.json'
+adding 'aserf/_resources/skills/project-init/examples/synthetic.json'
+adding 'aserf/_resources/skills/release-readiness/SKILL.md'
+adding 'aserf/_resources/skills/release-readiness/skill.json'
+adding 'aserf/_resources/skills/release-readiness/examples/synthetic.json'
+adding 'aserf/_resources/skills/requirements-analysis/SKILL.md'
+adding 'aserf/_resources/skills/requirements-analysis/skill.json'
+adding 'aserf/_resources/skills/requirements-analysis/examples/synthetic.json'
+adding 'aserf/_resources/skills/retrospective-improvement/SKILL.md'
+adding 'aserf/_resources/skills/retrospective-improvement/skill.json'
+adding 'aserf/_resources/skills/retrospective-improvement/examples/synthetic.json'
+adding 'aserf/_resources/skills/risk-classification/SKILL.md'
+adding 'aserf/_resources/skills/risk-classification/skill.json'
+adding 'aserf/_resources/skills/risk-classification/examples/synthetic.json'
+adding 'aserf/_resources/skills/scope-definition/SKILL.md'
+adding 'aserf/_resources/skills/scope-definition/skill.json'
+adding 'aserf/_resources/skills/scope-definition/examples/synthetic.json'
+adding 'aserf/_resources/skills/scope-drift-detection/SKILL.md'
+adding 'aserf/_resources/skills/scope-drift-detection/skill.json'
+adding 'aserf/_resources/skills/scope-drift-detection/examples/synthetic.json'
+adding 'aserf/_resources/skills/security-review/SKILL.md'
+adding 'aserf/_resources/skills/security-review/skill.json'
+adding 'aserf/_resources/skills/security-review/examples/synthetic.json'
+adding 'aserf/_resources/skills/solution-design/SKILL.md'
+adding 'aserf/_resources/skills/solution-design/skill.json'
+adding 'aserf/_resources/skills/solution-design/examples/synthetic.json'
+adding 'aserf/_resources/skills/test-design/SKILL.md'
+adding 'aserf/_resources/skills/test-design/skill.json'
+adding 'aserf/_resources/skills/test-design/examples/synthetic.json'
+adding 'aserf/_resources/skills/traceability-audit/SKILL.md'
+adding 'aserf/_resources/skills/traceability-audit/skill.json'
+adding 'aserf/_resources/skills/traceability-audit/examples/synthetic.json'
+adding 'aserf/_resources/skills/verification-execution/SKILL.md'
+adding 'aserf/_resources/skills/verification-execution/skill.json'
+adding 'aserf/_resources/skills/verification-execution/examples/synthetic.json'
+adding 'aserf/application/__init__.py'
+adding 'aserf/application/context_service.py'
+adding 'aserf/application/continuity_service.py'
+adding 'aserf/application/delivery_service.py'
+adding 'aserf/application/project.py'
+adding 'aserf/application/service.py'
+adding 'aserf/application/verification_service.py'
+adding 'aserf/domain/__init__.py'
+adding 'aserf/domain/context.py'
+adding 'aserf/domain/continuity.py'
+adding 'aserf/domain/delivery.py'
+adding 'aserf/domain/errors.py'
+adding 'aserf/domain/fixture_delivery.py'
+adding 'aserf/domain/governance.py'
+adding 'aserf/domain/jsoncodec.py'
+adding 'aserf/domain/models.py'
+adding 'aserf/domain/path_rules.py'
+adding 'aserf/domain/skills.py'
+adding 'aserf/domain/synthetic_application.py'
+adding 'aserf/domain/verification.py'
+adding 'aserf/infrastructure/__init__.py'
+adding 'aserf/infrastructure/active_restore.py'
+adding 'aserf/infrastructure/application_fixture.py'
+adding 'aserf/infrastructure/application_runner.py'
+adding 'aserf/infrastructure/backup.py'
+adding 'aserf/infrastructure/backup_migration.py'
+adding 'aserf/infrastructure/continuity_observation.py'
+adding 'aserf/infrastructure/filesystem.py'
+adding 'aserf/infrastructure/fixture_execution.py'
+adding 'aserf/infrastructure/fixture_restore.py'
+adding 'aserf/infrastructure/governance_store.py'
+adding 'aserf/infrastructure/instructions.py'
+adding 'aserf/infrastructure/recovery.py'
+adding 'aserf/infrastructure/repository.py'
+adding 'aserf/infrastructure/resources.py'
+adding 'aserf/infrastructure/state.py'
+adding 'aserf/infrastructure/synthetic_runner.py'
+adding 'aserf/ports/__init__.py'
+adding 'aserf/ports/clock.py'
+adding 'aserf/ports/filesystem.py'
+adding 'aserf/ports/state.py'
+adding 'aserf-0.6.0.dist-info/METADATA'
+adding 'aserf-0.6.0.dist-info/WHEEL'
+adding 'aserf-0.6.0.dist-info/entry_points.txt'
+adding 'aserf-0.6.0.dist-info/top_level.txt'
+adding 'aserf-0.6.0.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
